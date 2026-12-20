@@ -2918,7 +2918,8 @@ fieldset.form-section > .form-section-title + * {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+/* Header nav có 6 mục + CTA: thu gọn thành menu dưới 1280px để không tràn/không chen chữ. */
+@media (max-width: 1279px) {
   :root {
     --header-h: 68px;
   }

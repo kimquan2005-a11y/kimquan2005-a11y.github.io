@@ -14,7 +14,7 @@ const OUT_DIR = path.join(ROOT, 'docs', 'evidence', 'lighthouse');
 const SUMMARY = path.join(ROOT, 'docs', 'evidence', 'lighthouse-summary.json');
 const PORT = 4320;
 const BASE = `http://127.0.0.1:${PORT}`;
-const PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'studio.html'];
+const PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'kho.html', 'studio.html'];
 const PRESETS = ['mobile', 'desktop'];
 const LH_CLI = path.join(ROOT, 'node_modules', 'lighthouse', 'cli', 'index.js');
 

@@ -3,10 +3,56 @@
 
 import { fontCss } from './scenes.js';
 
+const charWidthCache = new Map();
+let canvasFontsPromise = null;
+
+function measureCharCached(ctx, font, ch) {
+  const key = `${font}\u0000${ch}`;
+  let w = charWidthCache.get(key);
+  if (w === undefined) {
+    w = ctx.measureText(ch).width;
+    if (charWidthCache.size > 4000) charWidthCache.clear();
+    charWidthCache.set(key, w);
+  }
+  return w;
+}
+
+/**
+ * Nạp các mặt chữ cần cho bản xem trước/ảnh thu nhỏ mà KHÔNG tải subset latin-ext
+ * (không dùng cho tiếng Việt/ASCII) và KHÔNG chặn hiển thị khung làm việc.
+ */
+export function ensureCanvasFonts() {
+  if (canvasFontsPromise) return canvasFontsPromise;
+  canvasFontsPromise = (async () => {
+    if (typeof document === 'undefined' || !document.fonts) return false;
+    const targets = [];
+    for (const face of document.fonts) {
+      const fam = (face.family || '').replace(/^["']|["']$/g, '');
+      const range = face.unicodeRange || '';
+      if (range.includes('U+0100') || range.includes('U+100')) continue; // bỏ latin-ext
+      if (fam === 'Be Vietnam Pro' && face.style === 'normal') {
+        if (['400', '500', '600', '700'].includes(String(face.weight))) targets.push(face);
+      } else if (fam === 'Playfair Display') {
+        targets.push(face);
+      }
+    }
+    if (!targets.length) return false;
+    try {
+      await Promise.allSettled(targets.map((f) => f.load()));
+      charWidthCache.clear();
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  return canvasFontsPromise;
+}
+
 function drawText(ctx, p) {
   const text = p.text == null ? '' : String(p.text);
   if (!text) return;
-  ctx.font = fontCss({ font: p.font, weight: p.weight, italic: p.italic, size: p.size });
+  const font = fontCss({ font: p.font, weight: p.weight, italic: p.italic, size: p.size });
+  ctx.font = font;
   ctx.fillStyle = p.color;
   ctx.textBaseline = 'alphabetic';
   const baseline = p.y + (p.h - p.size) / 2 + p.size * 0.8;
@@ -22,7 +68,7 @@ function drawText(ctx, p) {
 
   /* Giãn chữ thủ công để giống nhau giữa các trình duyệt (canvas letterSpacing còn khác biệt). */
   const chars = Array.from(text);
-  const widths = chars.map((ch) => ctx.measureText(ch).width);
+  const widths = chars.map((ch) => measureCharCached(ctx, font, ch));
   const total = widths.reduce((sum, w) => sum + w, 0) + spacing * Math.max(0, chars.length - 1);
   let x = align === 'center' ? p.x + p.w / 2 - total / 2 : align === 'right' ? p.x + p.w - total : p.x;
   ctx.textAlign = 'left';

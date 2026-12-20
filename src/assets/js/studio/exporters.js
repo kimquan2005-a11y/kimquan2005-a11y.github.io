@@ -125,7 +125,7 @@ export function exportFilename(project, kind, pageIndex = 0) {
 
 /* ---------- PNG ---------- */
 
-export async function exportPNG(project, pageIndex = 0) {
+export async function exportPNG(project, pageIndex = 0, { download = true } = {}) {
   await ensureFonts();
   const pages = totalPages(project);
   const index = Math.max(0, Math.min(pageIndex, pages - 1));
@@ -133,13 +133,13 @@ export async function exportPNG(project, pageIndex = 0) {
   const canvas = sceneCanvas(scene, 1);
   const blob = await canvasToBlob(canvas, 'image/png');
   const filename = exportFilename(project, 'png', index);
-  downloadBlob(blob, filename);
-  return { filename, bytes: blob.size, pages: 1, width: canvas.width, height: canvas.height, mime: 'image/png' };
+  if (download) downloadBlob(blob, filename);
+  return { filename, bytes: blob.size, pages: 1, width: canvas.width, height: canvas.height, mime: 'image/png', blob };
 }
 
 /* ---------- PDF (raster) ---------- */
 
-export async function exportPDF(project) {
+export async function exportPDF(project, { download = true } = {}) {
   await ensureFonts();
   await loadVendor('jspdf');
   const jsPDF = window.jspdf && window.jspdf.jsPDF;
@@ -167,8 +167,8 @@ export async function exportPDF(project) {
   }
   const blob = doc.output('blob');
   const filename = exportFilename(project, 'pdf');
-  downloadBlob(blob, filename);
-  return { filename, bytes: blob.size, pages, width: first.width, height: first.height, mime: 'application/pdf' };
+  if (download) downloadBlob(blob, filename);
+  return { filename, bytes: blob.size, pages, width: first.width, height: first.height, mime: 'application/pdf', blob };
 }
 
 /* ---------- PPTX (native shapes + text, kèm notes) ---------- */
@@ -293,7 +293,7 @@ function addSceneToSlide(pptx, slide, scene) {
   }
 }
 
-export async function exportPPTX(project) {
+export async function exportPPTX(project, { download = true } = {}) {
   await ensureFonts();
   await loadVendor('pptx');
   const PptxGenJS = window.PptxGenJS;
@@ -323,15 +323,28 @@ export async function exportPPTX(project) {
       ? output
       : new Blob([output], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
   const filename = exportFilename(project, 'pptx');
-  downloadBlob(blob, filename);
+  if (download) downloadBlob(blob, filename);
   return {
     filename,
     bytes: blob.size,
     pages,
     width: first.width,
     height: first.height,
-    mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    blob
   };
+}
+
+/* Ảnh xem trước JPEG cho Kho sản phẩm: vẽ đúng scene của trang/slide được chọn ở bề rộng ~560px. */
+
+export async function makeThumbJpeg(project, pageIndex = 0, width = 560) {
+  await ensureFonts();
+  const pages = totalPages(project);
+  const index = Math.max(0, Math.min(pageIndex, pages - 1));
+  const scene = buildScene(project, index, getMeasurer());
+  const scale = Math.min(1, Math.max(0.05, width / scene.width));
+  const canvas = sceneCanvas(scene, scale);
+  return canvasToBlob(canvas, 'image/jpeg', 0.84);
 }
 
 export { downloadBlob, stampNow };

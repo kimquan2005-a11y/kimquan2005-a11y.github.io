@@ -72,6 +72,7 @@ const siteUrl = readSiteUrl();
 const SITEMAP_PAGES = [
   { file: 'index.html', path: '', priority: '1.0' },
   { file: 'studio.html', path: 'studio.html', priority: '0.9' },
+  { file: 'kho.html', path: 'kho.html', priority: '0.8' },
   { file: 'mau.html', path: 'mau.html', priority: '0.9' },
   { file: 'quy-trinh.html', path: 'quy-trinh.html', priority: '0.8' },
   { file: 'brief.html', path: 'brief.html', priority: '0.8' }
@@ -238,8 +239,77 @@ for (const file of files.filter((f) => f.endsWith('.css'))) {
 }
 
 /* Kiểm tra tệp bắt buộc */
-for (const required of ['index.html', 'studio.html', 'mau.html', 'quy-trinh.html', 'brief.html', '404.html', 'robots.txt']) {
+for (const required of ['index.html', 'studio.html', 'kho.html', 'mau.html', 'quy-trinh.html', 'brief.html', '404.html', 'robots.txt']) {
   if (!files.includes(required)) errors.push(`Thiếu tệp bắt buộc trong dist/: ${required}`);
+}
+
+/* Kiểm tra Kho sản phẩm: manifest thật, tệp & ảnh xem trước tồn tại, kích thước khớp */
+{
+  const manifestPath = path.join(DIST, 'kho', 'manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    errors.push('Thiếu kho/manifest.json trong dist/ (Kho sản phẩm cần manifest thật).');
+  } else {
+    let manifest = null;
+    try {
+      manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    } catch (err) {
+      errors.push(`kho/manifest.json không phải JSON hợp lệ: ${err.message}`);
+    }
+    if (manifest) {
+      if (manifest.version !== 1) errors.push('kho/manifest.json: version phải là 1.');
+      if (!Array.isArray(manifest.items) || manifest.items.length === 0) {
+        errors.push('kho/manifest.json: items phải là mảng không rỗng.');
+      } else {
+        const ids = new Set();
+        const referenced = new Set();
+        manifest.items.forEach((item, index) => {
+          const at = `kho/manifest.json items[${index}]`;
+          if (!item || typeof item !== 'object') {
+            errors.push(`${at}: không phải object.`);
+            return;
+          }
+          if (typeof item.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/i.test(item.id)) errors.push(`${at}: id không hợp lệ (${item.id}).`);
+          else if (ids.has(item.id)) errors.push(`${at}: id trùng (${item.id}).`);
+          else ids.add(item.id);
+          if (typeof item.title !== 'string' || !item.title.trim()) errors.push(`${at}: thiếu title.`);
+          if (!['poster', 'infographic', 'slides'].includes(item.type)) errors.push(`${at}: type không hợp lệ (${item.type}).`);
+          const ext = { PNG: 'png', PDF: 'pdf', PPTX: 'pptx' }[item.format];
+          if (!ext) {
+            errors.push(`${at}: format không hợp lệ (${item.format}).`);
+            return;
+          }
+          if (typeof item.file !== 'string' || !/^files\/[a-z0-9][a-z0-9._-]*$/i.test(item.file) || !item.file.toLowerCase().endsWith(`.${ext}`)) {
+            errors.push(`${at}: file phải là files/<tên>.<${ext}> (nhận ${item.file}).`);
+          } else {
+            const filePath = path.join(DIST, 'kho', item.file);
+            if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+              errors.push(`${at}: không tìm thấy tệp kho/${item.file} trong dist/.`);
+            } else {
+              referenced.add(item.file);
+              const actual = fs.statSync(filePath).size;
+              if (item.bytes !== actual) errors.push(`${at}: bytes=${item.bytes} nhưng tệp thật ${actual} B.`);
+            }
+          }
+          if (item.thumb != null && item.thumb !== '') {
+            if (typeof item.thumb !== 'string' || !/^thumbs\/[a-z0-9][a-z0-9._-]*\.(jpe?g|png|webp)$/i.test(item.thumb)) {
+              errors.push(`${at}: thumb không hợp lệ (${item.thumb}).`);
+            } else if (!fs.existsSync(path.join(DIST, 'kho', item.thumb))) {
+              errors.push(`${at}: không tìm thấy ảnh xem trước kho/${item.thumb} trong dist/.`);
+            }
+          }
+          if (!Number.isInteger(item.width) || item.width <= 0 || !Number.isInteger(item.height) || item.height <= 0) {
+            errors.push(`${at}: width/height phải là số nguyên dương.`);
+          }
+          if (item.pages != null && (!Number.isInteger(item.pages) || item.pages <= 0)) errors.push(`${at}: pages không hợp lệ.`);
+        });
+        const onDisk = files.filter((f) => f.startsWith('kho/files/'));
+        for (const relFile of onDisk) {
+          const key = relFile.slice('kho/'.length);
+          if (!referenced.has(key)) errors.push(`kho/files có tệp thừa không nằm trong manifest: ${relFile}`);
+        }
+      }
+    }
+  }
 }
 
 /* Không cho lọt tệp nguồn nhạy cảm / node_modules vào dist */

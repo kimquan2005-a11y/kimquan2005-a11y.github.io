@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* AI Graphic Studio — Kiểm toán trợ năng thật bằng axe-core + Playwright/Google Chrome.
    Chạy: npm run test:a11y   (yêu cầu đã build dist/)
-   Quét 5 trang + 404 ở desktop 1440px & mobile 375px, kèm các trạng thái tương tác:
+   Quét 6 trang + 404 ở desktop 1440px & mobile 375px, kèm các trạng thái tương tác:
    tab năng lực 1–7, bộ lọc gallery, dialog poster, dialog video, brief (trống, lỗi, ví dụ),
    và Xưởng thiết kế (bàn làm việc, trình biên tập poster/infographic/bài trình bày, đổi tên, xác nhận xóa).
    Bằng chứng: docs/evidence/a11y-results.json */
@@ -15,7 +15,7 @@ const DIR = 'dist';
 const PORT = 4318;
 const BASE = `http://127.0.0.1:${PORT}`;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-const MAIN_PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'studio.html'];
+const MAIN_PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'kho.html', 'studio.html'];
 const EVIDENCE_DIR = path.join(PROJECT_ROOT, 'docs', 'evidence');
 fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
 

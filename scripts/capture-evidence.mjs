@@ -9,7 +9,7 @@ import { startServer, scrollThrough, PROJECT_ROOT } from '../tests/helpers.mjs';
 const OUT = path.join(PROJECT_ROOT, 'docs', 'evidence', 'screens');
 const PORT = 4321;
 const BASE = `http://127.0.0.1:${PORT}`;
-const PAGES = ['index', 'mau', 'quy-trinh', 'brief'];
+const PAGES = ['index', 'mau', 'quy-trinh', 'brief', 'kho'];
 
 fs.mkdirSync(OUT, { recursive: true });
 const server = await startServer({ dir: 'dist', port: PORT });

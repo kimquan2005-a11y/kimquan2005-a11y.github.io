@@ -1,13 +1,13 @@
 {
   "suite": "run-tests.mjs",
-  "executedAt": "2026-12-20T10:41:56.468Z",
+  "executedAt": "2026-12-20T13:02:39.048Z",
   "targetDir": "dist",
   "baseUrl": "http://127.0.0.1:4317",
   "node": "v26.15.1",
   "browser": "Google Chrome 159.0.8154.108",
-  "durationMs": 240153,
-  "total": 91,
-  "passed": 91,
+  "durationMs": 398467,
+  "total": 104,
+  "passed": 104,
   "failed": 0,
   "results": [
     {
@@ -15,7 +15,7 @@
       "group": "1. Build & SITE_URL",
       "name": "Build với SITE_URL: canonical, og:url, og:image tuyệt đối, sitemap, robots",
       "ok": true,
-      "detail": "5 canonical + 5 og:url + sitemap 5 URL + robots Sitemap; 404 giữ noindex"
+      "detail": "6 canonical + 6 og:url + sitemap 6 URL + robots Sitemap; 404 giữ noindex"
     },
     {
       "id": "G2",
@@ -27,16 +27,16 @@
     {
       "id": "G3",
       "group": "1. Build & SITE_URL",
-      "name": "Build không SITE_URL: không canonical, không sitemap, đủ 6 trang HTML + robots",
+      "name": "Build không SITE_URL: không canonical, không sitemap, đủ 7 trang HTML + robots + manifest kho",
       "ok": true,
-      "detail": "dist sạch: 74 tệp, 6 HTML, không canonical/sitemap"
+      "detail": "dist sạch: 89 tệp, 7 HTML, kho manifest + tệp mẫu, không canonical/sitemap"
     },
     {
       "id": "A1",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
-      "name": "5 trang: title + description duy nhất, lang=vi, đúng 1 h1",
+      "name": "6 trang: title + description duy nhất, lang=vi, đúng 1 h1",
       "ok": true,
-      "detail": "5 title & 5 description khác nhau; 1 h1/trang"
+      "detail": "6 title & 6 description khác nhau; 1 h1/trang"
     },
     {
       "id": "A2",
@@ -57,35 +57,35 @@
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
       "name": "Không console error/warning, pageerror, requestfailed hay HTTP ≥ 400",
       "ok": true,
-      "detail": "5/5 trang sạch (sau khi cuộn hết trang)"
+      "detail": "6/6 trang sạch (sau khi cuộn hết trang)"
     },
     {
       "id": "A5",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
       "name": "Ảnh hiển thị tải đủ; mọi ảnh có width/height/alt; ảnh dưới màn hình dùng loading=\"lazy\" (ảnh trong tab ẩn kiểm ở C2)",
       "ok": true,
-      "detail": "26 ảnh (18 lazy đã tải, 6 trong tab ẩn chờ mở) đủ kích thước & alt"
+      "detail": "33 ảnh (25 lazy đã tải, 6 trong tab ẩn chờ mở) đủ kích thước & alt"
     },
     {
       "id": "A6",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
-      "name": "Cấp heading không nhảy bậc trên cả 5 trang",
+      "name": "Cấp heading không nhảy bậc trên cả 6 trang",
       "ok": true,
       "detail": "h1 → h2 → h3 hợp lệ"
     },
     {
       "id": "A7",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
-      "name": "JSON-LD hợp lệ trên cả 5 trang",
+      "name": "JSON-LD hợp lệ trên cả 6 trang",
       "ok": true,
-      "detail": "5 khối JSON-LD parse thành công"
+      "detail": "6 khối JSON-LD parse thành công"
     },
     {
       "id": "A8",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
       "name": "Mọi liên kết/tài nguyên nội bộ đều tồn tại (kể cả #fragment)",
       "ok": true,
-      "detail": "17 URL nội bộ (kèm fragment) đều 200 & tồn tại đích"
+      "detail": "26 URL nội bộ (kèm fragment) đều 200 & tồn tại đích"
     },
     {
       "id": "A9",
@@ -99,14 +99,14 @@
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
       "name": "Nhãn trung thực: dự án mẫu / hư cấu / CC0; không mailto-tel, không placeholder",
       "ok": true,
-      "detail": "cả 5 trang dán nhãn mẫu/hư cấu/CC0; không bịa liên hệ"
+      "detail": "cả 6 trang dán nhãn mẫu/hư cấu/CC0; không bịa liên hệ"
     },
     {
       "id": "A11",
       "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
-      "name": "Reveal khi cuộn: mọi .reveal trên 4 trang giới thiệu đều .is-visible sau khi cuộn hết trang (studio không dùng reveal)",
+      "name": "Reveal khi cuộn: mọi .reveal trên 5 trang giới thiệu (kể cả kho.html) đều .is-visible sau khi cuộn hết trang (studio không dùng reveal)",
       "ok": true,
-      "detail": "index.html:9/9 · mau.html:3/3 · quy-trinh.html:11/11 · brief.html:1/1 · studio.html:0 reveal (nội dung luôn hiện)"
+      "detail": "index.html:9/9 · mau.html:3/3 · quy-trinh.html:11/11 · brief.html:1/1 · kho.html:7/7 · studio.html:0 reveal (nội dung luôn hiện)"
     },
     {
       "id": "A12",
@@ -132,37 +132,37 @@
     {
       "id": "B1",
       "group": "3. Responsive 320 → 1440",
-      "name": "Không tràn ngang ở 320px (5 trang, sau khi cuộn hết)",
+      "name": "Không tràn ngang ở 320px (6 trang, sau khi cuộn hết)",
       "ok": true,
-      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+      "detail": "scrollWidth = innerWidth ở 6/6 trang"
     },
     {
       "id": "B2",
       "group": "3. Responsive 320 → 1440",
-      "name": "Không tràn ngang ở 375px (5 trang, sau khi cuộn hết)",
+      "name": "Không tràn ngang ở 375px (6 trang, sau khi cuộn hết)",
       "ok": true,
-      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+      "detail": "scrollWidth = innerWidth ở 6/6 trang"
     },
     {
       "id": "B3",
       "group": "3. Responsive 320 → 1440",
-      "name": "Không tràn ngang ở 768px (5 trang, sau khi cuộn hết)",
+      "name": "Không tràn ngang ở 768px (6 trang, sau khi cuộn hết)",
       "ok": true,
-      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+      "detail": "scrollWidth = innerWidth ở 6/6 trang"
     },
     {
       "id": "B4",
       "group": "3. Responsive 320 → 1440",
-      "name": "Không tràn ngang ở 1024px (5 trang, sau khi cuộn hết)",
+      "name": "Không tràn ngang ở 1024px (6 trang, sau khi cuộn hết)",
       "ok": true,
-      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+      "detail": "scrollWidth = innerWidth ở 6/6 trang"
     },
     {
       "id": "B5",
       "group": "3. Responsive 320 → 1440",
-      "name": "Không tràn ngang ở 1440px (5 trang, sau khi cuộn hết)",
+      "name": "Không tràn ngang ở 1440px (6 trang, sau khi cuộn hết)",
       "ok": true,
-      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+      "detail": "scrollWidth = innerWidth ở 6/6 trang"
     },
     {
       "id": "B6",
@@ -176,7 +176,7 @@
       "group": "3. Responsive 320 → 1440",
       "name": "Vùng chạm chính ≥ 44px ở 375px (nút, tab, filter, summary, ô nhập, label choice)",
       "ok": true,
-      "detail": "82 phần tử tương tác đều ≥ 44×44px"
+      "detail": "94 phần tử tương tác đều ≥ 44×44px"
     },
     {
       "id": "C1",
@@ -358,7 +358,7 @@
       "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
       "name": "Video lazy: chưa mở thì không có <video>; mở mẫu motion mới tải, đúng 1920×1080/33,3s, đóng thì xóa",
       "ok": true,
-      "detail": "1920×1080 · 33.27s · phát được (t=0.28s) · đóng → 0 video"
+      "detail": "1920×1080 · 33.27s · phát được (t=0.12s) · đóng → 0 video"
     },
     {
       "id": "E13",
@@ -435,7 +435,7 @@
       "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
       "name": "Lưu nháp localStorage (ags.brief.v1) và khôi phục sau khi tải lại",
       "ok": true,
-      "detail": "đã lưu JSON v1 → reload khôi phục đủ trường; “Đã khôi phục bản nháp lưu trên máy bạn lúc 17:40”"
+      "detail": "đã lưu JSON v1 → reload khôi phục đủ trường; “Đã khôi phục bản nháp lưu trên máy bạn lúc 19:59”"
     },
     {
       "id": "F9",
@@ -456,7 +456,7 @@
       "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
       "name": "Ví dụ mẫu: điền đủ Trà Mây (hư cấu), 5 đầu ra, meter 5/5, có nhãn ví dụ, lưu nháp ngay",
       "ok": true,
-      "detail": "“Trà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)” · 5 đầu ra · 5/5 · “Đã lưu nháp trên máy bạn lúc 17:40”"
+      "detail": "“Trà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)” · 5 đầu ra · 5/5 · “Đã lưu nháp trên máy bạn lúc 19:59”"
     },
     {
       "id": "F12",
@@ -540,7 +540,7 @@
       "group": "9. Điều hướng chuỗi giữa các trang & anchor sâu",
       "name": "Anchor sâu từ footer: index → quy-trinh.html#kiem-chung cuộn tới đúng mục",
       "ok": true,
-      "detail": "URL có #kiem-chung · mục nằm trong khung nhìn (scrollY=2733, top=810)"
+      "detail": "URL có #kiem-chung · mục nằm trong khung nhìn (scrollY=2732, top=811)"
     },
     {
       "id": "J1",
@@ -589,7 +589,7 @@
       "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
       "name": "Xuất Bài trình bày thật: PNG slide 1 1920×1080, PDF 5 trang 960×540pt, PPTX 5 slide native + ghi chú, không có ảnh nhúng",
       "ok": true,
-      "detail": "PNG 200711 B · PDF 592589 B (5 trang, 5 DCTDecode, MediaBox 960×540) · PPTX 117462 B: 5 sldId, 5 slide + 5 notes XML, 0 ảnh nhúng/media, có chữ tiếng Việt + ghi chú; trạng thái “Sẵn sàng xuất”"
+      "detail": "PNG 200711 B · PDF 592579 B (5 trang, 5 DCTDecode, MediaBox 960×540) · PPTX 117462 B: 5 sldId, 5 slide + 5 notes XML, 0 ảnh nhúng/media, có chữ tiếng Việt + ghi chú; trạng thái “Sẵn sàng xuất”"
     },
     {
       "id": "J8",
@@ -631,7 +631,7 @@
       "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
       "name": "Giảm chuyển động & không JavaScript: vẫn dùng được editor; thông báo noscript rõ ràng, không tràn ngang",
       "ok": true,
-      "detail": "giảm chuyển động: transition/animation ≈ 0, editor vẫn vẽ lại ảnh khi sửa; không JS: thông báo “Xưởng thiết kế cần JavaScript” hiện rõ, link mau.html + brief.html, app ẩn, nav 5 link, 375px không tràn"
+      "detail": "giảm chuyển động: transition/animation ≈ 0, editor vẫn vẽ lại ảnh khi sửa; không JS: thông báo “Xưởng thiết kế cần JavaScript” hiện rõ, link mau.html + brief.html, app ẩn, nav 6 link, 375px không tràn"
     },
     {
       "id": "J14",
@@ -646,6 +646,97 @@
       "name": "Giới hạn 40 dự án: tạo 37 dự án qua UI đủ 40 tên duy nhất; chặn tạo/nhân bản kèm thông báo; xóa 1 thì tạo lại được",
       "ok": true,
       "detail": "tạo 37 dự án qua UI → 40 thẻ/40 bản lưu, tên “Poster mới”…“Poster mới 37” duy nhất; tạo/nhân bản khi đủ bị chặn kèm thông báo; xóa 1 rồi tạo lại được (40)"
+    },
+    {
+      "id": "K1",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Manifest kho: 7 tệp mẫu thật, schema hợp lệ, đủ byte & chữ ký định dạng, không tệp mồ côi",
+      "ok": true,
+      "detail": "7 mục (poster 2, infographic 2, slides 3) · 7 tệp + 3 thumb đúng byte & chữ ký PNG/PDF/JPEG/PPTX"
+    },
+    {
+      "id": "K2",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "HTTP: manifest + 7 tệp + 3 thumb đều 200, đúng Content-Type và đủ byte",
+      "ok": true,
+      "detail": "manifest JSON + 7 tệp (1675 KB) + 3 thumb: 200, đúng MIME, khớp byte"
+    },
+    {
+      "id": "K3",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Trang kho.html: 7 thẻ đủ tiêu đề/meta/nhãn mẫu, ảnh thumb tải đủ, nút tải thật (tải được tệp), thẻ động không dùng .reveal",
+      "ok": true,
+      "detail": "7 thẻ + 7 thumb (560×h) + 7 nút tải ≥44px; bấm tải tra-may-poster-ra-mat-poster.png nhận đủ 202376 B; 0 lỗi runtime"
+    },
+    {
+      "id": "K4",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Bộ lọc kho: aria-pressed, ẩn/hiện thẻ, bộ đếm hiển thị đúng theo từng loại",
+      "ok": true,
+      "detail": "slides:3 → poster:2 → infographic:2 → all:7 · aria-pressed & bộ đếm khớp"
+    },
+    {
+      "id": "K5",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Lỗi tải manifest (HTTP 503 → sai cấu trúc → thử lại): hiện #kho-error, ẩn lưới, nút “Thử tải lại” phục hồi 7 thẻ",
+      "ok": true,
+      "detail": "503 → lỗi rõ + nút thử lại 44px; JSON sai → báo sai cấu trúc; thử lại → 7 thẻ, ẩn lỗi"
+    },
+    {
+      "id": "K6",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Bảo mật & minh bạch: không token/bí mật trong dist; UI kho/xưởng nói rõ công khai, fine-grained PAT, localStorage; không innerHTML",
+      "ok": true,
+      "detail": "29 tệp quét sạch bí mật; kho.html/studio.html đủ lời giải thích công khai + PAT + localStorage; kho.js trang không innerHTML; client thuần logic"
+    },
+    {
+      "id": "K7",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Đơn vị client kho: token chỉ nhận github_pat_/ghp_ và không lộ trong lỗi; lưu/xóa storage; manifest, tên tệp, base64, entry, merge, phân loại lỗi",
+      "ok": true,
+      "detail": "token (fine-grained/classic, không lộ token trong lỗi) · storage lỗi/không có · manifest · 11 tên tệp xấu bị chặn · entry + merge không nhân đôi/không sửa input · base64 40KB + tiếng Việt · 10 mã lỗi GitHub"
+    },
+    {
+      "id": "K8",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "checkToken (mock): xác nhận quyền push + login; 401/403/thiếu quyền ghi/404/429/5xx/mất mạng; token chỉ nằm trong header Authorization",
+      "ok": true,
+      "detail": "push=true OK (2 call, header chuẩn, token không vào URL); push=false/401/403/404/429/5xx/network/token sai đúng mã lỗi & không lộ token; /user lỗi 500 không chặn khi đã có quyền ghi"
+    },
+    {
+      "id": "K9",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "uploadExportToKho (mock 2 nhánh): blob→tree→commit→PATCH không force cho gh-pages (kho/) & main (src/kho/); manifest gộp đúng; chờ live 200; không lộ token",
+      "ok": true,
+      "detail": "2 nhánh × 3 blob → 2 tree (base_tree đúng) → 2 commit → 2 PATCH force=false; manifest gh-pages 2 mục (thay bản cũ cùng id, giữ mẫu), main 1 mục; live HEAD 200; 13 phase; token chỉ ở header"
+    },
+    {
+      "id": "K10",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "uploadExportToKho: non-fast-forward tự thử lại tối đa 2 lần rồi mới báo lỗi; main lỗi sau gh-pages → partial kèm link bản công khai & entry",
+      "ok": true,
+      "detail": "retry 1 lần (9 blob, 3 tree, 3 commit, 3 PATCH force=false, manifest không nhân đôi); hết lượt sau 3 PATCH → non-fast-forward, không đổi nhánh; main lỗi 500 → partial (1 commit gh-pages, link live + entry), không chờ live"
+    },
+    {
+      "id": "K11",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "uploadExportToKho: chờ live (404→404→200 · hết lượt · mất mạng · tắt chờ), không thumb vẫn ghi, manifest pretty + newline, validate trước khi gọi mạng, manifest hỏng dừng an toàn, lỗi API đúng mã",
+      "ok": true,
+      "detail": "live 404×2→200 (3 HEAD) · hết lượt (3) · mất mạng (0) · tắt chờ (0 HEAD, không thumb → 2 blob/nhánh, thumb rỗng) · manifest pretty + \\n · 8 validate không gọi mạng · 5 kiểu manifest hỏng dừng trước blob · 6 lỗi API + network đúng mã"
+    },
+    {
+      "id": "K12",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Xưởng → Kho (mock GitHub API + live HEAD): xuất PNG, hộp thoại kết nối (rỗng/sai định dạng/ẩn-hiện/375px), kiểm tra token + lưu localStorage, đưa lên kho 2 nhánh, manifest gộp, link công khai, reload giữ token, ngắt kết nối",
+      "ok": true,
+      "detail": "PNG 202376 B → hộp thoại (rỗng/sai định dạng không gọi API; ẩn-hiện; 375px vừa màn hình, nút ≥44px) → kết nối @kimquan2005-a11y (2 call) → localStorage → upload 6 blob thật (tệp trùng byte PNG xuất, thumb JPEG), 2 tree, 2 commit, 2 PATCH force=false, manifest gộp giữ “mau-cu”, HEAD live 200 → link công khai; reload giữ token; ngắt kết nối xóa sạch; token không lọt DOM"
+    },
+    {
+      "id": "K13",
+      "group": "11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho",
+      "name": "Xưởng → Kho (mock 401 khi ghi ref): báo lỗi rõ trong #kho-upload-status, gợi ý “Quản lý kết nối…”, không lộ token, nút bật lại, token không bị xóa",
+      "ok": true,
+      "detail": "PATCH 401 → dừng ở nhánh gh-pages (3 blob, 1 tree, 1 commit, 1 PATCH, 0 HEAD); thông báo lỗi đúng + gợi ý thay token; nút bật lại; token vẫn lưu nhưng không lọt DOM; 0 lỗi console"
     }
   ]
 }

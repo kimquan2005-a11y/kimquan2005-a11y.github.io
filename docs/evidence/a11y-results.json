@@ -2,7 +2,7 @@
   "suite": "tests/a11y-check.mjs",
   "tool": "@axe-core/playwright",
   "axeVersion": "4.14.1",
-  "executedAt": "2026-12-20T10:44:54.932Z",
+  "executedAt": "2026-12-20T12:53:12.322Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -14,8 +14,8 @@
   "targetDir": "dist",
   "baseUrl": "http://127.0.0.1:4318",
   "browser": "Google Chrome 159.0.8154.108",
-  "durationMs": 127724,
-  "totalScans": 38,
+  "durationMs": 252569,
+  "totalScans": 40,
   "scansWithViolations": 0,
   "totalViolations": 0,
   "totalRuleNodeViolations": 0,
@@ -27,7 +27,7 @@
   },
   "ruleCounts": {},
   "runErrors": 0,
-  "totalPasses": 1632,
+  "totalPasses": 1722,
   "scans": [
     {
       "name": "desktop-1440:index.html",
@@ -44,7 +44,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 9
+          "nodes": 10
         }
       ],
       "consoleIssues": []
@@ -64,7 +64,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 14
+          "nodes": 15
         }
       ],
       "consoleIssues": []
@@ -104,7 +104,27 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 3
+          "nodes": 5
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:kho.html",
+      "url": "/kho.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 45,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
         }
       ],
       "consoleIssues": []
@@ -119,12 +139,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
           "nodes": 17
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -144,7 +169,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 4
+          "nodes": 5
         }
       ],
       "consoleIssues": []
@@ -230,6 +255,26 @@
       "consoleIssues": []
     },
     {
+      "name": "mobile-375:kho.html",
+      "url": "/kho.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 45,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
       "name": "mobile-375:studio.html",
       "url": "/studio.html",
       "viewport": {
@@ -239,12 +284,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 12
+          "nodes": 13
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -284,7 +334,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 9
+          "nodes": 10
         }
       ],
       "consoleIssues": []
@@ -558,12 +608,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 16
+          "nodes": 17
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -578,12 +633,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 13
+          "nodes": 14
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -598,12 +658,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 43,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 16
+          "nodes": 17
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -618,12 +683,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 18
+          "nodes": 20
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -638,12 +708,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 46,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 13
+          "nodes": 14
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -658,12 +733,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 46,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 13
+          "nodes": 14
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -678,12 +758,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 47,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 13
+          "nodes": 14
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -698,12 +783,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 47,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 17
+          "nodes": 18
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -718,12 +808,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 13
+          "nodes": 14
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -738,12 +833,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 46,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 12
+          "nodes": 13
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -758,12 +858,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 47,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 12
+          "nodes": 13
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []
@@ -778,12 +883,17 @@
       "violations": [],
       "violationCount": 0,
       "passesCount": 39,
-      "incompleteCount": 1,
+      "incompleteCount": 2,
       "incomplete": [
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 11
+          "nodes": 12
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodes": 1
         }
       ],
       "consoleIssues": []

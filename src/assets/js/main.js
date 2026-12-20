@@ -12,7 +12,7 @@
   /* ---------- Menu mobile (drawer + focus trap) ---------- */
   var nav = document.getElementById('site-nav');
   var navToggle = document.querySelector('.nav-toggle');
-  var desktopQuery = window.matchMedia('(min-width: 1081px)');
+  var desktopQuery = window.matchMedia('(min-width: 1280px)');
   var lastFocusBeforeMenu = null;
 
   function menuIsOpen() {

@@ -22,13 +22,21 @@ import {
   clampText
 } from './store.js';
 import { makeMeasurer, buildScene } from './scenes.js';
-import { renderScene } from './render.js';
-import { exportPNG, exportPDF, exportPPTX, ensureFonts } from './exporters.js';
+import { renderScene, ensureCanvasFonts } from './render.js';
 import { schemaFor, getByPath, setByPath, newListItem } from './schema.js';
 import { h, buildProjectCard, buildThemePicker, buildSlideManager, buildInspectorFields, idPart } from './views.js';
+import { KHO_REPO, checkToken, loadToken, saveToken, clearToken, uploadExportToKho } from './kho.js';
+
+const KHO_PHASE_LABEL = {
+  ref: 'đọc nhánh',
+  manifest: 'đọc manifest',
+  blobs: 'tạo blob',
+  tree: 'tạo cây tệp',
+  'ref-update': 'cập nhật nhánh'
+};
 
 const PREVIEW_SCALE = { poster: 0.62, infographic: 0.5, slides: 0.56 };
-const THUMB_SCALE = { poster: 0.4, infographic: 0.4, slides: 0.36 };
+const THUMB_SCALE = { poster: 0.36, infographic: 0.34, slides: 0.28 };
 const SLIDE_THUMB_SCALE = 0.11;
 const SAVE_DEBOUNCE_MS = 450;
 const BUSY_TEXT = {
@@ -51,11 +59,31 @@ const app = {
   saveTimer: null,
   lastSavedAt: null,
   busyExport: null,
-  confirmDeleteSlide: false
+  confirmDeleteSlide: false,
+  lastExport: null,
+  khoToken: '',
+  khoLogin: '',
+  khoBusy: false,
+  khoDialogBusy: false
 };
 
 let measurer = null;
+let thumbPaintToken = 0;
+let thumbObserver = null;
+let exportersModulePromise = null;
 const dom = {};
+
+function disconnectThumbObserver() {
+  if (thumbObserver) {
+    thumbObserver.disconnect();
+    thumbObserver = null;
+  }
+}
+
+function loadExporters() {
+  if (!exportersModulePromise) exportersModulePromise = import('./exporters.js');
+  return exportersModulePromise;
+}
 
 /* ---------- Tiện ích ---------- */
 
@@ -189,7 +217,87 @@ function paintProjectThumb(project, canvas) {
   }
 }
 
-function renderDashboard() {
+function scheduleThumbPaint(items, onDone) {
+  disconnectThumbObserver();
+  const token = ++thumbPaintToken;
+  if (!items.length) {
+    if (onDone) onDone();
+    return;
+  }
+
+  const paintQueue = (queue, doneCb) => {
+    let idx = 0;
+    const step = () => {
+      if (token !== thumbPaintToken) return;
+      if (idx >= queue.length) {
+        if (doneCb) doneCb();
+        return;
+      }
+      const { project, canvas } = queue[idx++];
+      if (canvas.dataset.painted !== '1') {
+        paintProjectThumb(project, canvas);
+        canvas.dataset.painted = '1';
+      }
+      if (idx < queue.length) setTimeout(step, 0);
+      else if (doneCb) doneCb();
+    };
+    setTimeout(step, 0);
+  };
+
+  if (typeof IntersectionObserver !== 'function') {
+    paintQueue(items, onDone);
+    return;
+  }
+
+  const map = new Map();
+  for (const item of items) map.set(item.canvas, item);
+  let settled = false;
+  const finishOnce = () => {
+    if (settled) return;
+    settled = true;
+    if (onDone) onDone();
+  };
+
+  // Trên mobile, danh sách dự án nằm dưới fold (y ≈ 1275px > 915px): chỉ vẽ canvas
+  // khi thẻ sắp vào màn hình để tránh chặn main thread / TBT khi mới mở trang.
+  let initialResolved = false;
+  thumbObserver = new IntersectionObserver(
+    (entries) => {
+      if (token !== thumbPaintToken) return;
+      const visible = [];
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = map.get(entry.target);
+        if (!item) continue;
+        thumbObserver.unobserve(entry.target);
+        visible.push(item);
+      }
+      if (visible.length) {
+        paintQueue(visible, () => {
+          if (!initialResolved) {
+            initialResolved = true;
+            finishOnce();
+          }
+        });
+      } else if (!initialResolved) {
+        initialResolved = true;
+        finishOnce();
+      }
+    },
+    { rootMargin: '100px 0px' }
+  );
+
+  for (const item of items) thumbObserver.observe(item.canvas);
+  setTimeout(() => {
+    if (token !== thumbPaintToken) return;
+    if (!initialResolved) {
+      initialResolved = true;
+      finishOnce();
+    }
+  }, 150);
+}
+
+function renderDashboard({ onThumbsReady } = {}) {
   const counts = { all: app.projects.length, poster: 0, infographic: 0, slides: 0 };
   for (const p of app.projects) counts[p.type] = (counts[p.type] || 0) + 1;
 
@@ -202,10 +310,11 @@ function renderDashboard() {
 
   const list = app.filter === 'all' ? app.projects : app.projects.filter((p) => p.type === app.filter);
   const frag = document.createDocumentFragment();
+  const pendingThumbs = [];
   for (const project of list) {
     const card = buildProjectCard(project);
     const canvas = card.querySelector('.project-thumb-canvas');
-    if (canvas) paintProjectThumb(project, canvas);
+    if (canvas) pendingThumbs.push({ project, canvas });
     frag.append(card);
   }
   dom.grid.replaceChildren(frag);
@@ -224,6 +333,19 @@ function renderDashboard() {
       dom.emptyText.textContent = `Không có dự án ${label} nào. Chuyển bộ lọc sang “Tất cả” hoặc tạo dự án mới.`;
     }
   }
+  scheduleThumbPaint(pendingThumbs, onThumbsReady);
+}
+
+function repaintVisibleThumbs(onDone) {
+  if (app.view !== 'dashboard') return false;
+  const pending = [];
+  for (const card of dom.grid.querySelectorAll('.project-card')) {
+    const project = getProject(card.dataset.id);
+    const canvas = card.querySelector('.project-thumb-canvas');
+    if (project && canvas) pending.push({ project, canvas });
+  }
+  scheduleThumbPaint(pending, onDone);
+  return true;
 }
 
 function setCardMode(card, mode) {
@@ -322,13 +444,23 @@ function openEditor(id) {
   app.slideIndex = 0;
   app.confirmDeleteSlide = false;
   app.busyExport = null;
+  app.lastExport = null;
   setExportStatus('', '');
+  setKhoUploadStatus('', '');
+  renderKhoPanel();
   showView('editor');
   dom.name.value = project.name;
   renderEditor();
   dom.app.scrollIntoView({ block: 'start' });
   dom.editorHeading.focus({ preventScroll: true });
   setStatus(`Đang mở ${project.name}.`);
+  // Chỉ ép nạp đầy đủ mặt chữ canvas (bỏ latin-ext) khi người dùng mở trình biên tập.
+  ensureCanvasFonts().then((loadedFonts) => {
+    if (!loadedFonts || app.view !== 'editor' || app.currentId !== project.id) return;
+    measurer = makeMeasurer();
+    updatePreview();
+    if (project.type === 'slides') paintSlideThumbnails(project);
+  });
 }
 
 function backToDashboard() {
@@ -349,6 +481,8 @@ function backToDashboard() {
   }
   app.currentId = null;
   app.confirmDeleteSlide = false;
+  app.lastExport = null;
+  setKhoUploadStatus('', '');
   showView('dashboard');
   renderDashboard();
   dom.app.scrollIntoView({ block: 'start' });
@@ -626,6 +760,7 @@ function setExportBusy(kind) {
   }
   dom.exportBar.setAttribute('aria-busy', kind ? 'true' : 'false');
   dom.backBtn.disabled = Boolean(kind);
+  syncKhoControls();
 }
 
 function resultMessage(kind, result) {
@@ -646,6 +781,7 @@ async function handleExport(kind) {
   setExportBusy(kind);
   setExportStatus(BUSY_TEXT[kind] || 'Đang chuẩn bị tệp…', 'busy');
   try {
+    const { exportPNG, exportPDF, exportPPTX } = await loadExporters();
     let result;
     if (kind === 'png') result = await exportPNG(snapshot, slideIndex);
     else if (kind === 'pdf') result = await exportPDF(snapshot);
@@ -655,6 +791,9 @@ async function handleExport(kind) {
     app.dirty = true;
     flushSave();
     updateStatusBadge(project);
+    app.lastExport = { kind, result, snapshot, slideIndex, uploaded: null };
+    setKhoUploadStatus('', '');
+    renderKhoPanel();
     setExportStatus(resultMessage(kind, result), 'ok');
   } catch (error) {
     const reason = error && error.message ? error.message : 'lỗi không xác định';
@@ -662,6 +801,251 @@ async function handleExport(kind) {
   } finally {
     app.busyExport = null;
     setExportBusy(null);
+  }
+}
+
+/* ---------- Kho sản phẩm (đưa tệp đã xuất lên GitHub Pages) ---------- */
+
+function setKhoUploadStatus(text, state) {
+  dom.khoUploadStatus.textContent = text || '';
+  dom.khoUploadStatus.dataset.state = state || '';
+}
+
+function setKhoUploadStatusRich(parts, state) {
+  const nodes = parts.map(([type, text, href]) => {
+    if (type === 'link') {
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = text || href;
+      return a;
+    }
+    return document.createTextNode(text);
+  });
+  dom.khoUploadStatus.replaceChildren(...nodes);
+  dom.khoUploadStatus.dataset.state = state || '';
+}
+
+function setKhoTokenStatus(text, state) {
+  dom.khoTokenStatus.textContent = text || '';
+  dom.khoTokenStatus.dataset.state = state || '';
+}
+
+function syncKhoControls() {
+  if (!dom.khoUploadBtn) return;
+  const hasExport = Boolean(app.lastExport);
+  const exportBusy = Boolean(app.busyExport);
+  dom.khoUploadBtn.disabled = !hasExport || exportBusy || app.khoBusy;
+  dom.khoUploadBtn.setAttribute('aria-busy', app.khoBusy ? 'true' : 'false');
+  dom.khoUploadBtn.textContent = app.khoBusy ? 'Đang đưa lên kho…' : 'Đưa lên kho (công khai)';
+  dom.khoConnectBtn.disabled = exportBusy || app.khoBusy;
+  dom.khoConnectBtn.textContent = app.khoToken ? 'Quản lý kết nối…' : 'Kết nối kho…';
+  dom.khoTokenSave.disabled = app.khoDialogBusy;
+  dom.khoTokenClear.disabled = app.khoDialogBusy;
+  dom.khoTokenClear.hidden = !app.khoToken;
+  dom.khoTokenReveal.disabled = app.khoDialogBusy;
+  dom.khoTokenInput.disabled = app.khoDialogBusy;
+}
+
+function renderKhoPanel() {
+  if (!dom.khoPanelState) return;
+  const exp = app.lastExport;
+  if (app.khoToken) {
+    const who = app.khoLogin ? `@${app.khoLogin}` : 'tài khoản của bạn';
+    dom.khoPanelState.textContent = `Đã kết nối GitHub ${who} với ${KHO_REPO}. Token chỉ lưu trong trình duyệt này.`;
+  } else {
+    dom.khoPanelState.textContent = 'Chưa kết nối GitHub — xuất tệp về máy vẫn dùng bình thường.';
+  }
+  if (exp) {
+    const res = exp.result;
+    const fmt = exp.kind.toUpperCase();
+    const size = formatBytes(res.bytes);
+    if (exp.uploaded) {
+      dom.khoUploadHint.textContent = `Đã đưa ${res.filename} (${fmt} · ${size}) lên kho công khai. Xuất tệp khác để đưa thêm, hoặc mở lại liên kết ở trên để tải từ thiết bị khác.`;
+    } else if (!app.khoToken) {
+      dom.khoUploadHint.textContent = `Đã xuất ${res.filename} (${fmt} · ${size}). Bấm “Đưa lên kho (công khai)” để kết nối GitHub rồi lưu đúng tệp này cùng ảnh xem trước — tải được từ thiết bị khác. Tệp trong kho là công khai.`;
+    } else {
+      dom.khoUploadHint.textContent = `Sẵn sàng đưa ${res.filename} (${fmt} · ${size}) cùng ảnh xem trước lên kho công khai trên GitHub Pages. Xuất tệp khác nếu muốn đưa tệp đó thay thế.`;
+    }
+  } else {
+    dom.khoUploadHint.textContent =
+      'Xuất một tệp trước, rồi bấm “Đưa lên kho (công khai)” để lưu chính tệp đó cùng ảnh xem trước lên GitHub Pages — tải được từ điện thoại hay máy tính. Không tự động tải lên; mọi tệp trong kho là công khai.';
+  }
+  syncKhoControls();
+}
+
+function resetKhoTokenInput() {
+  dom.khoTokenInput.value = '';
+  dom.khoTokenInput.type = 'password';
+  dom.khoTokenInput.removeAttribute('aria-invalid');
+  dom.khoTokenReveal.setAttribute('aria-pressed', 'false');
+  dom.khoTokenReveal.textContent = 'Hiện';
+  dom.khoTokenReveal.setAttribute('aria-label', 'Hiện token');
+}
+
+function openKhoDialog(message, state) {
+  if (!dom.khoDialog || typeof dom.khoDialog.showModal !== 'function') {
+    setKhoUploadStatus('Trình duyệt không hỗ trợ hộp thoại kết nối. Hãy dùng Chrome, Edge, Firefox hoặc Safari phiên bản mới hơn.', 'error');
+    return;
+  }
+  resetKhoTokenInput();
+  dom.khoTokenInput.placeholder = app.khoToken ? 'Đã lưu token — dán token mới để thay thế' : 'github_pat_…';
+  if (message) {
+    setKhoTokenStatus(message, state || 'info');
+  } else if (app.khoToken) {
+    setKhoTokenStatus('Token đã được lưu trong trình duyệt này. Dán token mới nếu muốn thay thế, hoặc bấm “Ngắt kết nối” để xóa khỏi máy.', 'ok');
+  } else {
+    setKhoTokenStatus('', '');
+  }
+  syncKhoControls();
+  if (!dom.khoDialog.open) {
+    dom.khoDialog.showModal();
+    document.documentElement.classList.add('dialog-open');
+  }
+  dom.khoTokenInput.focus();
+}
+
+function closeKhoDialog() {
+  if (dom.khoDialog && dom.khoDialog.open) dom.khoDialog.close();
+}
+
+async function handleKhoTokenSubmit(event) {
+  if (event) event.preventDefault();
+  if (app.khoDialogBusy) return;
+  const raw = dom.khoTokenInput.value.trim();
+  if (!raw) {
+    dom.khoTokenInput.setAttribute('aria-invalid', 'true');
+    setKhoTokenStatus('Chưa nhập token GitHub. Dán personal access token fine-grained vào ô token rồi thử lại.', 'error');
+    dom.khoTokenInput.focus();
+    return;
+  }
+  app.khoDialogBusy = true;
+  syncKhoControls();
+  setKhoTokenStatus('Đang kiểm tra token và quyền ghi với GitHub…', 'busy');
+  try {
+    const info = await checkToken({ token: raw });
+    app.khoToken = raw;
+    app.khoLogin = info.login || '';
+    let persisted = Boolean(app.storage);
+    if (persisted) {
+      try {
+        saveToken(app.storage, raw);
+      } catch {
+        persisted = false;
+      }
+    }
+    resetKhoTokenInput();
+    dom.khoTokenInput.placeholder = 'Đã lưu token — dán token mới để thay thế';
+    setKhoTokenStatus(
+      `Đã kết nối ${info.login ? `@${info.login}` : 'tài khoản GitHub'} · có quyền ghi vào ${info.repo}. ${
+        persisted ? 'Token chỉ lưu trong trình duyệt này.' : 'Trình duyệt chặn lưu trữ nên token chỉ dùng trong phiên này.'
+      }`,
+      'ok'
+    );
+    setKhoUploadStatus('', '');
+    renderKhoPanel();
+    setStatus('Đã kết nối GitHub cho Kho sản phẩm.');
+  } catch (error) {
+    const message = error && error.message ? error.message : 'Không kiểm tra được token.';
+    dom.khoTokenInput.setAttribute('aria-invalid', 'true');
+    setKhoTokenStatus(message, 'error');
+  } finally {
+    app.khoDialogBusy = false;
+    syncKhoControls();
+  }
+}
+
+function handleKhoTokenClear() {
+  if (app.khoDialogBusy) return;
+  clearToken(app.storage);
+  app.khoToken = '';
+  app.khoLogin = '';
+  resetKhoTokenInput();
+  dom.khoTokenInput.placeholder = 'github_pat_…';
+  setKhoTokenStatus(
+    'Đã ngắt kết nối và xóa token khỏi trình duyệt này. Muốn thu hồi hẳn, xóa token trong GitHub → Settings → Developer settings → Fine-grained tokens.',
+    'ok'
+  );
+  setKhoUploadStatus('', '');
+  renderKhoPanel();
+  dom.khoTokenInput.focus();
+  setStatus('Đã ngắt kết nối Kho sản phẩm.');
+}
+
+function showKhoUploadSuccess(res) {
+  const parts = [
+    ['text', `Đã đưa ${res.filename} lên kho công khai. `],
+    ['text', res.liveReady ? 'Bản công khai đã sẵn sàng: ' : 'GitHub Pages đang xuất bản (thường 1–2 phút) — tệp sẽ có tại: '],
+    ['link', res.liveUrl, res.liveUrl],
+    ['text', '.']
+  ];
+  setKhoUploadStatusRich(parts, 'ok');
+  renderKhoPanel();
+  setStatus(`Đã đưa ${res.filename} lên Kho sản phẩm.`);
+}
+
+async function handleKhoUpload() {
+  if (app.khoBusy || app.busyExport) return;
+  const exp = app.lastExport;
+  if (!exp) {
+    setKhoUploadStatus('Chưa có tệp xuất nào. Hãy xuất PNG, PDF hoặc PPTX trước rồi bấm “Đưa lên kho (công khai)”.', 'error');
+    return;
+  }
+  if (!app.khoToken) {
+    openKhoDialog('Chưa kết nối GitHub. Dán token fine-grained để cấp quyền ghi kho, kiểm tra xong rồi bấm “Đưa lên kho (công khai)” lần nữa.', 'info');
+    return;
+  }
+  app.khoBusy = true;
+  syncKhoControls();
+  const filename = exp.result.filename;
+  setKhoUploadStatus(`Đang chuẩn bị đưa ${filename} lên kho…`, 'busy');
+  try {
+    let thumbBlob = null;
+    try {
+      const { makeThumbJpeg } = await loadExporters();
+      thumbBlob = await makeThumbJpeg(exp.snapshot, exp.slideIndex);
+    } catch {
+      thumbBlob = null; /* thiếu ảnh xem trước vẫn đưa được tệp */
+    }
+    const res = await uploadExportToKho({
+      token: app.khoToken,
+      exportResult: exp.result,
+      kind: exp.kind,
+      project: exp.snapshot,
+      thumbBlob,
+      onProgress: (phase, branch) => {
+        if (phase === 'encode') setKhoUploadStatus(`Đang mã hoá ${filename} để gửi lên GitHub…`, 'busy');
+        else if (phase === 'retry') setKhoUploadStatus(`Nhánh ${branch} vừa thay đổi từ nơi khác — đang thử lại…`, 'busy');
+        else if (phase === 'wait') setKhoUploadStatus('Đã ghi xong lên GitHub. Đang chờ GitHub Pages xuất bản bản công khai…', 'busy');
+        else if (phase === 'done') setKhoUploadStatus(`Đã ghi ${filename} lên GitHub, đang hoàn tất…`, 'busy');
+        else if (branch) {
+          setKhoUploadStatus(`Đang ghi ${filename} lên nhánh ${branch} (${KHO_PHASE_LABEL[phase] || phase})…`, 'busy');
+        }
+      }
+    });
+    exp.uploaded = res;
+    showKhoUploadSuccess(res);
+  } catch (error) {
+    if (error && error.code === 'partial' && error.partial) {
+      setKhoUploadStatusRich(
+        [
+          ['text', `${error.message} `],
+          ['link', 'Mở bản công khai', error.partial.liveUrl]
+        ],
+        'error'
+      );
+    } else {
+      const message = error && error.message ? error.message : 'Lỗi không xác định.';
+      const needDialog = error && ['token-empty', 'token-format', 'auth', 'forbidden'].includes(error.code);
+      setKhoUploadStatus(
+        `Chưa đưa được ${filename} lên kho: ${message}${needDialog ? ' Bấm “Quản lý kết nối…” để kiểm tra hoặc thay token.' : ''}`,
+        'error'
+      );
+    }
+  } finally {
+    app.khoBusy = false;
+    syncKhoControls();
   }
 }
 
@@ -727,6 +1111,30 @@ function wireEvents() {
   dom.exportPng.addEventListener('click', () => handleExport('png'));
   dom.exportPdf.addEventListener('click', () => handleExport('pdf'));
   dom.exportPptx.addEventListener('click', () => handleExport('pptx'));
+
+  dom.khoConnectBtn.addEventListener('click', () => openKhoDialog('', ''));
+  dom.khoUploadBtn.addEventListener('click', handleKhoUpload);
+  dom.khoDialogClose.addEventListener('click', closeKhoDialog);
+  dom.khoTokenCancel.addEventListener('click', closeKhoDialog);
+  dom.khoDialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('dialog-open');
+    resetKhoTokenInput();
+  });
+  dom.khoDialog.addEventListener('click', (e) => {
+    if (e.target === dom.khoDialog) closeKhoDialog();
+  });
+  dom.khoTokenForm.addEventListener('submit', handleKhoTokenSubmit);
+  dom.khoTokenClear.addEventListener('click', handleKhoTokenClear);
+  dom.khoTokenInput.addEventListener('input', () => {
+    dom.khoTokenInput.removeAttribute('aria-invalid');
+  });
+  dom.khoTokenReveal.addEventListener('click', () => {
+    const shown = dom.khoTokenInput.type === 'text';
+    dom.khoTokenInput.type = shown ? 'password' : 'text';
+    dom.khoTokenReveal.setAttribute('aria-pressed', shown ? 'false' : 'true');
+    dom.khoTokenReveal.textContent = shown ? 'Hiện' : 'Ẩn';
+    dom.khoTokenReveal.setAttribute('aria-label', shown ? 'Hiện token' : 'Ẩn token');
+  });
 
   dom.panel.addEventListener('input', (e) => {
     const target = e.target;
@@ -936,6 +1344,20 @@ function cacheDom() {
   dom.prevSlide = byId('prev-slide');
   dom.nextSlide = byId('next-slide');
   dom.slidePos = byId('slide-pos');
+  dom.khoPanelState = byId('kho-panel-state');
+  dom.khoConnectBtn = byId('kho-connect-btn');
+  dom.khoUploadBtn = byId('kho-upload-btn');
+  dom.khoUploadHint = byId('kho-upload-hint');
+  dom.khoUploadStatus = byId('kho-upload-status');
+  dom.khoDialog = byId('kho-dialog');
+  dom.khoDialogClose = byId('kho-dialog-close');
+  dom.khoTokenForm = byId('kho-token-form');
+  dom.khoTokenInput = byId('kho-token-input');
+  dom.khoTokenReveal = byId('kho-token-reveal');
+  dom.khoTokenStatus = byId('kho-token-status');
+  dom.khoTokenSave = byId('kho-token-save');
+  dom.khoTokenClear = byId('kho-token-clear');
+  dom.khoTokenCancel = byId('kho-token-cancel');
 }
 
 async function boot() {
@@ -950,20 +1372,26 @@ async function boot() {
   app.storageOk = loaded.storageOk;
   app.storageError = loaded.error || null;
   if (app.storageError === 'blocked') app.storageOk = false;
+  app.khoToken = loadToken(app.storage);
   wireEvents();
-  await ensureFonts();
   measurer = makeMeasurer();
   dom.themePicker.replaceChildren(...buildThemePicker());
+  renderKhoPanel();
   dom.app.hidden = false;
   dom.fallback.hidden = true;
   updateStorageBanner();
-  renderDashboard();
-  if (loaded.seededNow) {
-    setStatus(`Đã tạo ${app.projects.length} dự án mẫu Trà Mây (thương hiệu hư cấu) để bạn bắt đầu.`);
-  } else {
-    setStatus(`Xưởng đã sẵn sàng · ${app.projects.length} dự án.`);
-  }
-  document.documentElement.dataset.studioReady = '1';
+  let readyMarked = false;
+  const markReady = () => {
+    if (readyMarked) return;
+    readyMarked = true;
+    if (loaded.seededNow) {
+      setStatus(`Đã tạo ${app.projects.length} dự án mẫu Trà Mây (thương hiệu hư cấu) để bạn bắt đầu.`);
+    } else {
+      setStatus(`Xưởng đã sẵn sàng · ${app.projects.length} dự án.`);
+    }
+    document.documentElement.dataset.studioReady = '1';
+  };
+  renderDashboard({ onThumbsReady: markReady });
 }
 
 boot().catch((error) => {

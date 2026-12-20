@@ -526,11 +526,12 @@ test.describe('Trang 404 & ổn định responsive', () => {
     expect(errors).toEqual([]);
   });
 
-  test('320px: 5 trang không tràn ngang', async ({ page }) => {
+  test('320px: 6 trang không tràn ngang', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
-    for (const file of ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'studio.html']) {
+    for (const file of ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'kho.html', 'studio.html']) {
       await page.goto(`/${file}`);
       if (file === 'studio.html') await studioReady(page);
+      if (file === 'kho.html') await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `${file} tràn ngang ${overflow}px`).toBeLessThanOrEqual(1);
     }

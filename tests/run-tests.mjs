@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { startServer, scrollThrough, assert, PROJECT_ROOT } from './helpers.mjs';
 
 const argv = process.argv.slice(2);
@@ -17,8 +18,10 @@ const PORT = 4317;
 const BASE = `http://127.0.0.1:${PORT}`;
 const EVIDENCE_DIR = path.join(PROJECT_ROOT, 'docs', 'evidence');
 fs.mkdirSync(EVIDENCE_DIR, { recursive: true });
+// Client GitHub của Kho (thuần logic, không đụng DOM) — nạp thẳng vào Node để kiểm thử đơn vị và mock API.
+const KhoClient = await import(pathToFileURL(path.join(PROJECT_ROOT, DIR, 'assets', 'js', 'studio', 'kho.js')).href);
 
-const MAIN_PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'studio.html'];
+const MAIN_PAGES = ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'kho.html', 'studio.html'];
 const results = [];
 let currentGroup = 'Khác';
 const startedAt = Date.now();
@@ -159,7 +162,7 @@ try {
       const res = runBuild({ SITE_URL: FAKE_SITE });
       assert(res.status === 0, `build thoát mã ${res.status}: ${res.stderr || res.stdout}`);
       const dist = path.join(PROJECT_ROOT, 'dist');
-      const expected = { 'index.html': `${FAKE_SITE}/`, 'mau.html': `${FAKE_SITE}/mau.html`, 'quy-trinh.html': `${FAKE_SITE}/quy-trinh.html`, 'brief.html': `${FAKE_SITE}/brief.html`, 'studio.html': `${FAKE_SITE}/studio.html` };
+      const expected = { 'index.html': `${FAKE_SITE}/`, 'mau.html': `${FAKE_SITE}/mau.html`, 'quy-trinh.html': `${FAKE_SITE}/quy-trinh.html`, 'brief.html': `${FAKE_SITE}/brief.html`, 'kho.html': `${FAKE_SITE}/kho.html`, 'studio.html': `${FAKE_SITE}/studio.html` };
       for (const [file, pageUrl] of Object.entries(expected)) {
         const html = fs.readFileSync(path.join(dist, file), 'utf8');
         assert(html.includes(`<link rel="canonical" href="${pageUrl}">`), `${file}: thiếu canonical ${pageUrl}`);
@@ -172,12 +175,12 @@ try {
       assert(html404.includes('name="robots" content="noindex, follow"'), '404.html thiếu noindex');
       const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
       const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-      assert(locs.length === 5, `sitemap có ${locs.length} loc, cần 5`);
+      assert(locs.length === 6, `sitemap có ${locs.length} loc, cần 6`);
       for (const url of Object.values(expected)) assert(locs.includes(url), `sitemap thiếu ${url}`);
       assert(!sitemap.includes('404'), 'sitemap không được chứa 404');
       const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
       assert(robots.includes(`Sitemap: ${FAKE_SITE}/sitemap.xml`), 'robots.txt thiếu dòng Sitemap');
-      return '5 canonical + 5 og:url + sitemap 5 URL + robots Sitemap; 404 giữ noindex';
+      return '6 canonical + 6 og:url + sitemap 6 URL + robots Sitemap; 404 giữ noindex';
     });
 
     await check('G2', 'Build từ chối SITE_URL không hợp lệ (không bịa domain)', async () => {
@@ -187,24 +190,25 @@ try {
       return `exit=${res.status}`;
     });
 
-    await check('G3', 'Build không SITE_URL: không canonical, không sitemap, đủ 6 trang HTML + robots', async () => {
+    await check('G3', 'Build không SITE_URL: không canonical, không sitemap, đủ 7 trang HTML + robots + manifest kho', async () => {
       const res = runBuild({}, ['SITE_URL']);
       assert(res.status === 0, `build thoát mã ${res.status}: ${res.stderr || res.stdout}`);
       const dist = path.join(PROJECT_ROOT, 'dist');
-      for (const file of ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'studio.html']) {
+      for (const file of ['index.html', 'mau.html', 'quy-trinh.html', 'brief.html', 'kho.html', 'studio.html']) {
         const html = fs.readFileSync(path.join(dist, file), 'utf8');
         assert(!html.includes('rel="canonical"'), `${file}: không được có canonical khi thiếu SITE_URL`);
         assert(!html.includes('og:url'), `${file}: không được có og:url khi thiếu SITE_URL`);
       }
       const htmlCount = fs.readdirSync(dist).filter((f) => f.endsWith('.html')).length;
-      assert(htmlCount === 6, `dist có ${htmlCount} tệp HTML, cần 6 (5 trang + 404)`);
+      assert(htmlCount === 7, `dist có ${htmlCount} tệp HTML, cần 7 (6 trang + 404)`);
+      assert(fs.existsSync(path.join(dist, 'kho', 'manifest.json')), 'dist thiếu kho/manifest.json');
       assert(!fs.existsSync(path.join(dist, 'sitemap.xml')), 'không được sinh sitemap.xml khi thiếu SITE_URL');
       const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
       assert(!/^Sitemap:/m.test(robots), 'robots.txt không được có Sitemap khi thiếu SITE_URL');
       const fileCount = fs.readdirSync(dist, { recursive: true }).map(String).filter((rel) => {
         try { return fs.statSync(path.join(dist, rel)).isFile(); } catch { return false; }
       }).length;
-      return `dist sạch: ${fileCount} tệp, 6 HTML, không canonical/sitemap`;
+      return `dist sạch: ${fileCount} tệp, 7 HTML, kho manifest + tệp mẫu, không canonical/sitemap`;
     });
 
     const clean = runBuild({}, ['SITE_URL']);
@@ -226,6 +230,7 @@ try {
     for (const file of MAIN_PAGES) {
       const issues = watch(page);
       await page.goto(`${BASE}/${file}`, { waitUntil: 'networkidle' });
+      if (file === 'kho.html') await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
       await scrollThrough(page);
       await page.waitForFunction(() => Array.from(document.images).every((img) => img.complete), null, { timeout: 20000 }).catch(() => {});
       factsByPage[file] = await collectFacts(page);
@@ -242,7 +247,7 @@ try {
   });
   await ctxRead.close();
 
-  await check('A1', '5 trang: title + description duy nhất, lang=vi, đúng 1 h1', async () => {
+  await check('A1', '6 trang: title + description duy nhất, lang=vi, đúng 1 h1', async () => {
     const titles = new Set();
     const descriptions = new Set();
     for (const file of MAIN_PAGES) {
@@ -256,9 +261,9 @@ try {
       assert(f.h1s.length === 1, `${file}: có ${f.h1s.length} h1`);
       assert(f.h1s[0].length > 5, `${file}: h1 rỗng`);
     }
-    assert(titles.size === 5, 'title bị trùng giữa các trang');
-    assert(descriptions.size === 5, 'description bị trùng giữa các trang');
-    return '5 title & 5 description khác nhau; 1 h1/trang';
+    assert(titles.size === 6, 'title bị trùng giữa các trang');
+    assert(descriptions.size === 6, 'description bị trùng giữa các trang');
+    return '6 title & 6 description khác nhau; 1 h1/trang';
   });
 
   await check('A2', 'Landmarks đủ, skip-link là focusable đầu tiên và trỏ tới #main', async () => {
@@ -272,7 +277,7 @@ try {
   });
 
   await check('A3', 'aria-current="page" đúng trên nav từng trang', async () => {
-    const expected = { 'index.html': 'index.html', 'mau.html': 'mau.html', 'quy-trinh.html': 'quy-trinh.html', 'brief.html': 'brief.html', 'studio.html': 'studio.html' };
+    const expected = { 'index.html': 'index.html', 'mau.html': 'mau.html', 'quy-trinh.html': 'quy-trinh.html', 'brief.html': 'brief.html', 'kho.html': 'kho.html', 'studio.html': 'studio.html' };
     for (const file of MAIN_PAGES) {
       const cur = factsByPage[file].current;
       assert(cur.length === 1 && cur[0].href === expected[file], `${file}: aria-current = ${JSON.stringify(cur)}`);
@@ -284,7 +289,7 @@ try {
     for (const file of MAIN_PAGES) {
       assert(issuesByPage[file].length === 0, `${file}: ${issuesByPage[file].slice(0, 3).join(' | ')}`);
     }
-    return '5/5 trang sạch (sau khi cuộn hết trang)';
+    return '6/6 trang sạch (sau khi cuộn hết trang)';
   });
 
   await check('A5', 'Ảnh hiển thị tải đủ; mọi ảnh có width/height/alt; ảnh dưới màn hình dùng loading="lazy" (ảnh trong tab ẩn kiểm ở C2)', async () => {
@@ -306,7 +311,7 @@ try {
     return `${total} ảnh (${lazy} lazy đã tải, ${deferred} trong tab ẩn chờ mở) đủ kích thước & alt`;
   });
 
-  await check('A6', 'Cấp heading không nhảy bậc trên cả 5 trang', async () => {
+  await check('A6', 'Cấp heading không nhảy bậc trên cả 6 trang', async () => {
     for (const file of MAIN_PAGES) {
       const bad = headingSkips(factsByPage[file].headings);
       assert(bad.length === 0, `${file}: ${bad.join('; ')}`);
@@ -314,7 +319,7 @@ try {
     return 'h1 → h2 → h3 hợp lệ';
   });
 
-  await check('A7', 'JSON-LD hợp lệ trên cả 5 trang', async () => {
+  await check('A7', 'JSON-LD hợp lệ trên cả 6 trang', async () => {
     let scripts = 0;
     for (const file of MAIN_PAGES) {
       const blocks = factsByPage[file].jsonLd;
@@ -386,10 +391,10 @@ try {
       const contacts = f.anchors.filter((h) => h && /^(mailto:|tel:)/i.test(h));
       assert(contacts.length === 0, `${file}: có liên hệ chưa xác nhận ${contacts.join(', ')}`);
     }
-    return 'cả 5 trang dán nhãn mẫu/hư cấu/CC0; không bịa liên hệ';
+    return 'cả 6 trang dán nhãn mẫu/hư cấu/CC0; không bịa liên hệ';
   });
 
-  await check('A11', 'Reveal khi cuộn: mọi .reveal trên 4 trang giới thiệu đều .is-visible sau khi cuộn hết trang (studio không dùng reveal)', async () => {
+  await check('A11', 'Reveal khi cuộn: mọi .reveal trên 5 trang giới thiệu (kể cả kho.html) đều .is-visible sau khi cuộn hết trang (studio không dùng reveal)', async () => {
     let summary = [];
     for (const file of MAIN_PAGES) {
       const f = factsByPage[file];
@@ -441,12 +446,13 @@ try {
      ===================================================================== */
   section('3. Responsive 320 → 1440');
   for (const width of [320, 375, 768, 1024, 1440]) {
-    await check(`B${[320, 375, 768, 1024, 1440].indexOf(width) + 1}`, `Không tràn ngang ở ${width}px (5 trang, sau khi cuộn hết)`, async () => {
+    await check(`B${[320, 375, 768, 1024, 1440].indexOf(width) + 1}`, `Không tràn ngang ở ${width}px (6 trang, sau khi cuộn hết)`, async () => {
       return withContext(browser, { viewport: { width, height: width < 500 ? 740 : 900 } }, async (context) => {
         return withPage(context, async (page) => {
           const bad = [];
           for (const file of MAIN_PAGES) {
             await page.goto(`${BASE}/${file}`, { waitUntil: 'networkidle' });
+            if (file === 'kho.html') await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
             await scrollThrough(page);
             const info = await page.evaluate(() => ({
               sw: document.documentElement.scrollWidth,
@@ -456,7 +462,7 @@ try {
             if (info.sw > info.iw + 1 || info.bw > info.iw + 1) bad.push(`${file}: scrollWidth ${info.sw}/${info.bw} > ${info.iw}`);
           }
           assert(bad.length === 0, bad.join(' | '));
-          return `scrollWidth = innerWidth ở 5/5 trang`;
+          return `scrollWidth = innerWidth ở 6/6 trang`;
         });
       });
     });
@@ -482,6 +488,7 @@ try {
         const small = [];
         for (const file of MAIN_PAGES) {
           await page.goto(`${BASE}/${file}`, { waitUntil: 'networkidle' });
+          if (file === 'kho.html') await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
           const list = await page.evaluate(() => {
             const out = [];
             const selector = 'button, a.btn, .nav-link, .filter-btn, .cap-tab, summary, select, input:not([type=checkbox]), label.choice';
@@ -2654,7 +2661,7 @@ try {
         });
         assert(n0.noteExists && n0.noteVisible && /Xưởng thiết kế cần JavaScript/.test(n0.noteText) && n0.links.includes('mau.html') && n0.links.includes('brief.html'), `noscript=${JSON.stringify({ exists: n0.noteExists, visible: n0.noteVisible, links: n0.links })}`);
         assert(n0.appHidden === true && n0.appHeight === 0 && n0.fallbackHidden === true, `app/fallback khi không JS: appHidden=${n0.appHidden} appHeight=${n0.appHeight} fallbackHidden=${n0.fallbackHidden}`);
-        assert(/Thiết kế ngay/.test(n0.h1) && n0.navLinks === 5 && n0.overflowX === 0, `desktop không JS: h1=${n0.h1} nav=${n0.navLinks} overflow=${n0.overflowX}`);
+        assert(/Thiết kế ngay/.test(n0.h1) && n0.navLinks === 6 && n0.overflowX === 0, `desktop không JS: h1=${n0.h1} nav=${n0.navLinks} overflow=${n0.overflowX}`);
         await page.setViewportSize({ width: 375, height: 800 });
         await page.waitForTimeout(180);
         const n1 = await page.evaluate(() => {
@@ -2663,7 +2670,7 @@ try {
           return { overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth, noteVisible: r.height > 0 && r.left >= 0 && r.right <= window.innerWidth, noteWidth: Math.round(r.width) };
         });
         assert(n1.overflowX === 0 && n1.noteVisible === true && n1.noteWidth > 250, `noscript 375px=${JSON.stringify(n1)}`);
-        return 'không JS: thông báo “Xưởng thiết kế cần JavaScript” hiện rõ, link mau.html + brief.html, app ẩn, nav 5 link, 375px không tràn';
+        return 'không JS: thông báo “Xưởng thiết kế cần JavaScript” hiện rõ, link mau.html + brief.html, app ẩn, nav 6 link, 375px không tràn';
       });
     } finally {
       await ctx.close();
@@ -2784,6 +2791,895 @@ try {
       return 'tạo 37 dự án qua UI → 40 thẻ/40 bản lưu, tên “Poster mới”…“Poster mới 37” duy nhất; tạo/nhân bản khi đủ bị chặn kèm thông báo; xóa 1 rồi tạo lại được (40)';
     });
   });
+  /* =====================================================================
+     NHÓM 11 — KHO SẢN PHẨM: MANIFEST, TẢI TỆP, LỌC, LỖI, CLIENT GITHUB (MOCK), ĐƯA TỆP LÊN KHO
+     ===================================================================== */
+  section('11. Kho sản phẩm: manifest & tệp thật, trang tải, lọc, lỗi, client GitHub (mock), đưa tệp lên kho');
+
+  const KHOP = path.join(PROJECT_ROOT, DIR, 'kho');
+  const KHO_FORMAT_EXT = { PNG: 'png', PDF: 'pdf', PPTX: 'pptx' };
+  const KHO_MAGIC = { png: '89504e470d0a1a0a', pdf: '25504446', jpg: 'ffd8ff', pptx: '504b0304' };
+  const readManifest = () => JSON.parse(fs.readFileSync(path.join(KHOP, 'manifest.json'), 'utf8'));
+
+  await check('K1', 'Manifest kho: 7 tệp mẫu thật, schema hợp lệ, đủ byte & chữ ký định dạng, không tệp mồ côi', async () => {
+    const manifest = readManifest();
+    assert(manifest.version === 1, `version=${manifest.version}`);
+    assert(!Number.isNaN(Date.parse(manifest.updatedAt)), `updatedAt=${manifest.updatedAt}`);
+    const items = manifest.items;
+    assert(Array.isArray(items) && items.length === 7, `items=${items && items.length}`);
+    const ids = new Set();
+    const files = new Set();
+    const combos = [];
+    for (const item of items) {
+      assert(typeof item.id === 'string' && /^[a-z0-9-]+$/.test(item.id) && !ids.has(item.id), `id sai/trùng: ${item.id}`);
+      ids.add(item.id);
+      assert(['poster', 'infographic', 'slides'].includes(item.type), `${item.id}: type=${item.type}`);
+      assert(Object.prototype.hasOwnProperty.call(KHO_FORMAT_EXT, item.format), `${item.id}: format=${item.format}`);
+      combos.push(`${item.type}:${item.format}`);
+      assert(item.sample === true, `${item.id}: sample phải true`);
+      assert(typeof item.title === 'string' && item.title.length > 5 && item.project === item.title, `${item.id}: title/project`);
+      for (const phrase of ['Dự án mẫu', 'hư cấu', 'CC0']) assert(String(item.note).includes(phrase), `${item.id}: note thiếu “${phrase}”`);
+      assert(new RegExp(`^files/[a-z0-9][a-z0-9._-]+\\.${KHO_FORMAT_EXT[item.format]}$`).test(item.file), `${item.id}: file=${item.file}`);
+      assert(/^thumbs\/[a-z0-9][a-z0-9._-]+\.jpg$/.test(item.thumb), `${item.id}: thumb=${item.thumb}`);
+      assert(!files.has(item.file), `${item.id}: file trùng ${item.file}`);
+      files.add(item.file);
+      const filePath = path.join(KHOP, item.file);
+      const thumbPath = path.join(KHOP, item.thumb);
+      assert(fs.existsSync(filePath), `thiếu ${item.file}`);
+      assert(fs.existsSync(thumbPath), `thiếu ${item.thumb}`);
+      const buf = fs.readFileSync(filePath);
+      assert(buf.length === item.bytes && item.bytes > 50000, `${item.id}: bytes manifest=${item.bytes}, thực=${buf.length}`);
+      const magic = KHO_MAGIC[KHO_FORMAT_EXT[item.format]];
+      assert(buf.subarray(0, magic.length / 2).toString('hex').startsWith(magic), `${item.id}: chữ ký ${KHO_FORMAT_EXT[item.format]} sai`);
+      const thumb = fs.readFileSync(thumbPath);
+      assert(thumb.length > 2000 && thumb.subarray(0, 3).toString('hex') === KHO_MAGIC.jpg, `${item.id}: thumb hỏng`);
+      assert(item.width > 0 && item.height > 0 && item.pages >= 1, `${item.id}: kích thước/trang`);
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(item.createdAt), `${item.id}: createdAt=${item.createdAt}`);
+    }
+    for (const need of ['poster:PNG', 'poster:PDF', 'infographic:PNG', 'infographic:PDF', 'slides:PNG', 'slides:PDF', 'slides:PPTX']) {
+      assert(combos.includes(need), `manifest thiếu ${need}`);
+    }
+    const onDiskFiles = fs.readdirSync(path.join(KHOP, 'files')).sort();
+    const onDiskThumbs = fs.readdirSync(path.join(KHOP, 'thumbs')).sort();
+    assert(onDiskFiles.length === 7 && onDiskFiles.every((f) => files.has(`files/${f}`)), `files mồ côi/sót: ${onDiskFiles.join(',')}`);
+    assert(onDiskThumbs.length === 3 && onDiskThumbs.every((t) => items.some((i) => i.thumb === `thumbs/${t}`)), `thumbs mồ côi/sót: ${onDiskThumbs.join(',')}`);
+    return `7 mục (poster 2, infographic 2, slides 3) · ${onDiskFiles.length} tệp + ${onDiskThumbs.length} thumb đúng byte & chữ ký PNG/PDF/JPEG/PPTX`;
+  });
+
+  await check('K2', 'HTTP: manifest + 7 tệp + 3 thumb đều 200, đúng Content-Type và đủ byte', async () => {
+    const manifest = readManifest();
+    const mres = await fetch(`${BASE}/kho/manifest.json`);
+    assert(mres.status === 200 && /application\/json/.test(mres.headers.get('content-type') || ''), `manifest HTTP ${mres.status} ${mres.headers.get('content-type')}`);
+    const expectedMime = { PNG: 'image/png', PDF: 'application/pdf', PPTX: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' };
+    let totalBytes = 0;
+    const seenThumbs = new Set();
+    for (const item of manifest.items) {
+      const res = await fetch(`${BASE}/kho/${item.file}`);
+      assert(res.status === 200, `${item.file}: HTTP ${res.status}`);
+      const mime = (res.headers.get('content-type') || '').split(';')[0].trim();
+      assert(mime === expectedMime[item.format], `${item.file}: content-type=${mime}`);
+      const buf = Buffer.from(await res.arrayBuffer());
+      assert(buf.length === item.bytes, `${item.file}: nhận ${buf.length} B ≠ ${item.bytes}`);
+      totalBytes += buf.length;
+      if (!seenThumbs.has(item.thumb)) {
+        seenThumbs.add(item.thumb);
+        const tres = await fetch(`${BASE}/kho/${item.thumb}`);
+        assert(tres.status === 200 && /^image\/jpeg/.test(tres.headers.get('content-type') || ''), `${item.thumb}: HTTP ${tres.status} ${tres.headers.get('content-type')}`);
+        assert((await tres.arrayBuffer()).byteLength > 2000, `${item.thumb}: rỗng`);
+      }
+    }
+    return `manifest JSON + 7 tệp (${Math.round(totalBytes / 1024)} KB) + 3 thumb: 200, đúng MIME, khớp byte`;
+  });
+
+  await check('K3', 'Trang kho.html: 7 thẻ đủ tiêu đề/meta/nhãn mẫu, ảnh thumb tải đủ, nút tải thật (tải được tệp), thẻ động không dùng .reveal', async () => {
+    return withContext(browser, { viewport: { width: 1440, height: 900 } }, async (context) => {
+      return withPage(context, async (page) => {
+        const issues = watch(page);
+        await page.goto(`${BASE}/kho.html`, { waitUntil: 'networkidle' });
+        await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
+        await scrollThrough(page);
+        await page.waitForFunction(() => Array.from(document.querySelectorAll('#kho-grid img')).every((img) => img.complete), null, { timeout: 15000 });
+        const st = await page.evaluate(() => ({
+          count: document.documentElement.dataset.khoCount,
+          cards: Array.from(document.querySelectorAll('#kho-grid > li.kho-card')).map((li) => ({
+            type: li.dataset.type,
+            revealInside: li.querySelectorAll('.reveal').length,
+            title: li.querySelector('h3.kho-card-title')?.textContent || '',
+            meta: li.querySelector('.kho-card-meta')?.textContent || '',
+            kicker: li.querySelector('.kho-card-kicker')?.textContent || '',
+            note: li.querySelector('.kho-card-note')?.textContent || '',
+            code: li.querySelector('code')?.textContent || '',
+            img: (() => { const img = li.querySelector('img'); return img ? { complete: img.complete, nw: img.naturalWidth, nh: img.naturalHeight, w: img.getAttribute('width'), h: img.getAttribute('height'), alt: img.getAttribute('alt'), loading: img.getAttribute('loading') } : null; })(),
+            link: (() => { const a = li.querySelector('a.kho-download'); return a ? { href: a.getAttribute('href'), download: a.getAttribute('download'), aria: a.getAttribute('aria-label'), text: a.textContent.replace(/\s+/g, ' ').trim(), h: Math.round(a.getBoundingClientRect().height) } : null; })()
+          })),
+          counts: Array.from(document.querySelectorAll('#kho-filters [data-kho-count]')).map((el) => `${el.dataset.khoCount}=${el.textContent}`),
+          visible: document.getElementById('kho-visible-count').textContent,
+          khoCount: document.getElementById('kho-count').textContent,
+          updated: document.getElementById('kho-updated').textContent,
+          statusHidden: document.getElementById('kho-status').hidden,
+          errorHidden: document.getElementById('kho-error').hidden
+        }));
+        assert(st.count === '7' && st.cards.length === 7, `cards=${st.cards.length} count=${st.count}`);
+        assert(st.counts.join(',') === 'all=7,poster=2,infographic=2,slides=3', `counts=${st.counts}`);
+        assert(st.visible === '7 tệp trong kho' && st.khoCount === '7 tệp' && /20\d\d/.test(st.updated), `visible=${st.visible} khoCount=${st.khoCount} updated=${st.updated}`);
+        assert(st.statusHidden && st.errorHidden, 'status/error phải ẩn khi tải xong');
+        for (const c of st.cards) {
+          assert(c.revealInside === 0, 'thẻ động không được phụ thuộc .reveal');
+          assert(c.title.length > 8 && c.meta.includes('px'), `title/meta: ${c.title} | ${c.meta}`);
+          for (const phrase of ['Dự án mẫu', 'hư cấu', 'CC0']) assert(c.note.includes(phrase), `note thiếu ${phrase}: ${c.note}`);
+          assert(c.kicker.includes('Dự án mẫu'), `kicker=${c.kicker}`);
+          assert(c.img && c.img.complete && c.img.nw > 0 && c.img.w === '560' && Number(c.img.h) > 0 && c.img.alt.includes('Xem trước'), `img=${JSON.stringify(c.img)}`);
+          assert(c.link && c.link.href === `kho/files/${c.code}` && c.link.download === c.code && c.link.aria.startsWith('Tải ') && c.link.text.startsWith('Tải ') && c.link.h >= 44, `link=${JSON.stringify(c.link)}`);
+        }
+        const manifest = readManifest();
+        const first = manifest.items[0];
+        const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.locator('#kho-grid a.kho-download').first().click()]);
+        assert(dl.suggestedFilename() === path.basename(first.file), `download=${dl.suggestedFilename()}`);
+        const tmp = path.join(os.tmpdir(), `ags-kho-${Date.now()}-${path.basename(first.file)}`);
+        await dl.saveAs(tmp);
+        assert(fs.statSync(tmp).size === first.bytes, `tệp tải ${fs.statSync(tmp).size} B ≠ ${first.bytes}`);
+        fs.rmSync(tmp, { force: true });
+        assert(issues.length === 0, issues.slice(0, 3).join(' | '));
+        return `7 thẻ + 7 thumb (560×h) + 7 nút tải ≥44px; bấm tải ${dl.suggestedFilename()} nhận đủ ${first.bytes} B; 0 lỗi runtime`;
+      });
+    });
+  });
+
+  await check('K4', 'Bộ lọc kho: aria-pressed, ẩn/hiện thẻ, bộ đếm hiển thị đúng theo từng loại', async () => {
+    return withContext(browser, { viewport: { width: 1440, height: 900 } }, async (context) => {
+      return withPage(context, async (page) => {
+        await page.goto(`${BASE}/kho.html`, { waitUntil: 'networkidle' });
+        await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 15000 });
+        const snap = () => page.evaluate(() => ({
+          visible: [...document.querySelectorAll('#kho-grid > li.kho-card')].filter((li) => !li.hidden).map((li) => li.dataset.type),
+          pressed: [...document.querySelectorAll('#kho-filters [data-filter]')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.filter),
+          text: document.getElementById('kho-visible-count').textContent,
+          emptyHidden: document.getElementById('kho-empty').hidden
+        }));
+        const trace = [];
+        for (const [filter, expected, visibleText] of [['slides', 3, 'Hiển thị 3 / 7 tệp'], ['poster', 2, 'Hiển thị 2 / 7 tệp'], ['infographic', 2, 'Hiển thị 2 / 7 tệp'], ['all', 7, '7 tệp trong kho']]) {
+          await page.click(`#kho-filters [data-filter="${filter}"]`);
+          const s = await snap();
+          assert(s.pressed.join() === filter && s.visible.length === expected && s.visible.every((t) => filter === 'all' || t === filter) && s.text === visibleText && s.emptyHidden === true, `${filter}: ${JSON.stringify(s)}`);
+          trace.push(`${filter}:${s.visible.length}`);
+        }
+        return trace.join(' → ') + ' · aria-pressed & bộ đếm khớp';
+      });
+    });
+  });
+
+  await check('K5', 'Lỗi tải manifest (HTTP 503 → sai cấu trúc → thử lại): hiện #kho-error, ẩn lưới, nút “Thử tải lại” phục hồi 7 thẻ', async () => {
+    return withContext(browser, { viewport: { width: 1440, height: 900 } }, async (context) => {
+      return withPage(context, async (page) => {
+        const pageErrors = [];
+        page.on('pageerror', (err) => pageErrors.push(err.message));
+        let mode = 'http503';
+        await page.route(/\/kho\/manifest\.json/, async (route) => {
+          if (mode === 'http503') return route.fulfill({ status: 503, contentType: 'application/json', body: '{"message":"tạm lỗi"}' });
+          if (mode === 'badjson') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"version":1,"items":"khong-phai-mang"}' });
+          return route.continue();
+        });
+        const snapErr = () => page.evaluate(() => ({
+          errorHidden: document.getElementById('kho-error').hidden,
+          errorText: document.getElementById('kho-error-text').textContent,
+          retryH: Math.round(document.getElementById('kho-retry').getBoundingClientRect().height),
+          statusHidden: document.getElementById('kho-status').hidden,
+          cards: document.querySelectorAll('#kho-grid > li').length,
+          visible: document.getElementById('kho-visible-count').textContent,
+          count: document.getElementById('kho-count').textContent,
+          updated: document.getElementById('kho-updated').textContent
+        }));
+        await page.goto(`${BASE}/kho.html`, { waitUntil: 'load' });
+        await page.waitForFunction(() => document.getElementById('kho-error') && !document.getElementById('kho-error').hidden, null, { timeout: 8000 });
+        const e1 = await snapErr();
+        assert(e1.errorHidden === false && e1.errorText.includes('Không tải được danh sách kho') && e1.errorText.includes('không đọc được tệp kho/manifest.json'), `503: ${JSON.stringify(e1)}`);
+        assert(e1.statusHidden === true && e1.cards === 0 && e1.visible === 'Chưa tải được kho' && e1.count === '—' && e1.updated === '—' && e1.retryH >= 44, `503 trạng thái: ${JSON.stringify(e1)}`);
+        mode = 'badjson';
+        await page.click('#kho-retry');
+        await page.waitForFunction(() => /sai cấu trúc/.test(document.getElementById('kho-error-text').textContent), null, { timeout: 8000 });
+        const e2 = await snapErr();
+        assert(e2.errorHidden === false && e2.cards === 0 && /sai cấu trúc/.test(e2.errorText), `badjson: ${JSON.stringify(e2)}`);
+        mode = 'ok';
+        await page.click('#kho-retry');
+        await page.waitForFunction(() => document.documentElement.dataset.khoReady === '1', null, { timeout: 8000 });
+        const ok = await page.evaluate(() => ({
+          errorHidden: document.getElementById('kho-error').hidden,
+          statusHidden: document.getElementById('kho-status').hidden,
+          cards: document.querySelectorAll('#kho-grid > li.kho-card').length,
+          visible: document.getElementById('kho-visible-count').textContent
+        }));
+        assert(ok.errorHidden === true && ok.statusHidden === true && ok.cards === 7 && ok.visible === '7 tệp trong kho', `phục hồi: ${JSON.stringify(ok)}`);
+        assert(pageErrors.length === 0, `pageerror: ${pageErrors.join(' | ')}`);
+        await page.unroute(/\/kho\/manifest\.json/);
+        return '503 → lỗi rõ + nút thử lại 44px; JSON sai → báo sai cấu trúc; thử lại → 7 thẻ, ẩn lỗi';
+      });
+    });
+  });
+
+  await check('K6', 'Bảo mật & minh bạch: không token/bí mật trong dist; UI kho/xưởng nói rõ công khai, fine-grained PAT, localStorage; không innerHTML', async () => {
+    const root = path.join(PROJECT_ROOT, DIR);
+    const rels = fs.readdirSync(root, { recursive: true }).map(String).filter((rel) => /\.(html|js|css|json|txt|xml|webmanifest)$/.test(rel));
+    const bad = [];
+    const secretRes = [/github_pat_[A-Za-z0-9_]{20,}/, /ghp_[A-Za-z0-9]{20,}/, /gho_[A-Za-z0-9]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /client_secret\s*[:=]\s*['"][^'"]+['"]/, /Authorization['"]?\s*[:=]\s*['"]Bearer [A-Za-z0-9_]{10,}/];
+    for (const rel of rels) {
+      if (rel.startsWith(`assets${path.sep}vendor${path.sep}`) || rel.startsWith(`kho${path.sep}`)) continue;
+      const text = fs.readFileSync(path.join(root, rel), 'utf8');
+      for (const re of secretRes) if (re.test(text)) bad.push(`${rel}: ${re}`);
+    }
+    assert(bad.length === 0, `nghi vấn bí mật: ${bad.join(' | ')}`);
+    const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const khoHtml = fs.readFileSync(path.join(root, 'kho.html'), 'utf8');
+    const khoText = strip(khoHtml);
+    for (const phrase of ['Tệp trong kho là công khai', 'personal access token fine-grained', 'Contents: Read and write', 'localStorage', 'lịch sử git', '0 ₫']) {
+      assert(khoText.includes(phrase), `kho.html thiếu “${phrase}”`);
+    }
+    assert(khoText.includes('Dự án mẫu') && khoText.includes('hư cấu') && khoText.includes('CC0'), 'kho.html thiếu nhãn mẫu/hư cấu/CC0');
+    const studioHtml = fs.readFileSync(path.join(root, 'studio.html'), 'utf8');
+    const studioText = strip(studioHtml);
+    for (const phrase of ['Only select repositories', 'Contents: Read and write', 'localStorage', 'ags.kho.token.v1', 'Không tự động tải lên', 'mọi tệp trong kho là công khai', 'Ngắt kết nối']) {
+      assert(studioText.includes(phrase), `studio.html thiếu “${phrase}”`);
+    }
+    assert(studioHtml.includes('href="https://github.com/settings/tokens?type=beta"') && studioHtml.includes('target="_blank" rel="noopener noreferrer"'), 'studio.html thiếu liên kết tạo token fine-grained an toàn');
+    assert(/<input[^>]*id="kho-token-input"[^>]*type="password"/.test(studioHtml) && /id="kho-token-input"[^>]*autocomplete="off"/.test(studioHtml), 'ô token phải type=password + autocomplete=off');
+    const stripJsComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/.*$/gm, '$1');
+    const pageKhoJs = stripJsComments(fs.readFileSync(path.join(root, 'assets', 'js', 'kho.js'), 'utf8'));
+    for (const banned of ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'eval(']) assert(!pageKhoJs.includes(banned), `kho.js trang dùng ${banned}`);
+    const clientJs = stripJsComments(fs.readFileSync(path.join(root, 'assets', 'js', 'studio', 'kho.js'), 'utf8'));
+    assert(clientJs.includes("KHO_REPO = 'kimquan2005-a11y/kimquan2005-a11y.github.io'") && clientJs.includes("TOKEN_KEY = 'ags.kho.token.v1'"), 'hằng số repo/token key sai');
+    for (const banned of ['innerHTML', 'document.', 'window.', 'localStorage.setItem', 'sessionStorage']) assert(!clientJs.includes(banned), `studio/kho.js không được dùng ${banned}`);
+    return `${rels.length} tệp quét sạch bí mật; kho.html/studio.html đủ lời giải thích công khai + PAT + localStorage; kho.js trang không innerHTML; client thuần logic`;
+  });
+
+  const fakeToken = `github_pat_${'A1b2C3d4E5'.repeat(4)}`;
+  const memStorage = () => { const map = new Map(); return { map, getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), removeItem: (k) => map.delete(k) }; };
+  const expectKhoError = (fn, code, label) => { let caught = null; try { fn(); } catch (e) { caught = e; } assert(caught && caught.name === 'KhoError' && caught.code === code, `${label}: cần KhoError(${code}), nhận ${caught ? `${caught.name}(${caught.code})` : 'không ném'}`); return caught; };
+  const jsonResponse = (status, body) => ({ ok: status >= 200 && status < 300, status, async text() { return body === undefined ? '' : (typeof body === 'string' ? body : JSON.stringify(body)); } });
+  const makeFetchLog = (handler) => {
+    const calls = [];
+    const fetchImpl = async (url, init = {}) => {
+      const entry = { url: String(url), method: (init.method || 'GET').toUpperCase(), headers: init.headers || {}, body: init.body ? JSON.parse(init.body) : null };
+      calls.push(entry);
+      return handler(entry);
+    };
+    return { calls, fetchImpl };
+  };
+  const makeFakeGitHub = (opts = {}) => {
+    const repo = 'kimquan2005-a11y/kimquan2005-a11y.github.io';
+    const cfg = { manifests: {}, rawManifest: {}, patchFailures: {}, treeFailures: {}, contentsError: {}, liveStatuses: [200], liveNetworkError: false, ...opts };
+    const refs = { 'gh-pages': 'ref-gh-start', main: 'ref-main-start' };
+    const refBranch = (sha) => Object.keys(refs).find((b) => refs[b] === sha) || '?';
+    const blobs = [];
+    const trees = [];
+    const commits = [];
+    const patches = [];
+    const calls = [];
+    const heads = [];
+    const response = (status, body) => jsonResponse(status, body);
+    let blobSeq = 0;
+    let treeSeq = 0;
+    let commitSeq = 0;
+    async function fetchImpl(url, init = {}) {
+      const method = (init.method || 'GET').toUpperCase();
+      const headers = init.headers || {};
+      const u = new URL(String(url));
+      const body = init.body ? JSON.parse(init.body) : undefined;
+      calls.push({ method, url: String(url), path: u.pathname, search: u.search, headers, body });
+      if (method === 'HEAD') {
+        heads.push(String(url));
+        if (cfg.liveNetworkError) throw new TypeError('Failed to fetch');
+        const list = cfg.liveStatuses;
+        return response(list[Math.min(heads.length - 1, list.length - 1)], '');
+      }
+      if (cfg.networkError) throw new TypeError('Failed to fetch');
+      const base = `/repos/${repo}`;
+      if (method === 'GET' && u.pathname.startsWith(`${base}/git/ref/heads/`)) {
+        const branch = decodeURIComponent(u.pathname.slice(`${base}/git/ref/heads/`.length));
+        if (!(branch in refs)) return response(404, { message: 'Not Found' });
+        return response(200, { ref: `refs/heads/${branch}`, object: { sha: refs[branch], type: 'commit' } });
+      }
+      if (method === 'GET' && u.pathname.startsWith(`${base}/git/commits/`)) {
+        const sha = decodeURIComponent(u.pathname.slice(`${base}/git/commits/`.length));
+        return response(200, { sha, tree: { sha: `tree-of-${sha}` } });
+      }
+      if (method === 'GET' && u.pathname.startsWith(`${base}/contents/`)) {
+        const contentPath = decodeURIComponent(u.pathname.slice(`${base}/contents/`.length));
+        const ref = u.searchParams.get('ref');
+        if (cfg.contentsError[ref]) return response(cfg.contentsError[ref], { message: 'lỗi nội dung' });
+        if (Object.prototype.hasOwnProperty.call(cfg.rawManifest, ref)) return response(200, cfg.rawManifest[ref]);
+        const expectedPath = `${ref === 'main' ? 'src/' : ''}kho/manifest.json`;
+        if (contentPath === expectedPath && Object.prototype.hasOwnProperty.call(cfg.manifests, ref)) {
+          const raw = typeof cfg.manifests[ref] === 'string' ? cfg.manifests[ref] : JSON.stringify(cfg.manifests[ref]);
+          return response(200, { type: 'file', encoding: 'base64', path: contentPath, content: Buffer.from(raw, 'utf8').toString('base64') });
+        }
+        return response(404, { message: 'Not Found' });
+      }
+      if (method === 'POST' && u.pathname === `${base}/git/blobs`) {
+        blobSeq += 1;
+        const sha = `blob-${blobSeq}`;
+        blobs.push({ sha, content: body.content, encoding: body.encoding, bytes: Buffer.from(body.content, 'base64') });
+        return response(201, { sha });
+      }
+      if (method === 'POST' && u.pathname === `${base}/git/trees`) {
+        const branch = refBranch(String(body.base_tree).replace(/^tree-of-/, ''));
+        if (cfg.treeFailures[branch]) return response(cfg.treeFailures[branch], { message: 'lỗi cây tệp' });
+        treeSeq += 1;
+        const sha = `tree-new-${treeSeq}`;
+        trees.push({ sha, branch, base_tree: body.base_tree, tree: body.tree });
+        return response(201, { sha });
+      }
+      if (method === 'POST' && u.pathname === `${base}/git/commits`) {
+        const branch = refBranch(body.parents && body.parents[0]);
+        commitSeq += 1;
+        const sha = `commit-new-${commitSeq}`;
+        commits.push({ sha, branch, message: body.message, tree: body.tree, parents: body.parents });
+        return response(201, { sha, html_url: `https://github.com/${repo}/commit/${sha}` });
+      }
+      if (method === 'PATCH' && u.pathname.startsWith(`${base}/git/refs/heads/`)) {
+        const branch = decodeURIComponent(u.pathname.slice(`${base}/git/refs/heads/`.length));
+        patches.push({ branch, sha: body.sha, force: body.force });
+        if ((cfg.patchFailures[branch] || 0) > 0) { cfg.patchFailures[branch] -= 1; return response(422, { message: 'Update is not a fast forward' }); }
+        refs[branch] = body.sha;
+        return response(200, { object: { sha: body.sha } });
+      }
+      return response(404, { message: `Not Found (mock) ${method} ${u.pathname}` });
+    }
+    const manifestAfter = (branch, prefix) => {
+      const tree = [...trees].reverse().find((t) => t.branch === branch);
+      if (!tree) return null;
+      const entry = tree.tree.find((e) => e.path === `${prefix}manifest.json`);
+      const blob = blobs.find((b) => b.sha === entry.sha);
+      return JSON.parse(blob.bytes.toString('utf8'));
+    };
+    return { cfg, fetchImpl, refs, blobs, trees, commits, patches, calls, heads, manifestAfter };
+  };
+
+  await check('K7', 'Đơn vị client kho: token chỉ nhận github_pat_/ghp_ và không lộ trong lỗi; lưu/xóa storage; manifest, tên tệp, base64, entry, merge, phân loại lỗi', async () => {
+    const g = KhoClient;
+    assert(g.KHO_REPO === 'kimquan2005-a11y/kimquan2005-a11y.github.io' && g.TOKEN_KEY === 'ags.kho.token.v1', 'hằng số');
+    assert(JSON.stringify(g.KHO_BRANCHES) === JSON.stringify([{ branch: 'gh-pages', prefix: 'kho/' }, { branch: 'main', prefix: 'src/kho/' }]), 'KHO_BRANCHES');
+    assert(g.normalizeToken(`  ${fakeToken}\n`) === fakeToken, 'trim token hợp lệ');
+    const classic = `ghp_${'Zz09'.repeat(9)}`;
+    assert(g.normalizeToken(classic) === classic, 'classic ghp_ hợp lệ');
+    for (const [raw, code] of [['', 'token-empty'], ['   ', 'token-empty'], [null, 'token-empty'], ['abc', 'token-format'], [`${fakeToken} extra`, 'token-format'], ['github_pat_short', 'token-format'], [`gho_${'A'.repeat(36)}`, 'token-format'], [`github_pat_${'x'.repeat(19)}`, 'token-format']]) {
+      const err = expectKhoError(() => g.normalizeToken(raw), code, `normalizeToken(${String(raw).slice(0, 14)}…)`);
+      if (raw && String(raw).trim()) assert(!err.message.includes(String(raw).trim()), 'thông báo lỗi không được chứa token người dùng nhập');
+    }
+    const st = memStorage();
+    assert(g.loadToken(st) === '' && g.loadToken(null) === '', 'load rỗng/null');
+    assert(g.saveToken(st, fakeToken) === fakeToken && st.getItem(g.TOKEN_KEY) === fakeToken && g.loadToken(st) === fakeToken, 'save/load');
+    st.setItem(g.TOKEN_KEY, 'rác');
+    assert(g.loadToken(st) === '', 'token hỏng trong storage phải trả rỗng');
+    st.setItem(g.TOKEN_KEY, classic);
+    assert(g.loadToken(st) === classic, 'load classic');
+    g.clearToken(st);
+    assert(st.getItem(g.TOKEN_KEY) === null && g.loadToken(st) === '', 'clear');
+    g.clearToken(null);
+    const throwing = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } };
+    assert(g.loadToken(throwing) === '', 'storage chặn đọc → rỗng');
+    expectKhoError(() => g.saveToken(throwing, 'abc'), 'token-format', 'saveToken kiểm tra trước khi ghi');
+    g.clearToken(throwing);
+    assert(JSON.stringify(g.createEmptyManifest('2026-01-02T03:04:05.000Z')) === JSON.stringify({ version: 1, updatedAt: '2026-01-02T03:04:05.000Z', items: [] }), 'createEmptyManifest');
+    for (const raw of [null, undefined, [], {}, { items: 'x' }, 'str']) expectKhoError(() => g.sanitizeManifest(raw), 'manifest', `sanitize ${JSON.stringify(raw)}`);
+    const san = g.sanitizeManifest({ version: 9, updatedAt: 5, items: [{ id: 'a', file: 'files/a.png', extra: 1 }, null, { id: 1 }, { id: 'b', file: 'files/b.pdf' }, 'x'] });
+    assert(san.version === 1 && san.updatedAt === '' && san.items.length === 2 && san.items[0].id === 'a' && san.items[0].extra === 1 && san.items[1].file === 'files/b.pdf', `sanitize: ${JSON.stringify(san)}`);
+    for (const good of ['tra-may-poster-ra-mat-poster.png', 'tra-may-ban-tin-mua-tra.pdf', 'tra-may-bai-trinh-bay-5-slide.pptx', 'a.png']) assert(g.assertSafeFilename(good) === good, `tên hợp lệ bị chặn: ${good}`);
+    for (const badName of ['../evil.png', 'a b.png', 'A.PNG', 'x.exe', 'x.png.js', 'x..png', '', 'a/b.png', `${'x'.repeat(117)}.png`, '-a.png', 'a.pdf%00.png']) expectKhoError(() => g.assertSafeFilename(badName), 'filename', `tên xấu ${JSON.stringify(badName)}`);
+    assert(g.entryIdFor('tra-may-poster-ra-mat-poster.png', 'PNG') === 'tra-may-poster-ra-mat-poster-png', 'entryIdFor');
+    const project = { type: 'poster', name: '  Trà Mây — Poster ra mắt  ' };
+    const exportResult = { filename: 'tra-may-poster-ra-mat-poster.png', bytes: 202376, width: 1080.4, height: 1350.2, pages: 1 };
+    const entry = g.entryFromExport({ exportResult, kind: 'png', project, now: '2026-12-20T12:00:00.000Z' });
+    assert(JSON.stringify(entry) === JSON.stringify({ id: 'tra-may-poster-ra-mat-poster-png', title: 'Trà Mây — Poster ra mắt', project: 'Trà Mây — Poster ra mắt', type: 'poster', format: 'PNG', file: 'files/tra-may-poster-ra-mat-poster.png', thumb: 'thumbs/tra-may-poster-ra-mat-poster.jpg', bytes: 202376, width: 1080, height: 1350, pages: 1, createdAt: '2026-12-20T12:00:00.000Z', sample: false, note: '' }), `entry=${JSON.stringify(entry)}`);
+    const noThumb = g.entryFromExport({ exportResult: { ...exportResult, pages: 0 }, kind: 'png', project, includeThumb: false });
+    assert(noThumb.thumb === '' && noThumb.pages === 1, `noThumb=${JSON.stringify(noThumb)}`);
+    expectKhoError(() => g.entryFromExport({ exportResult, kind: 'gif', project }), 'kind', 'kind lạ');
+    expectKhoError(() => g.entryFromExport({ exportResult, kind: 'png', project: { type: 'video', name: 'x' } }), 'project', 'project lạ');
+    expectKhoError(() => g.entryFromExport({ exportResult: { ...exportResult, bytes: 0 }, kind: 'png', project }), 'export', 'bytes 0');
+    expectKhoError(() => g.entryFromExport({ exportResult: null, kind: 'png', project }), 'export', 'thiếu exportResult');
+    const baseManifest = { version: 1, updatedAt: 'cũ', items: [{ id: 'mau', file: 'files/mau.png' }, { id: entry.id, file: 'files/old.png' }, { id: 'giu', file: 'files/giu.pdf' }] };
+    const merged = g.mergeManifestEntry(baseManifest, entry, '2026-12-21T00:00:00.000Z');
+    assert(merged.items.length === 3 && merged.items[0].id === entry.id && merged.items[0].file === entry.file && merged.items[1].id === 'mau' && merged.items[2].id === 'giu' && merged.updatedAt === '2026-12-21T00:00:00.000Z', `merge=${JSON.stringify(merged.items.map((i) => i.id))}`);
+    assert(baseManifest.items.length === 3 && baseManifest.items[1].file === 'files/old.png' && merged.items[0] !== entry, 'merge không được sửa input');
+    const again = g.mergeManifestEntry(merged, g.entryFromExport({ exportResult, kind: 'png', project, now: '2026-12-22T00:00:00.000Z' }), '2026-12-22T00:00:00.000Z');
+    assert(again.items.length === 3 && again.items.filter((i) => i.file === entry.file).length === 1, 'đưa lại cùng tệp không nhân đôi');
+    const bytes = Uint8Array.from({ length: 40000 }, (_, i) => (i * 31 + 7) % 256);
+    const b64 = await g.blobToBase64(new Blob([bytes]));
+    assert(Buffer.from(b64, 'base64').equals(Buffer.from(bytes)), 'blobToBase64 vòng qua Buffer không khớp');
+    const vi = 'Trà Mây — Dự án mẫu · hư cấu · CC0 🍃';
+    const viB64 = g.textToBase64(vi);
+    assert(g.decodeBase64Utf8(viB64) === vi, 'textToBase64/decode tiếng Việt');
+    assert(g.decodeBase64Utf8(`${viB64.slice(0, 5)}\n${viB64.slice(5)}`) === vi, 'decode bỏ khoảng trắng xuống dòng');
+    for (const badBlob of [null, new Blob([])]) {
+      const err = await g.blobToBase64(badBlob).then(() => null, (x) => x);
+      assert(err && err.code === 'export', 'blob rỗng/null phải ném export');
+    }
+    assert(g.resolveSiteBase('kimquan2005-a11y/kimquan2005-a11y.github.io') === 'https://kimquan2005-a11y.github.io', 'siteBase user page');
+    assert(g.resolveSiteBase('Org/Other-Repo') === 'https://org.github.io/Other-Repo', 'siteBase project page');
+    assert(g.resolveSiteBase('sai') === '', 'siteBase sai → rỗng');
+    const classify = (status, payload) => g.classifyKhoError(status, payload);
+    for (const [status, payload, code] of [[401, {}, 'auth'], [403, { message: 'API rate limit exceeded' }, 'rate-limit'], [429, {}, 'rate-limit'], [403, { message: 'Resource not accessible by personal access token' }, 'forbidden'], [404, {}, 'not-found'], [409, {}, 'conflict'], [422, {}, 'conflict'], [500, {}, 'server'], [503, {}, 'server'], [418, { message: 'teapot' }, 'http']]) {
+      const err = classify(status, payload);
+      assert(err && err.code === code && err.status === status && err.message.length > 10 && !err.message.includes(fakeToken), `classify ${status}/${code}: ${err && err.code}`);
+    }
+    assert(classify(403, { message: 'x' }).message.includes('Contents: Read and write') && classify(401, {}).message.includes('Token'), 'thông báo 401/403 phải hướng dẫn token/quyền');
+    const errCtor = new g.KhoError('x', 'm', { status: 400, partial: { a: 1 }, cause: 'c' });
+    assert(errCtor.name === 'KhoError' && errCtor.status === 400 && errCtor.partial.a === 1 && errCtor.cause === 'c', 'KhoError fields');
+    return 'token (fine-grained/classic, không lộ token trong lỗi) · storage lỗi/không có · manifest · 11 tên tệp xấu bị chặn · entry + merge không nhân đôi/không sửa input · base64 40KB + tiếng Việt · 10 mã lỗi GitHub';
+  });
+
+  await check('K8', 'checkToken (mock): xác nhận quyền push + login; 401/403/thiếu quyền ghi/404/429/5xx/mất mạng; token chỉ nằm trong header Authorization', async () => {
+    const g = KhoClient;
+    const happy = makeFetchLog(({ url }) => {
+      if (url.endsWith('/repos/kimquan2005-a11y/kimquan2005-a11y.github.io')) return jsonResponse(200, { full_name: 'kimquan2005-a11y/kimquan2005-a11y.github.io', default_branch: 'main', owner: { login: 'kimquan2005-a11y' }, permissions: { push: true, pull: true, admin: true } });
+      if (url.endsWith('/user')) return jsonResponse(200, { login: 'kimquan2005-a11y' });
+      return jsonResponse(404, { message: 'Not Found' });
+    });
+    const info = await g.checkToken({ token: ` ${fakeToken} `, fetchImpl: happy.fetchImpl });
+    assert(JSON.stringify(info) === JSON.stringify({ login: 'kimquan2005-a11y', repo: 'kimquan2005-a11y/kimquan2005-a11y.github.io', defaultBranch: 'main', canPush: true }), `checkToken=${JSON.stringify(info)}`);
+    assert(happy.calls.length === 2 && happy.calls.every((c) => c.headers.Authorization === `Bearer ${fakeToken}` && c.headers.Accept === 'application/vnd.github+json' && c.headers['X-GitHub-Api-Version'] === '2022-11-28'), 'header GitHub chưa chuẩn');
+    assert(happy.calls.every((c) => !c.url.includes(fakeToken) && !c.url.includes('github_pat_')), 'token không được nằm trong URL');
+    const noPush = makeFetchLog(({ url }) => (url.endsWith('/user') ? jsonResponse(200, { login: 'u' }) : jsonResponse(200, { full_name: 'r', owner: { login: 'u' }, permissions: { push: false, pull: true } })));
+    let err = await g.checkToken({ token: fakeToken, fetchImpl: noPush.fetchImpl }).then(() => null, (e) => e);
+    assert(err && err.code === 'forbidden' && err.status === 403 && /Contents: Read and write/.test(err.message) && !err.message.includes(fakeToken), `push=false: ${err && err.message}`);
+    const userDown = makeFetchLog(({ url }) => (url.endsWith('/user') ? jsonResponse(500, { message: 'boom' }) : jsonResponse(200, { full_name: 'r', owner: { login: 'chu-repo' }, permissions: { push: true }, default_branch: 'main' })));
+    const info2 = await g.checkToken({ token: fakeToken, fetchImpl: userDown.fetchImpl });
+    assert(info2.login === 'chu-repo' && info2.canPush === true && info2.repo === 'r', `userDown=${JSON.stringify(info2)}`);
+    const user401 = makeFetchLog(({ url }) => (url.endsWith('/user') ? jsonResponse(401, { message: 'Bad credentials' }) : jsonResponse(200, { full_name: 'r', owner: { login: 'chu-repo' }, permissions: { push: true } })));
+    err = await g.checkToken({ token: fakeToken, fetchImpl: user401.fetchImpl }).then(() => null, (e) => e);
+    assert(err && err.code === 'auth' && err.status === 401 && !err.message.includes(fakeToken), `/user 401: ${err && err.code}`);
+    for (const [status, body, code] of [[401, { message: 'Bad credentials' }, 'auth'], [403, { message: 'Resource not accessible by personal access token' }, 'forbidden'], [404, { message: 'Not Found' }, 'not-found'], [429, { message: 'too many' }, 'rate-limit'], [403, { message: 'API rate limit exceeded' }, 'rate-limit'], [503, { message: 'down' }, 'server']]) {
+      const f = makeFetchLog(() => jsonResponse(status, body));
+      err = await g.checkToken({ token: fakeToken, fetchImpl: f.fetchImpl }).then(() => null, (e) => e);
+      assert(err && err.name === 'KhoError' && err.code === code && err.status === status && !err.message.includes(fakeToken) && f.calls.length === 1, `checkToken ${status}/${code}: ${err && `${err.code} ${err.message}`}`);
+    }
+    let netCalls = 0;
+    err = await g.checkToken({ token: fakeToken, fetchImpl: async () => { netCalls += 1; throw new TypeError('Failed to fetch'); } }).then(() => null, (e) => e);
+    assert(err && err.code === 'network' && netCalls === 1 && /api\.github\.com/.test(err.message), `network: ${err && err.message}`);
+    err = await g.checkToken({ token: 'khong-hop-le', fetchImpl: async () => { netCalls += 1; return jsonResponse(200, {}); } }).then(() => null, (e) => e);
+    assert(err && err.code === 'token-format' && netCalls === 1, 'token sai định dạng không được gọi mạng');
+    return 'push=true OK (2 call, header chuẩn, token không vào URL); push=false/401/403/404/429/5xx/network/token sai đúng mã lỗi & không lộ token; /user lỗi 500 không chặn khi đã có quyền ghi';
+  });
+
+  await check('K9', 'uploadExportToKho (mock 2 nhánh): blob→tree→commit→PATCH không force cho gh-pages (kho/) & main (src/kho/); manifest gộp đúng; chờ live 200; không lộ token', async () => {
+    const g = KhoClient;
+    const gh = makeFakeGitHub({ manifests: { 'gh-pages': { version: 1, updatedAt: '2026-12-19T00:00:00.000Z', items: [{ id: 'mau-cu', file: 'files/mau-cu.png' }, { id: 'tra-may-poster-ra-mat-poster-png', file: 'files/ban-cu.png' }] }, main: { version: 1, updatedAt: 'x', items: [] } } });
+    const fileBytes = Buffer.from('PNG-DATA-'.repeat(500), 'utf8');
+    const thumbBytes = Buffer.from('ffd8ffe000104a4649460001010100480048ffd9', 'hex');
+    const exportResult = { filename: 'tra-may-poster-ra-mat-poster.png', bytes: fileBytes.length, width: 1080, height: 1350, pages: 1, blob: new Blob([fileBytes]) };
+    const project = { type: 'poster', name: 'Trà Mây — Poster ra mắt' };
+    const phases = [];
+    const res = await g.uploadExportToKho({
+      token: fakeToken, fetchImpl: gh.fetchImpl, exportResult, kind: 'png', project, thumbBlob: new Blob([thumbBytes]),
+      now: () => '2026-12-20T12:00:00.000Z', pollMs: 1, maxPolls: 3, sleep: async () => {},
+      onProgress: (phase, branch) => phases.push(branch ? `${phase}:${branch}` : phase)
+    });
+    assert(res.ok === true && res.filename === exportResult.filename && res.thumbUploaded === true && res.liveReady === true && res.liveStatus === 200, `res=${JSON.stringify({ ...res, entry: undefined })}`);
+    assert(res.liveUrl === 'https://kimquan2005-a11y.github.io/kho/files/tra-may-poster-ra-mat-poster.png' && res.manifestUrl === 'https://kimquan2005-a11y.github.io/kho/manifest.json', `url=${res.liveUrl}`);
+    assert(res.commits.length === 2 && res.commits[0].branch === 'gh-pages' && res.commits[1].branch === 'main' && res.commits[0].url.includes('/commit/commit-new-1') && res.commits[1].sha === 'commit-new-2', `commits=${JSON.stringify(res.commits)}`);
+    assert(res.entry.id === 'tra-may-poster-ra-mat-poster-png' && res.entry.sample === false, 'res.entry');
+    assert(!JSON.stringify(res).includes(fakeToken), 'kết quả không được chứa token');
+    assert(phases.join(',') === 'encode,ref:gh-pages,manifest:gh-pages,blobs:gh-pages,tree:gh-pages,ref-update:gh-pages,ref:main,manifest:main,blobs:main,tree:main,ref-update:main,wait,done', `phases=${phases.join(',')}`);
+    assert(gh.calls.length > 0 && gh.calls.filter((c) => c.method !== 'HEAD').every((c) => c.headers.Authorization === `Bearer ${fakeToken}`), 'mọi request API không phải HEAD phải có Authorization Bearer');
+    assert(gh.calls.every((c) => !c.url.includes(fakeToken) && !(c.body && JSON.stringify(c.body).includes(fakeToken))), 'token không được vào URL/body');
+    assert(gh.blobs.length === 6, `blobs=${gh.blobs.length}`);
+    for (const [branch, prefix, baseRef, offset] of [['gh-pages', 'kho/', 'ref-gh-start', 0], ['main', 'src/kho/', 'ref-main-start', 3]]) {
+      const tree = gh.trees.find((t) => t.branch === branch);
+      assert(tree && tree.base_tree === `tree-of-${baseRef}`, `${branch} base_tree=${tree && tree.base_tree}`);
+      assert(JSON.stringify(tree.tree.map((e) => e.path)) === JSON.stringify([`${prefix}files/tra-may-poster-ra-mat-poster.png`, `${prefix}thumbs/tra-may-poster-ra-mat-poster.jpg`, `${prefix}manifest.json`]), `${branch} paths=${JSON.stringify(tree.tree.map((e) => e.path))}`);
+      assert(tree.tree.every((e) => e.mode === '100644' && e.type === 'blob'), 'mode/type');
+      const b = gh.blobs.slice(offset, offset + 3);
+      assert(b[0].bytes.equals(fileBytes) && b[1].bytes.equals(thumbBytes) && b[0].encoding === 'base64' && b[0].sha === tree.tree[0].sha, `${branch}: blob tệp/thumb`);
+      const manifest = gh.manifestAfter(branch, prefix);
+      assert(manifest.version === 1 && manifest.updatedAt === '2026-12-20T12:00:00.000Z', `${branch}: manifest version/updatedAt`);
+      const entry = manifest.items[0];
+      assert(manifest.items.length === (branch === 'gh-pages' ? 2 : 1), `${branch}: items=${manifest.items.length}`);
+      assert(entry.id === 'tra-may-poster-ra-mat-poster-png' && entry.file === 'files/tra-may-poster-ra-mat-poster.png' && entry.thumb === 'thumbs/tra-may-poster-ra-mat-poster.jpg' && entry.bytes === fileBytes.length && entry.bytes === exportResult.bytes && entry.width === 1080 && entry.height === 1350 && entry.pages === 1 && entry.type === 'poster' && entry.format === 'PNG' && entry.sample === false && entry.note === '' && entry.createdAt === '2026-12-20T12:00:00.000Z', `${branch}: entry=${JSON.stringify(entry)}`);
+      assert(entry.title === 'Trà Mây — Poster ra mắt' && entry.project === entry.title, 'title/project');
+      if (branch === 'gh-pages') assert(manifest.items[1].id === 'mau-cu' && manifest.items[1].file === 'files/mau-cu.png' && !manifest.items.some((i) => i.file === 'files/ban-cu.png'), `gộp manifest cũ: ${JSON.stringify(manifest.items.map((i) => i.id))}`);
+      const commit = gh.commits.find((c) => c.branch === branch);
+      assert(commit && commit.parents.length === 1 && commit.parents[0] === baseRef && commit.message.includes('feat(kho): đưa tra-may-poster-ra-mat-poster.png lên Kho sản phẩm') && commit.message.includes('Không chứa token hay thông tin bí mật.') && !commit.message.includes(fakeToken) && commit.tree === tree.sha, `${branch}: commit=${JSON.stringify(commit)}`);
+    }
+    assert(gh.patches.length === 2 && gh.patches.every((p) => p.force === false) && gh.patches[0].branch === 'gh-pages' && gh.patches[0].sha === 'commit-new-1' && gh.patches[1].branch === 'main' && gh.patches[1].sha === 'commit-new-2', `patches=${JSON.stringify(gh.patches)}`);
+    assert(gh.heads.length === 1 && gh.heads[0].startsWith(`${res.liveUrl}?v=`), `heads=${JSON.stringify(gh.heads)}`);
+    return '2 nhánh × 3 blob → 2 tree (base_tree đúng) → 2 commit → 2 PATCH force=false; manifest gh-pages 2 mục (thay bản cũ cùng id, giữ mẫu), main 1 mục; live HEAD 200; 13 phase; token chỉ ở header';
+  });
+
+  await check('K10', 'uploadExportToKho: non-fast-forward tự thử lại tối đa 2 lần rồi mới báo lỗi; main lỗi sau gh-pages → partial kèm link bản công khai & entry', async () => {
+    const g = KhoClient;
+    const fileBytes = Buffer.from('PNG-DATA-'.repeat(500), 'utf8');
+    const thumbBytes = Buffer.from('ffd8ffe000104a4649460001010100480048ffd9', 'hex');
+    const phases = [];
+    const mk = (gh) => {
+      const exportResult = { filename: 'tra-may-poster-ra-mat-poster.png', bytes: fileBytes.length, width: 1080, height: 1350, pages: 1, blob: new Blob([fileBytes]) };
+      return g.uploadExportToKho({ token: fakeToken, fetchImpl: gh.fetchImpl, exportResult, kind: 'png', project: { type: 'poster', name: 'Trà Mây — Poster ra mắt' }, thumbBlob: new Blob([thumbBytes]), now: () => '2026-12-20T12:00:00.000Z', pollMs: 1, maxPolls: 2, sleep: async () => {}, onProgress: (phase, branch) => phases.push(branch ? `${phase}:${branch}` : phase) });
+    };
+    const gh1 = makeFakeGitHub({ patchFailures: { 'gh-pages': 1 } });
+    const res1 = await mk(gh1);
+    assert(res1.ok === true && res1.commits.length === 2 && res1.commits[0].branch === 'gh-pages' && res1.commits[1].branch === 'main', `retry ok=${JSON.stringify(res1.commits)}`);
+    assert(phases.filter((p) => p === 'retry:gh-pages').length === 1, `phases=${phases.join(',')}`);
+    assert(gh1.patches.length === 3 && gh1.patches.every((p) => p.force === false) && gh1.blobs.length === 9 && gh1.trees.length === 3 && gh1.commits.length === 3, `retry counts blobs=${gh1.blobs.length} trees=${gh1.trees.length} commits=${gh1.commits.length} patches=${gh1.patches.length}`);
+    assert(gh1.manifestAfter('gh-pages', 'kho/').items.length === 1 && gh1.manifestAfter('gh-pages', 'kho/').items[0].file === 'files/tra-may-poster-ra-mat-poster.png', 'manifest sau retry phải đúng 1 mục, không nhân đôi');
+    phases.length = 0;
+    const gh2 = makeFakeGitHub({ patchFailures: { 'gh-pages': 5 } });
+    const err2 = await mk(gh2).then(() => null, (e) => e);
+    assert(err2 && err2.name === 'KhoError' && err2.code === 'non-fast-forward' && err2.status === 422 && err2.partial === undefined, `hết lượt: ${err2 && `${err2.code}/${err2.status}`}`);
+    assert(gh2.patches.length === 3 && phases.filter((p) => p === 'retry:gh-pages').length === 2 && gh2.blobs.length === 9, `hết lượt counts patches=${gh2.patches.length} retries=${phases.filter((p) => p === 'retry:gh-pages').length} blobs=${gh2.blobs.length}`);
+    assert(!err2.message.includes(fakeToken) && gh2.refs['gh-pages'] === 'ref-gh-start' && gh2.refs.main === 'ref-main-start', 'không nhánh nào đổi khi thất bại');
+    phases.length = 0;
+    const gh3 = makeFakeGitHub({ treeFailures: { main: 500 } });
+    const err3 = await mk(gh3).then(() => null, (e) => e);
+    assert(err3 && err3.name === 'KhoError' && err3.code === 'partial' && err3.status === 500, `partial: ${err3 && `${err3.code}/${err3.status}`}`);
+    const part = err3.partial || {};
+    assert(Array.isArray(part.commits) && part.commits.length === 1 && part.commits[0].branch === 'gh-pages' && part.commits[0].sha === 'commit-new-1' && part.commits[0].url.includes('/commit/commit-new-1'), `partial.commits=${JSON.stringify(part.commits)}`);
+    assert(part.failedBranch === 'main' && part.liveUrl === 'https://kimquan2005-a11y.github.io/kho/files/tra-may-poster-ra-mat-poster.png' && part.manifestUrl === 'https://kimquan2005-a11y.github.io/kho/manifest.json' && part.entry && part.entry.id === 'tra-may-poster-ra-mat-poster-png', `partial=${JSON.stringify({ failed: part.failedBranch, liveUrl: part.liveUrl })}`);
+    assert(err3.message.includes('gh-pages') && err3.message.includes('main') && err3.message.includes('Bấm “Đưa lên kho” lần nữa') && !err3.message.includes(fakeToken), `partial message=${err3.message}`);
+    assert(!JSON.stringify(part).includes(fakeToken) && !String(err3.stack).includes(fakeToken), 'partial không lộ token');
+    assert(gh3.refs['gh-pages'] === 'commit-new-1' && gh3.refs.main === 'ref-main-start' && gh3.heads.length === 0, `partial refs=${JSON.stringify(gh3.refs)} heads=${gh3.heads.length}`);
+    return 'retry 1 lần (9 blob, 3 tree, 3 commit, 3 PATCH force=false, manifest không nhân đôi); hết lượt sau 3 PATCH → non-fast-forward, không đổi nhánh; main lỗi 500 → partial (1 commit gh-pages, link live + entry), không chờ live';
+  });
+
+  await check('K11', 'uploadExportToKho: chờ live (404→404→200 · hết lượt · mất mạng · tắt chờ), không thumb vẫn ghi, manifest pretty + newline, validate trước khi gọi mạng, manifest hỏng dừng an toàn, lỗi API đúng mã', async () => {
+    const g = KhoClient;
+    const fileBytes = Buffer.from('PDF-DATA-'.repeat(400), 'utf8');
+    const baseOpts = { token: fakeToken, kind: 'pdf', project: { type: 'poster', name: 'Trà Mây — Poster ra mắt' }, now: () => '2026-12-20T12:00:00.000Z', sleep: async () => {}, pollMs: 1 };
+    const exportResult = { filename: 'tra-may-poster-ra-mat-poster.pdf', bytes: fileBytes.length, width: 1080, height: 1350, pages: 1, blob: new Blob([fileBytes]) };
+    let gh = makeFakeGitHub({ liveStatuses: [404, 404, 200] });
+    let res = await g.uploadExportToKho({ ...baseOpts, fetchImpl: gh.fetchImpl, exportResult, maxPolls: 5 });
+    assert(res.ok && res.liveReady === true && res.liveStatus === 200 && gh.heads.length === 3 && res.liveUrl.endsWith('/kho/files/tra-may-poster-ra-mat-poster.pdf'), `live 404→200: ready=${res.liveReady} heads=${gh.heads.length}`);
+    gh = makeFakeGitHub({ liveStatuses: [404] });
+    res = await g.uploadExportToKho({ ...baseOpts, fetchImpl: gh.fetchImpl, exportResult, maxPolls: 3 });
+    assert(res.ok === true && res.liveReady === false && res.liveStatus === 404 && gh.heads.length === 3, `hết lượt: ready=${res.liveReady} status=${res.liveStatus} heads=${gh.heads.length}`);
+    gh = makeFakeGitHub({ liveNetworkError: true });
+    res = await g.uploadExportToKho({ ...baseOpts, fetchImpl: gh.fetchImpl, exportResult, maxPolls: 2 });
+    assert(res.ok === true && res.liveReady === false && res.liveStatus === 0 && gh.heads.length === 2, `mất mạng live: status=${res.liveStatus} heads=${gh.heads.length}`);
+    gh = makeFakeGitHub();
+    res = await g.uploadExportToKho({ ...baseOpts, fetchImpl: gh.fetchImpl, exportResult, waitForLive: false });
+    assert(res.ok === true && res.liveReady === false && res.liveStatus === 0 && gh.heads.length === 0 && res.thumbUploaded === false, `waitForLive=false: heads=${gh.heads.length} liveStatus=${res.liveStatus}`);
+    assert(gh.blobs.length === 4 && gh.trees.every((t) => t.tree.length === 2 && t.tree.some((e) => e.path.endsWith('/manifest.json')) && !t.tree.some((e) => e.path.includes('/thumbs/'))) && gh.manifestAfter('gh-pages', 'kho/').items[0].thumb === '', `không thumb: blobs=${gh.blobs.length}`);
+    const manifestBlob = gh.blobs.find((b) => b.bytes.toString('utf8').includes('"version": 1'));
+    assert(manifestBlob && manifestBlob.bytes.toString('utf8').endsWith('}\n') && manifestBlob.bytes.toString('utf8').includes('\n  "items": ['), 'manifest ghi lên kho phải pretty JSON + xuống dòng cuối');
+    let netCalls = 0;
+    const noNet = async () => { netCalls += 1; throw new TypeError('không được gọi mạng'); };
+    for (const [opts, code] of [
+      [{ ...baseOpts, fetchImpl: noNet, exportResult: null }, 'export'],
+      [{ ...baseOpts, fetchImpl: noNet, exportResult: { ...exportResult, blob: null } }, 'export'],
+      [{ ...baseOpts, fetchImpl: noNet, exportResult: { ...exportResult, filename: '../evil.pdf' } }, 'filename'],
+      [{ ...baseOpts, fetchImpl: noNet, exportResult, kind: 'gif' }, 'kind'],
+      [{ ...baseOpts, fetchImpl: noNet, exportResult, project: { type: 'video', name: 'x' } }, 'project'],
+      [{ ...baseOpts, token: 'sai-token', fetchImpl: noNet, exportResult }, 'token-format'],
+      [{ ...baseOpts, token: '', fetchImpl: noNet, exportResult }, 'token-empty'],
+      [{ ...baseOpts, fetchImpl: noNet, exportResult, branches: [] }, 'branch']
+    ]) {
+      const err = await g.uploadExportToKho(opts).then(() => null, (e) => e);
+      assert(err && err.name === 'KhoError' && err.code === code, `validate ${code}: ${err && err.code}`);
+      assert(!String(err && err.message).includes('sai-token'), 'lỗi validate không lộ token');
+    }
+    assert(netCalls === 0, `validate gọi mạng ${netCalls} lần`);
+    for (const [opt, code] of [
+      [{ rawManifest: { 'gh-pages': { encoding: 'none', content: '' } } }, 'manifest'],
+      [{ rawManifest: { 'gh-pages': { encoding: 'base64', content: Buffer.from('{khong-phai-json').toString('base64') } } }, 'manifest'],
+      [{ rawManifest: { 'gh-pages': { encoding: 'base64', content: Buffer.from('{"version":1,"items":"khong-phai-mang"}').toString('base64') } } }, 'manifest'],
+      [{ rawManifest: { 'gh-pages': { encoding: 'utf-8', content: 'e30=' } } }, 'manifest'],
+      [{ contentsError: { 'gh-pages': 500 } }, 'server']
+    ]) {
+      gh = makeFakeGitHub(opt);
+      const err = await g.uploadExportToKho({ ...baseOpts, fetchImpl: gh.fetchImpl, exportResult }).then(() => null, (e) => e);
+      assert(err && err.code === code, `manifest hỏng (${code}): ${err && `${err.code} ${err.message}`}`);
+      assert(gh.blobs.length === 0 && gh.trees.length === 0 && gh.patches.length === 0, `manifest hỏng vẫn ghi: blobs=${gh.blobs.length}`);
+      assert(!err.message.includes(fakeToken), 'lỗi manifest không lộ token');
+    }
+    for (const [status, body, code] of [[401, { message: 'Bad credentials' }, 'auth'], [403, { message: 'Resource not accessible' }, 'forbidden'], [403, { message: 'API rate limit exceeded' }, 'rate-limit'], [404, { message: 'Not Found' }, 'not-found'], [429, { message: 'slow down' }, 'rate-limit'], [503, { message: 'down' }, 'server']]) {
+      const err = await g.uploadExportToKho({ ...baseOpts, exportResult, fetchImpl: async () => jsonResponse(status, body) }).then(() => null, (e) => e);
+      assert(err && err.name === 'KhoError' && err.code === code && err.status === status && !err.message.includes(fakeToken), `API ${status}/${code}: ${err && `${err.code} ${err.message}`}`);
+    }
+    const netErr = await g.uploadExportToKho({ ...baseOpts, exportResult, fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }).then(() => null, (e) => e);
+    assert(netErr && netErr.code === 'network' && /api\.github\.com/.test(netErr.message) && !netErr.message.includes(fakeToken), `network: ${netErr && netErr.message}`);
+    return 'live 404×2→200 (3 HEAD) · hết lượt (3) · mất mạng (0) · tắt chờ (0 HEAD, không thumb → 2 blob/nhánh, thumb rỗng) · manifest pretty + \\n · 8 validate không gọi mạng · 5 kiểu manifest hỏng dừng trước blob · 6 lỗi API + network đúng mã';
+  });
+
+  // Dựng mock GitHub API + live HEAD cho trang xưởng (Playwright route fulfill — không gọi mạng thật).
+  const installKhoMocks = async (page, cfg = {}) => {
+    const log = { api: [], live: [], blobs: [], trees: [], commits: [], patches: [], contents: [] };
+    let blobSeq = 0;
+    let treeSeq = 0;
+    let commitSeq = 0;
+    const base = '/repos/kimquan2005-a11y/kimquan2005-a11y.github.io';
+    const baseManifest = { version: 1, updatedAt: '2026-12-19T00:00:00.000Z', items: [{ id: 'mau-cu', file: 'files/mau-cu.png' }] };
+    await page.route(/^https:\/\/api\.github\.com\//, async (route) => {
+      const req = route.request();
+      const url = new URL(req.url());
+      const p = url.pathname;
+      const method = req.method();
+      const auth = req.headers()['authorization'] || '';
+      let body = null;
+      try { body = req.postDataJSON(); } catch { body = null; }
+      log.api.push({ method, path: p, search: url.search, auth, body, url: req.url() });
+      const json = (status, payload) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(payload) });
+      if (method === 'GET' && p === base) return json(200, { full_name: 'kimquan2005-a11y/kimquan2005-a11y.github.io', default_branch: 'main', owner: { login: 'kimquan2005-a11y' }, permissions: { push: true, pull: true } });
+      if (method === 'GET' && p === '/user') return json(200, { login: 'kimquan2005-a11y' });
+      if (method === 'GET' && p.startsWith(`${base}/git/ref/heads/`)) {
+        const branch = p.slice(`${base}/git/ref/heads/`.length);
+        return json(200, { ref: `refs/heads/${branch}`, object: { sha: `ref-${branch}-start`, type: 'commit' } });
+      }
+      if (method === 'GET' && p.startsWith(`${base}/git/commits/`)) {
+        const sha = p.slice(`${base}/git/commits/`.length);
+        return json(200, { sha, tree: { sha: `tree-of-${sha}` } });
+      }
+      if (method === 'GET' && p.startsWith(`${base}/contents/`)) {
+        const pathInRepo = p.slice(`${base}/contents/`.length);
+        log.contents.push({ path: pathInRepo, ref: url.searchParams.get('ref') });
+        const b64 = Buffer.from(JSON.stringify(baseManifest), 'utf8').toString('base64');
+        return json(200, { type: 'file', encoding: 'base64', path: pathInRepo, content: b64.match(/.{1,60}/g).join('\n') });
+      }
+      if (method === 'POST' && p === `${base}/git/blobs`) {
+        blobSeq += 1;
+        const sha = `blob-${blobSeq}`;
+        log.blobs.push({ sha, content: body && body.content, encoding: body && body.encoding, bytes: Buffer.from(String(body && body.content), 'base64') });
+        return json(201, { sha });
+      }
+      if (method === 'POST' && p === `${base}/git/trees`) {
+        treeSeq += 1;
+        const sha = `tree-new-${treeSeq}`;
+        log.trees.push({ sha, base_tree: body.base_tree, tree: body.tree });
+        return json(201, { sha });
+      }
+      if (method === 'POST' && p === `${base}/git/commits`) {
+        commitSeq += 1;
+        const sha = `commit-new-${commitSeq}`;
+        log.commits.push({ sha, message: body.message, tree: body.tree, parents: body.parents });
+        return json(201, { sha, html_url: `https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io/commit/${sha}` });
+      }
+      if (method === 'PATCH' && p.startsWith(`${base}/git/refs/heads/`)) {
+        const branch = p.slice(`${base}/git/refs/heads/`.length);
+        log.patches.push({ branch, sha: body.sha, force: body.force });
+        if (cfg.failPatch) return json(cfg.failPatch, { message: 'Bad credentials' });
+        return json(200, { object: { sha: body.sha } });
+      }
+      return json(404, { message: `Not Found (mock) ${method} ${p}` });
+    });
+    await page.route(/^https:\/\/kimquan2005-a11y\.github\.io\/kho\//, async (route) => {
+      const req = route.request();
+      log.live.push(`${req.method()} ${req.url()}`);
+      return route.fulfill({ status: 200, contentType: 'image/png', body: '' });
+    });
+    return log;
+  };
+
+  await check('K12', 'Xưởng → Kho (mock GitHub API + live HEAD): xuất PNG, hộp thoại kết nối (rỗng/sai định dạng/ẩn-hiện/375px), kiểm tra token + lưu localStorage, đưa lên kho 2 nhánh, manifest gộp, link công khai, reload giữ token, ngắt kết nối', async () => {
+    return studioWatch(browser, async (page) => {
+      const gh = await installKhoMocks(page);
+      const filename = 'tra-may-poster-ra-mat-poster.png';
+      const liveUrl = `https://kimquan2005-a11y.github.io/kho/${`files/${filename}`}`;
+      await openStudio(page, 'Trà Mây — Poster ra mắt');
+      const initial = await page.evaluate(() => ({
+        state: document.getElementById('kho-panel-state').textContent,
+        connect: document.getElementById('kho-connect-btn').textContent,
+        uploadDisabled: document.getElementById('kho-upload-btn').disabled,
+        hint: document.getElementById('kho-upload-hint').textContent,
+        panelVisible: document.getElementById('kho-panel').getClientRects().length > 0
+      }));
+      assert(initial.panelVisible && initial.state === 'Chưa kết nối GitHub — xuất tệp về máy vẫn dùng bình thường.' && initial.connect === 'Kết nối kho…' && initial.uploadDisabled === true && initial.hint.includes('Không tự động tải lên; mọi tệp trong kho là công khai.'), `initial=${JSON.stringify(initial)}`);
+
+      const png = await saveDownload(page, () => page.locator('#export-png').click(), 'kho-export.png');
+      fs.rmSync(png.file, { force: true });
+      assert(png.suggested === filename && png.bytes > 50000 && png.buf.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `png=${png.suggested} ${png.bytes}`);
+      await page.waitForFunction(() => document.getElementById('kho-upload-btn').disabled === false && document.getElementById('export-status').dataset.state === 'ok', null, { timeout: 15000 });
+      const afterExport = await page.evaluate(() => ({
+        hint: document.getElementById('kho-upload-hint').textContent,
+        uploadDisabled: document.getElementById('kho-upload-btn').disabled,
+        uploadText: document.getElementById('kho-upload-btn').textContent
+      }));
+      assert(afterExport.uploadDisabled === false && afterExport.uploadText === 'Đưa lên kho (công khai)' && afterExport.hint.includes(`Đã xuất ${filename} (PNG · `) && afterExport.hint.includes('Bấm “Đưa lên kho (công khai)” để kết nối GitHub'), `afterExport=${JSON.stringify(afterExport)}`);
+
+      // Chưa có token → bấm “Đưa lên kho” mở hộp thoại, không gọi mạng
+      await page.locator('#kho-upload-btn').click();
+      await page.waitForFunction(() => document.getElementById('kho-dialog').open);
+      await page.waitForTimeout(100);
+      const dlg0 = await page.evaluate(() => ({
+        open: document.getElementById('kho-dialog').open,
+        htmlClass: document.documentElement.classList.contains('dialog-open'),
+        status: document.getElementById('kho-token-status').textContent,
+        state: document.getElementById('kho-token-status').dataset.state,
+        focus: document.activeElement && document.activeElement.id,
+        type: document.getElementById('kho-token-input').type,
+        autocomplete: document.getElementById('kho-token-input').getAttribute('autocomplete'),
+        clearHidden: document.getElementById('kho-token-clear').hidden
+      }));
+      assert(dlg0.open && dlg0.htmlClass && dlg0.state === 'info' && dlg0.status.startsWith('Chưa kết nối GitHub. Dán token fine-grained để cấp quyền ghi kho') && dlg0.focus === 'kho-token-input' && dlg0.type === 'password' && dlg0.autocomplete === 'off' && dlg0.clearHidden === true, `dlg0=${JSON.stringify(dlg0)}`);
+      assert(gh.api.length === 0, `không được gọi API khi chưa nhập token: ${gh.api.length}`);
+
+      // Hộp thoại ở 375px: không tràn, vừa màn hình, vùng chạm ≥44px
+      await page.setViewportSize({ width: 375, height: 720 });
+      await page.waitForTimeout(200);
+      const m375 = await page.evaluate(() => {
+        const rect = (id) => document.getElementById(id).getBoundingClientRect();
+        const d = rect('kho-dialog');
+        const close = rect('kho-dialog-close');
+        const input = rect('kho-token-input');
+        const save = rect('kho-token-save');
+        return { overflow: document.documentElement.scrollWidth - window.innerWidth, top: Math.round(d.top), bottom: Math.round(d.bottom), left: Math.round(d.left), right: Math.round(d.right), vw: window.innerWidth, vh: window.innerHeight, close: [Math.round(close.width), Math.round(close.height)], inputH: Math.round(input.height), saveH: Math.round(save.height) };
+      });
+      assert(m375.overflow <= 1 && m375.left >= 0 && m375.right <= m375.vw && m375.top >= 0 && m375.bottom <= m375.vh && m375.close[0] >= 44 && m375.close[1] >= 44 && m375.inputH >= 44 && m375.saveH >= 44, `375 dialog=${JSON.stringify(m375)}`);
+      await page.setViewportSize({ width: 1440, height: 950 });
+      await page.waitForTimeout(150);
+
+      // Rỗng → lỗi rõ, focus lại ô token
+      await page.locator('#kho-token-save').click();
+      await page.waitForTimeout(120);
+      const empty = await page.evaluate(() => ({
+        status: document.getElementById('kho-token-status').textContent,
+        state: document.getElementById('kho-token-status').dataset.state,
+        invalid: document.getElementById('kho-token-input').getAttribute('aria-invalid'),
+        focus: document.activeElement && document.activeElement.id,
+        open: document.getElementById('kho-dialog').open
+      }));
+      assert(empty.open && empty.state === 'error' && empty.status.includes('Chưa nhập token GitHub') && empty.invalid === 'true' && empty.focus === 'kho-token-input', `empty=${JSON.stringify(empty)}`);
+
+      // Sai định dạng → không gọi API, không lưu, không lặp lại token trong thông báo
+      const bogus = `github_pat_${'x'.repeat(12)}`;
+      await page.locator('#kho-token-input').fill(bogus);
+      const invalidCleared = await page.evaluate(() => document.getElementById('kho-token-input').hasAttribute('aria-invalid'));
+      assert(invalidCleared === false, 'gõ lại phải xóa aria-invalid');
+      await page.locator('#kho-token-save').click();
+      await page.waitForFunction(() => document.getElementById('kho-token-status').dataset.state === 'error' && document.getElementById('kho-token-status').textContent.toLowerCase().includes('không đúng định dạng'), null, { timeout: 5000 });
+      const bad = await page.evaluate(() => ({
+        status: document.getElementById('kho-token-status').textContent,
+        invalid: document.getElementById('kho-token-input').getAttribute('aria-invalid'),
+        stored: localStorage.getItem('ags.kho.token.v1')
+      }));
+      assert(bad.invalid === 'true' && bad.stored === null && bad.status.includes('github_pat_') && !bad.status.includes(bogus), `bad=${JSON.stringify(bad)}`);
+      assert(gh.api.length === 0, `token sai định dạng không được gọi API: ${gh.api.length}`);
+
+      // Nhập token đúng: ẩn/hiện, rồi lưu
+      await page.locator('#kho-token-input').fill(fakeToken);
+      await page.locator('#kho-token-reveal').click();
+      const shown = await page.evaluate(() => ({ type: document.getElementById('kho-token-input').type, pressed: document.getElementById('kho-token-reveal').getAttribute('aria-pressed'), label: document.getElementById('kho-token-reveal').getAttribute('aria-label'), text: document.getElementById('kho-token-reveal').textContent }));
+      assert(shown.type === 'text' && shown.pressed === 'true' && shown.label === 'Ẩn token' && shown.text === 'Ẩn', `reveal=${JSON.stringify(shown)}`);
+      await page.locator('#kho-token-reveal').click();
+      const hidden = await page.evaluate(() => ({ type: document.getElementById('kho-token-input').type, pressed: document.getElementById('kho-token-reveal').getAttribute('aria-pressed'), label: document.getElementById('kho-token-reveal').getAttribute('aria-label'), text: document.getElementById('kho-token-reveal').textContent }));
+      assert(hidden.type === 'password' && hidden.pressed === 'false' && hidden.label === 'Hiện token' && hidden.text === 'Hiện', `hide=${JSON.stringify(hidden)}`);
+      await page.locator('#kho-token-save').click();
+      await page.waitForFunction(() => document.getElementById('kho-token-status').dataset.state === 'ok', null, { timeout: 8000 });
+      const connected = await page.evaluate((tok) => ({
+        status: document.getElementById('kho-token-status').textContent,
+        inputValue: document.getElementById('kho-token-input').value,
+        placeholder: document.getElementById('kho-token-input').placeholder,
+        clearHidden: document.getElementById('kho-token-clear').hidden,
+        stored: localStorage.getItem('ags.kho.token.v1') === tok,
+        panel: document.getElementById('kho-panel-state').textContent,
+        connect: document.getElementById('kho-connect-btn').textContent,
+        hint: document.getElementById('kho-upload-hint').textContent,
+        leaks: document.body.innerText.includes(tok) || document.documentElement.outerHTML.includes(tok)
+      }), fakeToken);
+      assert(connected.status === 'Đã kết nối @kimquan2005-a11y · có quyền ghi vào kimquan2005-a11y/kimquan2005-a11y.github.io. Token chỉ lưu trong trình duyệt này.' && connected.inputValue === '' && connected.placeholder === 'Đã lưu token — dán token mới để thay thế' && connected.clearHidden === false && connected.stored === true, `connected=${JSON.stringify(connected)}`);
+      assert(connected.panel === 'Đã kết nối GitHub @kimquan2005-a11y với kimquan2005-a11y/kimquan2005-a11y.github.io. Token chỉ lưu trong trình duyệt này.' && connected.connect === 'Quản lý kết nối…' && connected.hint.startsWith(`Sẵn sàng đưa ${filename} (PNG · `) && connected.hint.includes('lên kho công khai trên GitHub Pages.'), `panel=${connected.panel} | ${connected.hint}`);
+      assert(connected.leaks === false, 'token không được xuất hiện trong DOM/HTML');
+      assert(gh.api.length === 2 && gh.api.every((c) => c.auth === `Bearer ${fakeToken}` && !c.url.includes(fakeToken)) && gh.api[0].path === '/repos/kimquan2005-a11y/kimquan2005-a11y.github.io' && gh.api[1].path === '/user', `connect api=${JSON.stringify(gh.api.map((c) => `${c.method} ${c.path}`))}`);
+
+      // Đóng hộp thoại
+      await page.locator('#kho-token-cancel').click();
+      await page.waitForFunction(() => !document.getElementById('kho-dialog').open);
+      const closed = await page.evaluate(() => ({ open: document.getElementById('kho-dialog').open, htmlClass: document.documentElement.classList.contains('dialog-open') }));
+      assert(!closed.open && !closed.htmlClass, `closed=${JSON.stringify(closed)}`);
+
+      // Đưa lên kho (mock 2 nhánh + live HEAD 200)
+      const apiBeforeUpload = gh.api.length;
+      await page.locator('#kho-upload-btn').click();
+      await page.waitForFunction(() => ['ok', 'error'].includes(document.getElementById('kho-upload-status').dataset.state), null, { timeout: 30000 });
+      const up = await page.evaluate((tok) => ({
+        state: document.getElementById('kho-upload-status').dataset.state,
+        text: document.getElementById('kho-upload-status').textContent,
+        links: [...document.querySelectorAll('#kho-upload-status a')].map((a) => ({ href: a.href, text: a.textContent, target: a.target, rel: a.rel })),
+        hint: document.getElementById('kho-upload-hint').textContent,
+        btn: document.getElementById('kho-upload-btn').textContent,
+        btnDisabled: document.getElementById('kho-upload-btn').disabled,
+        busy: document.getElementById('kho-upload-btn').getAttribute('aria-busy'),
+        leaks: document.body.innerText.includes(tok) || document.documentElement.outerHTML.includes(tok)
+      }), fakeToken);
+      assert(up.state === 'ok' && up.text === `Đã đưa ${filename} lên kho công khai. Bản công khai đã sẵn sàng: ${liveUrl}.`, `up=${JSON.stringify(up)}`);
+      assert(up.links.length === 1 && up.links[0].href === liveUrl && up.links[0].text === liveUrl && up.links[0].target === '_blank' && up.links[0].rel === 'noopener noreferrer', `links=${JSON.stringify(up.links)}`);
+      assert(up.hint === `Đã đưa ${filename} (PNG · ${(png.bytes / 1024).toFixed(1)} KB) lên kho công khai. Xuất tệp khác để đưa thêm, hoặc mở lại liên kết ở trên để tải từ thiết bị khác.`, `hint=${up.hint}`);
+      assert(up.btn === 'Đưa lên kho (công khai)' && up.btnDisabled === false && up.busy === 'false' && up.leaks === false, `btn=${up.btn} disabled=${up.btnDisabled} busy=${up.busy} leaks=${up.leaks}`);
+
+      const upCalls = gh.api.slice(apiBeforeUpload);
+      assert(gh.api.every((c) => c.auth === `Bearer ${fakeToken}` && !c.url.includes(fakeToken)) && upCalls.every((c) => !JSON.stringify(c.body || '').includes(fakeToken)), 'mọi request API phải có Bearer token, token không vào URL/body');
+      assert(JSON.stringify(gh.patches) === JSON.stringify([{ branch: 'gh-pages', sha: 'commit-new-1', force: false }, { branch: 'main', sha: 'commit-new-2', force: false }]), `patches=${JSON.stringify(gh.patches)}`);
+      assert(gh.commits.length === 2 && gh.commits[0].parents.join() === 'ref-gh-pages-start' && gh.commits[1].parents.join() === 'ref-main-start' && gh.commits[0].tree === 'tree-new-1' && gh.commits[1].tree === 'tree-new-2', `commits=${JSON.stringify(gh.commits.map((c) => ({ tree: c.tree, parents: c.parents })))}`);
+      const expectedMsg = `feat(kho): đưa ${filename} lên Kho sản phẩm\n\nTệp công khai do chủ repo xuất và đưa lên từ Xưởng thiết kế AI Graphic Studio.\nKhông chứa token hay thông tin bí mật.`;
+      assert(gh.commits.every((c) => c.message === expectedMsg), 'commit message sai');
+      assert(gh.trees.length === 2 && JSON.stringify(gh.contents) === JSON.stringify([{ path: 'kho/manifest.json', ref: 'gh-pages' }, { path: 'src/kho/manifest.json', ref: 'main' }]), `trees=${gh.trees.length} contents=${JSON.stringify(gh.contents)}`);
+      assert(JSON.stringify(gh.trees[0]) === JSON.stringify({ sha: 'tree-new-1', base_tree: 'tree-of-ref-gh-pages-start', tree: [{ path: `kho/files/${filename}`, mode: '100644', type: 'blob', sha: 'blob-1' }, { path: `kho/thumbs/${filename.replace(/\.png$/, '.jpg')}`, mode: '100644', type: 'blob', sha: 'blob-2' }, { path: 'kho/manifest.json', mode: '100644', type: 'blob', sha: 'blob-3' }] }), `tree gh-pages=${JSON.stringify(gh.trees[0])}`);
+      assert(JSON.stringify(gh.trees[1]) === JSON.stringify({ sha: 'tree-new-2', base_tree: 'tree-of-ref-main-start', tree: [{ path: `src/kho/files/${filename}`, mode: '100644', type: 'blob', sha: 'blob-4' }, { path: `src/kho/thumbs/${filename.replace(/\.png$/, '.jpg')}`, mode: '100644', type: 'blob', sha: 'blob-5' }, { path: 'src/kho/manifest.json', mode: '100644', type: 'blob', sha: 'blob-6' }] }), `tree main=${JSON.stringify(gh.trees[1])}`);
+      assert(gh.blobs.length === 6 && gh.blobs.every((b) => b.encoding === 'base64'), `blobs=${gh.blobs.length}`);
+      for (const offset of [0, 3]) {
+        assert(gh.blobs[offset].bytes.equals(png.buf), `blob tệp nhánh ${offset / 3} phải trùng byte tệp PNG đã xuất`);
+        assert(gh.blobs[offset + 1].bytes.length > 1000 && gh.blobs[offset + 1].bytes.subarray(0, 3).toString('hex') === 'ffd8ff', 'blob thumb phải là JPEG thật');
+        const manifest = JSON.parse(gh.blobs[offset + 2].bytes.toString('utf8'));
+        assert(manifest.version === 1 && !Number.isNaN(Date.parse(manifest.updatedAt)) && manifest.items.length === 2 && manifest.items[1].id === 'mau-cu' && manifest.items[1].file === 'files/mau-cu.png', `manifest nhánh ${offset / 3}: ${JSON.stringify(manifest.items.map((i) => i.id))}`);
+        const entry = manifest.items[0];
+        assert(entry.id === 'tra-may-poster-ra-mat-poster-png' && entry.title === 'Trà Mây — Poster ra mắt' && entry.project === entry.title && entry.type === 'poster' && entry.format === 'PNG' && entry.file === `files/${filename}` && entry.thumb === `thumbs/${filename.replace(/\.png$/, '.jpg')}` && entry.bytes === png.bytes && entry.width === 1080 && entry.height === 1350 && entry.pages === 1 && entry.sample === false && entry.note === '' && !Number.isNaN(Date.parse(entry.createdAt)), `entry=${JSON.stringify(entry)}`);
+      }
+      assert(gh.live.length === 1 && /^HEAD https:\/\/kimquan2005-a11y\.github\.io\/kho\/files\/tra-may-poster-ra-mat-poster\.png\?v=\d+$/.test(gh.live[0]), `live=${JSON.stringify(gh.live)}`);
+
+      // Reload: token còn trong localStorage, panel nhận trạng thái đã kết nối
+      await page.reload({ waitUntil: 'load' });
+      await waitStudio(page);
+      const reloaded = await page.evaluate((tok) => ({
+        stored: localStorage.getItem('ags.kho.token.v1') === tok,
+        state: document.getElementById('kho-panel-state').textContent,
+        connect: document.getElementById('kho-connect-btn').textContent,
+        uploadDisabled: document.getElementById('kho-upload-btn').disabled,
+        leaks: document.body.innerText.includes(tok) || document.documentElement.outerHTML.includes(tok)
+      }), fakeToken);
+      assert(reloaded.stored === true && reloaded.state === 'Đã kết nối GitHub tài khoản của bạn với kimquan2005-a11y/kimquan2005-a11y.github.io. Token chỉ lưu trong trình duyệt này.' && reloaded.connect === 'Quản lý kết nối…' && reloaded.uploadDisabled === true && reloaded.leaks === false, `reloaded=${JSON.stringify(reloaded)}`);
+
+      // Mở lại hộp thoại → báo đã lưu → Ngắt kết nối xóa token
+      await openStudio(page, 'Trà Mây — Poster ra mắt');
+      await page.locator('#kho-connect-btn').click();
+      await page.waitForFunction(() => document.getElementById('kho-dialog').open);
+      await page.waitForTimeout(80);
+      const reopen = await page.evaluate(() => ({
+        status: document.getElementById('kho-token-status').textContent,
+        state: document.getElementById('kho-token-status').dataset.state,
+        clearHidden: document.getElementById('kho-token-clear').hidden,
+        placeholder: document.getElementById('kho-token-input').placeholder
+      }));
+      assert(reopen.state === 'ok' && reopen.status === 'Token đã được lưu trong trình duyệt này. Dán token mới nếu muốn thay thế, hoặc bấm “Ngắt kết nối” để xóa khỏi máy.' && reopen.clearHidden === false && reopen.placeholder === 'Đã lưu token — dán token mới để thay thế', `reopen=${JSON.stringify(reopen)}`);
+      await page.locator('#kho-token-clear').click();
+      await page.waitForTimeout(120);
+      const cleared = await page.evaluate(() => ({
+        status: document.getElementById('kho-token-status').textContent,
+        state: document.getElementById('kho-token-status').dataset.state,
+        stored: localStorage.getItem('ags.kho.token.v1'),
+        clearHidden: document.getElementById('kho-token-clear').hidden,
+        panel: document.getElementById('kho-panel-state').textContent,
+        connect: document.getElementById('kho-connect-btn').textContent,
+        placeholder: document.getElementById('kho-token-input').placeholder,
+        focus: document.activeElement && document.activeElement.id
+      }));
+      assert(cleared.stored === null && cleared.clearHidden === true && cleared.state === 'ok' && cleared.status === 'Đã ngắt kết nối và xóa token khỏi trình duyệt này. Muốn thu hồi hẳn, xóa token trong GitHub → Settings → Developer settings → Fine-grained tokens.' && cleared.panel === 'Chưa kết nối GitHub — xuất tệp về máy vẫn dùng bình thường.' && cleared.connect === 'Kết nối kho…' && cleared.placeholder === 'github_pat_…' && cleared.focus === 'kho-token-input', `cleared=${JSON.stringify(cleared)}`);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => !document.getElementById('kho-dialog').open);
+      const noLeakAfter = await page.evaluate((tok) => !document.documentElement.outerHTML.includes(tok), fakeToken);
+      assert(noLeakAfter, 'token còn sót trong HTML sau khi ngắt kết nối');
+
+      return `PNG ${png.bytes} B → hộp thoại (rỗng/sai định dạng không gọi API; ẩn-hiện; 375px vừa màn hình, nút ≥44px) → kết nối @kimquan2005-a11y (2 call) → localStorage → upload 6 blob thật (tệp trùng byte PNG xuất, thumb JPEG), 2 tree, 2 commit, 2 PATCH force=false, manifest gộp giữ “mau-cu”, HEAD live 200 → link công khai; reload giữ token; ngắt kết nối xóa sạch; token không lọt DOM`;
+    });
+  });
+
+  await check('K13', 'Xưởng → Kho (mock 401 khi ghi ref): báo lỗi rõ trong #kho-upload-status, gợi ý “Quản lý kết nối…”, không lộ token, nút bật lại, token không bị xóa', async () => {
+    return withContext(browser, { viewport: { width: 1440, height: 950 }, acceptDownloads: true }, async (context) => {
+      await context.addInitScript(({ key, tok }) => { try { localStorage.setItem(key, tok); } catch { /* bỏ qua */ } }, { key: 'ags.kho.token.v1', tok: fakeToken });
+      return withPage(context, async (page) => {
+        const issues = watch(page, { allow: [/api\.github\.com/], allowConsole: [/status of 401/i] });
+        const gh = await installKhoMocks(page, { failPatch: 401 });
+        await page.goto(STUDIO, { waitUntil: 'load' });
+        await waitStudio(page);
+        await openStudio(page, 'Trà Mây — Poster ra mắt');
+        const png = await saveDownload(page, () => page.locator('#export-png').click(), 'kho-fail.png');
+        fs.rmSync(png.file, { force: true });
+        await page.waitForFunction(() => document.getElementById('kho-upload-btn').disabled === false, null, { timeout: 15000 });
+        await page.locator('#kho-upload-btn').click();
+        await page.waitForFunction(() => document.getElementById('kho-upload-status').dataset.state === 'error', null, { timeout: 15000 });
+        const fail = await page.evaluate((tok) => ({
+          text: document.getElementById('kho-upload-status').textContent,
+          state: document.getElementById('kho-upload-status').dataset.state,
+          hint: document.getElementById('kho-upload-hint').textContent,
+          btn: document.getElementById('kho-upload-btn').textContent,
+          disabled: document.getElementById('kho-upload-btn').disabled,
+          busy: document.getElementById('kho-upload-btn').getAttribute('aria-busy'),
+          stored: localStorage.getItem('ags.kho.token.v1') === tok,
+          leaks: document.body.innerText.includes(tok) || document.documentElement.outerHTML.includes(tok)
+        }), fakeToken);
+        assert(fail.state === 'error' && fail.text === 'Chưa đưa được tra-may-poster-ra-mat-poster.png lên kho: GitHub từ chối token (401). Token sai, hết hạn hoặc đã bị thu hồi — hãy tạo token mới rồi kết nối lại. Bấm “Quản lý kết nối…” để kiểm tra hoặc thay token.', `fail=${JSON.stringify(fail)}`);
+        assert(fail.hint.startsWith('Sẵn sàng đưa tra-may-poster-ra-mat-poster.png (PNG · ') && fail.btn === 'Đưa lên kho (công khai)' && fail.disabled === false && fail.busy === 'false' && fail.stored === true && fail.leaks === false, `afterFail=${JSON.stringify({ hint: fail.hint.slice(0, 40), btn: fail.btn, disabled: fail.disabled, busy: fail.busy, stored: fail.stored, leaks: fail.leaks })}`);
+        assert(gh.blobs.length === 3 && gh.trees.length === 1 && gh.commits.length === 1 && gh.patches.length === 1 && gh.patches[0].branch === 'gh-pages' && gh.patches[0].force === false && gh.live.length === 0, `dừng đúng chỗ: blobs=${gh.blobs.length} trees=${gh.trees.length} commits=${gh.commits.length} patches=${gh.patches.length} live=${gh.live.length}`);
+        assert(gh.api.every((c) => c.auth === `Bearer ${fakeToken}` && !c.url.includes(fakeToken)), 'token chỉ ở header Authorization');
+        assert(issues.length === 0, `lỗi runtime: ${issues.slice(0, 3).join(' | ')}`);
+        return 'PATCH 401 → dừng ở nhánh gh-pages (3 blob, 1 tree, 1 commit, 1 PATCH, 0 HEAD); thông báo lỗi đúng + gợi ý thay token; nút bật lại; token vẫn lưu nhưng không lọt DOM; 0 lỗi console';
+      });
+    });
+  });
+
 } catch (error) {
   console.error('\n[test] LỖI KHÔNG MONG ĐỢI:', error);
   results.push({ id: 'SUITE', group: 'Khác', name: 'Lỗi không mong đợi của bộ test', ok: false, detail: String(error && error.stack || error) });

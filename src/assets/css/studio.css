@@ -393,6 +393,18 @@ body.studio-page {
   height: auto;
 }
 
+.project-thumb[data-type='poster'] .project-thumb-canvas {
+  aspect-ratio: 4 / 5;
+}
+
+.project-thumb[data-type='infographic'] .project-thumb-canvas {
+  aspect-ratio: 2 / 3;
+}
+
+.project-thumb[data-type='slides'] .project-thumb-canvas {
+  aspect-ratio: 16 / 9;
+}
+
 .project-format {
   position: static;
   display: block;
@@ -1317,6 +1329,256 @@ select.studio-input {
   margin-top: 0;
 }
 
+/* ---------- Kho sản phẩm (đưa tệp xuất lên GitHub Pages) ---------- */
+
+.kho-panel {
+  margin: 0 0 1.15rem;
+  padding: 0.95rem 1.05rem 0.9rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--pine);
+  border-radius: 2px;
+}
+
+.kho-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1.25rem;
+}
+
+.kho-panel-copy {
+  min-width: 0;
+}
+
+.kho-panel-title {
+  margin: 0 0 0.2rem;
+  color: var(--pine);
+}
+
+.kho-panel-state {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.kho-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kho-panel-hint {
+  margin: 0.65rem 0 0;
+  max-width: 82ch;
+  font-size: 0.78rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.kho-upload-status {
+  margin: 0.7rem 0 0;
+}
+
+.kho-upload-status:empty {
+  display: none;
+}
+
+.kho-upload-status a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.kho-dialog {
+  width: min(680px, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper-3);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.kho-dialog[open] {
+  display: block;
+  animation: dialogIn 0.22s var(--ease);
+}
+
+.kho-dialog::backdrop {
+  background: rgba(14, 42, 35, 0.82);
+}
+
+.kho-dialog .dialog-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 5;
+  float: none;
+  margin: 0;
+}
+
+.kho-dialog-body {
+  padding: clamp(1.2rem, 3.2vw, 1.9rem);
+}
+
+.kho-dialog-body > .label {
+  margin: 0;
+  padding-right: 3.2rem;
+}
+
+.kho-dialog-title {
+  margin: 0.3rem 0 0.55rem;
+  padding-right: 2.6rem;
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.kho-dialog-lead {
+  margin: 0 0 0.95rem;
+  max-width: 68ch;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
+.kho-dialog-steps {
+  margin: 0 0 1.05rem;
+  padding: 0.8rem 0.95rem 0.8rem 2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.kho-dialog-steps li + li {
+  margin-top: 0.4rem;
+}
+
+.kho-dialog-steps a {
+  color: var(--pine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-underline-offset: 3px;
+}
+
+.kho-dialog-steps a:hover {
+  color: var(--ink);
+}
+
+.kho-token-form {
+  margin: 0;
+}
+
+.kho-field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kho-token-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.kho-token-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--studio-line-strong, #857b68);
+  border-radius: 2px;
+  background: var(--studio-field-bg, #fffdf8);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.kho-token-input::placeholder {
+  color: var(--muted);
+}
+
+.kho-token-input:hover {
+  border-color: var(--ink);
+}
+
+.kho-token-input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+
+.kho-token-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.kho-token-help {
+  margin: 0.5rem 0 0;
+  max-width: 72ch;
+  font-size: 0.78rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.kho-token-status {
+  margin: 0.7rem 0 0;
+}
+
+.kho-token-status:empty {
+  display: none;
+}
+
+.kho-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.kho-dialog-note {
+  margin: 1rem 0 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  max-width: 74ch;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.kho-dialog-note a {
+  color: var(--pine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre);
+  text-underline-offset: 3px;
+}
+
+.kho-dialog-note a:hover {
+  color: var(--ink);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1080px) {
@@ -1362,6 +1624,10 @@ select.studio-input {
   .export-status {
     order: 4;
     margin-bottom: 0.75rem;
+  }
+
+  .kho-panel {
+    order: 5;
   }
 
   .editor-preview {
@@ -1488,6 +1754,35 @@ select.studio-input {
     justify-self: start;
     margin-top: 0;
   }
+
+  .kho-panel {
+    padding: 0.85rem 0.85rem 0.8rem;
+  }
+
+  .kho-panel-actions {
+    width: 100%;
+  }
+
+  .kho-panel-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .kho-dialog {
+    width: calc(100vw - 0.75rem);
+    max-height: calc(100dvh - 0.75rem);
+  }
+
+  .kho-dialog .dialog-shell {
+    max-height: calc(100dvh - 0.75rem);
+  }
+
+  .kho-token-row .kho-token-input {
+    flex: 1 1 12rem;
+  }
+
+  .kho-dialog-actions .btn {
+    flex: 1 1 auto;
+  }
 }
 
 @media (max-width: 380px) {
@@ -1520,6 +1815,7 @@ select.studio-input {
   .editor-bar,
   .editor-tools,
   .export-status,
+  .kho-panel,
   .editor-panel,
   .slide-nav,
   .preview-note,
