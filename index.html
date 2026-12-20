@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Graphic Studio — Thiết kế &amp; trình bày, xuất tệp thật</title>
+  <meta name="description" content="Xưởng thiết kế đồ hoạ và trình bày: poster, banner, infographic, catalogue, bài trình bày và video 1080p. Xem hồ sơ mẫu Trà Mây có kiểm chứng và tạo brief ngay trong trình duyệt.">
+  <meta name="theme-color" content="#F3EEE4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="AI Graphic Studio">
+  <meta property="og:title" content="AI Graphic Studio — Thiết kế đẹp. Xuất ra tệp thật.">
+  <meta property="og:description" content="Poster, banner, infographic, catalogue, bài trình bày và video 1080p — có hồ sơ mẫu và báo cáo kiểm chứng thật. Tạo brief ngay trong trình duyệt.">
+  <meta property="og:image" content="https://kimquan2005-a11y.github.io/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Graphic Studio — Thiết kế đẹp. Xuất ra tệp thật. Poster mẫu Trà Mây.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Graphic Studio — Thiết kế đẹp. Xuất ra tệp thật.">
+  <meta name="twitter:description" content="Xưởng thiết kế đồ hoạ &amp; trình bày với hồ sơ mẫu có kiểm chứng và công cụ lập brief chạy trong trình duyệt.">
+  <meta name="twitter:image" content="https://kimquan2005-a11y.github.io/assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "AI Graphic Studio",
+        "inLanguage": "vi-VN",
+        "description": "Xưởng thiết kế đồ hoạ và trình bày: poster, banner, infographic, catalogue, bài trình bày và video 1080p."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Đã kiểm thử phát animation trong Microsoft PowerPoint desktop chưa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chưa. Máy chạy kiểm thử không cài Microsoft PowerPoint desktop (không có POWERPNT.EXE). Đội ngũ đã bù bằng kiểm tra cấu trúc OOXML, round-trip python-pptx, render PDF qua LibreOffice và chuyển PPTX sang PDF bằng WPS. Việc phát animation trong PowerPoint desktop hoặc WPS GUI chưa được kiểm chứng; báo cáo QA ghi rõ 2 cảnh báo tương ứng."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tệp PPTX có chỉnh sửa được không hay chỉ là ảnh?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Các slide được dựng từ shape và text box native để biên tập được, không phải ảnh chụp slide. Bản chuyển động dùng 70 hiệu ứng animation OOXML (10 nhóm tự chạy, 0 click) và đã được kiểm tra cấu trúc; việc phát thử trong PowerPoint desktop vẫn là cảnh báo chưa kiểm chứng."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Đưa lên Canva thì animation có còn không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không nên kỳ vọng Canva giữ nguyên animation OOXML. Nếu cần bản chuyển động ổn định để trình chiếu hoặc đăng mạng xã hội, hãy dùng video MP4 1080p được xuất từ cùng timeline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "PDF đã chuẩn in offset CMYK chưa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chưa. PDF hiện phục vụ xem và chia sẻ; chưa tách màu CMYK và chưa kiểm tra với nhà in offset. Trước khi in offset cần gia công màu, bleed và kiểm tra proof với đơn vị in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ảnh trong hồ sơ mẫu có phải ảnh sản phẩm thật không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không. Trà Mây là thương hiệu hư cấu; tên sản phẩm, giá, nhân vật và số liệu thị trường là dữ liệu minh hoạ. Ảnh là ảnh CC0 từ rawpixel và Wikimedia Commons dùng để minh hoạ phong cách, không phải ảnh sản phẩm thật."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Công cụ lập brief gửi dữ liệu đi đâu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không đi đâu cả. Công cụ chạy hoàn toàn trong trình duyệt, không có backend, không cookie, không analytics. Bản nháp lưu trong localStorage trên máy của bạn; bạn tự sao chép hoặc tải tệp .txt để gửi qua kênh của mình."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="canonical" href="https://kimquan2005-a11y.github.io/">
+  <meta property="og:url" content="https://kimquan2005-a11y.github.io/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" fill="#14211B"/>
+          <g fill="none" stroke="#F3EEE4" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="32" cy="32" r="15"/>
+            <path d="M32 10v10M32 44v10M10 32h10M44 32h10"/>
+          </g>
+          <rect x="26" y="26" width="12" height="12" fill="#C99A4E" transform="rotate(45 32 32)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AI Graphic Studio</span>
+          <span class="brand-sub">Xưởng thiết kế &amp; trình bày</span>
+        </span>
+        <span class="sr-only">— về trang chủ</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html" aria-current="page">Trang chủ</a></li>
+          <li><a class="nav-link" href="studio.html">Xưởng thiết kế</a></li>
+          <li><a class="nav-link" href="mau.html">Hồ sơ mẫu</a></li>
+          <li><a class="nav-link" href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+          <li><a class="nav-link" href="brief.html">Lập brief</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="brief.html">Tạo brief <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Xưởng thiết kế đồ hoạ &amp; trình bày</p>
+          <h1 class="hero-title" id="hero-title">Thiết kế đẹp.<br>Xuất ra <em>tệp thật.</em></h1>
+          <p class="lead hero-lead">AI Graphic Studio dựng poster, banner, infographic, catalogue, bài trình bày và video ngắn — rồi kiểm tra từng tệp bàn giao bằng dữ liệu đo được, không chỉ bằng lời giới thiệu.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="brief.html">Tạo brief cho dự án <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="link-underline" href="mau.html">Xem 12 mẫu thật <span aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="hero-proof" aria-label="Số liệu kiểm chứng của dự án mẫu Trà Mây">
+            <div>
+              <dt>48</dt>
+              <dd>kiểm tra kỹ thuật trên 2 dự án mẫu</dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd>lỗi · 2 cảnh báo do thiếu PowerPoint desktop</dd>
+            </div>
+            <div>
+              <dt>7</dt>
+              <dd>nhóm đầu ra có tệp mẫu thật</dd>
+            </div>
+          </dl>
+          <p class="hero-footnote">Số liệu từ lần kiểm chứng ngày 19/12/2026 trên dự án mẫu “Trà Mây” — thương hiệu hư cấu, ảnh CC0. <a class="link-underline" href="quy-trinh.html#kiem-chung">Xem cách kiểm chứng</a></p>
+        </div>
+
+        <div class="hero-art">
+          <div class="proof-stack">
+            <div class="stack-base" aria-hidden="true"></div>
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+            <div class="stack-item stack-poster">
+              <img src="assets/img/poster-tra-may-800.webp" width="800" height="1000" alt="Poster Trà Mây: dòng chữ “Suối nguồn trong từng chén trà” trên nền đồi chè xanh." fetchpriority="high">
+            </div>
+            <div class="stack-item stack-slide">
+              <img src="assets/img/slide-cover-900.webp" width="900" height="506" alt="Slide bìa bài trình bày Trà Mây: tiêu đề “Sương núi trong từng chén trà” trên ảnh đồi chè." fetchpriority="high">
+            </div>
+            <div class="stack-item stack-banner">
+              <img src="assets/img/banner-tra-may-900.webp" width="900" height="471" alt="Banner Trà Mây: tiêu đề “Một vùng sương. Một vị trà.” cạnh thẻ sản phẩm Trà Tuyết Cổ Thụ." loading="lazy">
+            </div>
+            <span class="label stack-caption">Hồ sơ mẫu · Trà Mây · 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="format-band on-dark" id="format-band" aria-label="Các nhóm đầu ra của xưởng">
+      <div class="container band-head">
+        <p class="label">Đầu ra từ xưởng</p>
+        <button class="band-toggle" type="button" id="marquee-toggle" aria-pressed="false" aria-label="Tạm dừng chuyển động của dải định dạng">
+          <svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
+          <svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1l8 5-8 5z"/></svg>
+          <span data-toggle-text>Tạm dừng</span>
+        </button>
+      </div>
+      <div class="marquee">
+        <ul class="marquee-track">
+          <li>Poster <span>PNG · PDF</span></li>
+          <li>Banner <span>1200 × 628</span></li>
+          <li>Infographic <span>1080 × 1620</span></li>
+          <li>Catalogue <span>PDF nhiều trang</span></li>
+          <li>Nhận diện <span>Logo · Brand sheet</span></li>
+          <li>Bài trình bày <span>PPTX · PDF 7 slide</span></li>
+          <li>Chuyển động <span>MP4 1080p · 30 fps</span></li>
+        </ul>
+        <ul class="marquee-track" aria-hidden="true">
+          <li>Poster <span>PNG · PDF</span></li>
+          <li>Banner <span>1200 × 628</span></li>
+          <li>Infographic <span>1080 × 1620</span></li>
+          <li>Catalogue <span>PDF nhiều trang</span></li>
+          <li>Nhận diện <span>Logo · Brand sheet</span></li>
+          <li>Bài trình bày <span>PPTX · PDF 7 slide</span></li>
+          <li>Chuyển động <span>MP4 1080p · 30 fps</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section capabilities" aria-labelledby="cap-title">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Năng lực</p>
+            <h2 class="section-title" id="cap-title">Bảy nhóm đầu ra.<br><em>Một quy trình.</em></h2>
+          </div>
+          <p class="section-intro">Mỗi nhóm đều có tệp mẫu thật trong hồ sơ Trà Mây và tiêu chí kiểm tra riêng. Chọn từng mục để xem đầu ra, thông số và giới hạn đã biết.</p>
+        </div>
+
+        <div class="cap-layout reveal">
+          <div class="cap-tabs" role="tablist" aria-label="Bảy nhóm đầu ra" aria-orientation="vertical">
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-1" aria-selected="true" aria-controls="cap-panel-1" tabindex="0">
+              <span class="cap-idx">01</span><span class="cap-name">Ấn phẩm chiến dịch</span><span class="cap-meta">PNG · PDF</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-2" aria-selected="false" aria-controls="cap-panel-2" tabindex="-1">
+              <span class="cap-idx">02</span><span class="cap-name">Banner &amp; mạng xã hội</span><span class="cap-meta">1200 × 628</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-3" aria-selected="false" aria-controls="cap-panel-3" tabindex="-1">
+              <span class="cap-idx">03</span><span class="cap-name">Infographic</span><span class="cap-meta">Dọc · 5 bước</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-4" aria-selected="false" aria-controls="cap-panel-4" tabindex="-1">
+              <span class="cap-idx">04</span><span class="cap-name">Catalogue</span><span class="cap-meta">PDF 6 trang</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-5" aria-selected="false" aria-controls="cap-panel-5" tabindex="-1">
+              <span class="cap-idx">05</span><span class="cap-name">Nhận diện thương hiệu</span><span class="cap-meta">Logo · Brand sheet</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-6" aria-selected="false" aria-controls="cap-panel-6" tabindex="-1">
+              <span class="cap-idx">06</span><span class="cap-name">Bài trình bày</span><span class="cap-meta">PPTX · PDF</span>
+            </button>
+            <button class="cap-tab" type="button" role="tab" id="cap-tab-7" aria-selected="false" aria-controls="cap-panel-7" tabindex="-1">
+              <span class="cap-idx">07</span><span class="cap-name">Chuyển động ngắn</span><span class="cap-meta">MP4 1080p</span>
+            </button>
+          </div>
+
+          <div class="cap-panels">
+            <div class="cap-panel" role="tabpanel" id="cap-panel-1" aria-labelledby="cap-tab-1">
+              <div class="cap-media">
+                <img src="assets/img/poster-tra-may-800.webp" width="800" height="1000" alt="Poster dọc Trà Mây với tiêu đề “Suối nguồn trong từng chén trà”, giá 480.000đ và thẻ sản phẩm Trà Tuyết Cổ Thụ." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Poster &amp; ấn phẩm chiến dịch</h3>
+                <p>Một thông điệp, một hành động. Poster được dàn trên lưới rõ ràng để tiêu đề, lợi ích và giá bán đọc được ngay cả khi lướt nhanh.</p>
+                <dl class="spec-grid">
+                  <div><dt>Định dạng</dt><dd>PNG 1080 × 1350 · PDF</dd></div>
+                  <div><dt>Thành phần</dt><dd>Tiêu đề, đoạn dẫn, thẻ giá, CTA, ghi công ảnh</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Kích thước, tỷ lệ, vùng an toàn, font, lớp ảnh</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Ảnh minh hoạ CC0, không phải ảnh sản phẩm thật</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-2" aria-labelledby="cap-tab-2" hidden>
+              <div class="cap-media">
+                <img src="assets/img/banner-tra-may-900.webp" width="900" height="471" alt="Banner ngang Trà Mây: tiêu đề “Một vùng sương. Một vị trà.” bên trái, thẻ sản phẩm bên phải." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Banner &amp; nội dung mạng xã hội</h3>
+                <p>Bố cục ngang cho cover Facebook, quảng cáo và bài đăng. Điểm nhấn nằm ở tỷ lệ chữ lớn, vùng trống có chủ đích và một CTA duy nhất.</p>
+                <dl class="spec-grid">
+                  <div><dt>Kích thước</dt><dd>1200 × 628 px (bản gốc), xuất WebP nhiều cỡ</dd></div>
+                  <div><dt>Thành phần</dt><dd>Tiêu đề đôi, mô tả ngắn, thẻ sản phẩm, CTA</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Vùng an toàn, độ tương phản chữ trên ảnh, kích thước tệp</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Nội dung, giá và sản phẩm trong mẫu là hư cấu</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-3" aria-labelledby="cap-tab-3" hidden>
+              <div class="cap-media">
+                <img src="assets/img/infographic-tra-may-640.webp" width="640" height="960" alt="Infographic dọc Trà Mây: con đường uốn lượn qua 5 bước pha trà, kèm thông số 80–85°C, 5g/150ml và 45 giây." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Infographic quy trình</h3>
+                <p>Biến một quy trình thành tuyến đọc liền mạch. Các bước được đánh số, nối bằng đường dẫn trực quan và kết thúc bằng dải thông số dễ nhớ.</p>
+                <dl class="spec-grid">
+                  <div><dt>Kích thước</dt><dd>1080 × 1620 px dạng dọc</dd></div>
+                  <div><dt>Thành phần</dt><dd>5 bước, đường dẫn, thông số pha trà, ghi chú nguồn</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Thứ tự bước, khả năng đọc trên mobile, độ tương phản</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Thông số pha trà minh hoạ cho thương hiệu hư cấu</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-4" aria-labelledby="cap-tab-4" hidden>
+              <div class="cap-media">
+                <img src="assets/img/catalogue-1-720.webp" width="720" height="508" alt="Trang bìa catalogue Trà Mây 2026 với tiêu đề “Bộ sưu tập Trà 2026” trên nền đồi chè." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Catalogue nhiều trang</h3>
+                <p>Từ trang bìa đến trang sản phẩm, mỗi trang giữ nhịp biên tập nhất quán: ảnh lớn, thông số rõ, giá và CTA đặt đúng chỗ.</p>
+                <dl class="spec-grid">
+                  <div><dt>Định dạng</dt><dd>PDF 6 trang · ảnh xem nhanh PNG</dd></div>
+                  <div><dt>Thành phần</dt><dd>Bìa, trang sản phẩm, bảng thông số, mã sản phẩm</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Số trang, font nhúng, kích thước trang, liên kết nội bộ</dd></div>
+                  <div><dt>Lưu ý</dt><dd>PDF xem/chia sẻ, chưa tách màu CMYK cho in offset</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-5" aria-labelledby="cap-tab-5" hidden>
+              <div class="cap-media">
+                <img src="assets/img/brand-sheet-800.webp" width="800" height="1132" alt="Brand sheet Trà Mây: logo chính, biểu tượng, bảng màu 12 ô và cặp kiểu chữ Playfair Display cùng Be Vietnam Pro." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Nhận diện thương hiệu</h3>
+                <p>Không chỉ là logo. Bộ nhận diện gồm logo chính, biểu tượng, bảng màu, cặp kiểu chữ và nguyên tắc sử dụng để đội nhóm áp dụng đúng ở mọi điểm chạm.</p>
+                <dl class="spec-grid">
+                  <div><dt>Đầu ra</dt><dd>Logo SVG/PNG, brand sheet, bảng màu, kiểu chữ</dd></div>
+                  <div><dt>Thành phần</dt><dd>Biến thể sáng/tối, biểu tượng, quy tắc khoảng trống</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Vùng trống logo, giá trị màu, font nhúng, tỷ lệ</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Thương hiệu Trà Mây là hư cấu, dùng cho mục đích trình diễn</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-6" aria-labelledby="cap-tab-6" hidden>
+              <div class="cap-media">
+                <img src="assets/img/slide-cover-900.webp" width="900" height="506" alt="Slide bìa bài trình bày 16:9 Trà Mây: tiêu đề “Sương núi trong từng chén trà.”" loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Bài trình bày biên tập được</h3>
+                <p>Slide 16:9 dựng bằng shape và text box native để sửa được, không phải ảnh chụp. Kèm biểu đồ, số liệu và bản PDF để đối chiếu.</p>
+                <dl class="spec-grid">
+                  <div><dt>Định dạng</dt><dd>PPTX 7 slide 16:9 · PDF 7 trang</dd></div>
+                  <div><dt>Thành phần</dt><dd>Trang bìa, bối cảnh, biểu đồ, kết luận, CTA</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Cấu trúc OOXML, round-trip python-pptx, render PDF</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Chưa test mở bằng Microsoft PowerPoint desktop; số liệu thị trường là minh hoạ</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+
+            <div class="cap-panel" role="tabpanel" id="cap-panel-7" aria-labelledby="cap-tab-7" hidden>
+              <div class="cap-media">
+                <img src="assets/img/motion-cover-900.webp" width="900" height="506" alt="Khung hình video chuyển động Trà Mây Lúa 2026 với tiêu đề trên nền đồi chè." loading="lazy">
+              </div>
+              <div class="cap-body">
+                <h3>Chuyển động ngắn &amp; animation OOXML</h3>
+                <p>Bản PPTX có animation và bản video MP4 xuất từ cùng một timeline. Dùng cho mở màn sự kiện, giới thiệu bộ sưu tập hoặc bài đăng mạng xã hội.</p>
+                <dl class="spec-grid">
+                  <div><dt>Định dạng</dt><dd>MP4 1920 × 1080, 30 fps, 33 giây · PPTX animation</dd></div>
+                  <div><dt>Thành phần</dt><dd>70 hiệu ứng OOXML, 10 nhóm tự chạy, 0 click</dd></div>
+                  <div><dt>Kiểm chứng</dt><dd>Timeline, cấu trúc OOXML, ffprobe, giải mã frame MP4</dd></div>
+                  <div><dt>Lưu ý</dt><dd>Chưa kiểm chứng phát animation trong PowerPoint/WPS GUI; Canva không giữ animation OOXML</dd></div>
+                </dl>
+                <a class="link-underline" href="mau.html">Xem video trong hồ sơ mẫu <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Hồ sơ mẫu</p>
+            <h2 class="section-title" id="featured-title">Mẫu thật, <em>không phải mockup.</em></h2>
+          </div>
+          <p class="section-intro">Trích từ bộ 12 mẫu của dự án Trà Mây. Mỗi ảnh đều xuất từ tệp thật của xưởng; nhãn dự án mẫu và nguồn ảnh CC0 được giữ nguyên trong từng chi tiết.</p>
+        </div>
+
+        <div class="featured-grid reveal">
+          <a class="work-tile tile-poster" href="mau.html">
+            <div class="tile-frame">
+              <img src="assets/img/poster-tra-may-1400.webp" width="1400" height="1750" alt="Poster dọc Trà Mây với tiêu đề “Suối nguồn trong từng chén trà” trên nền đồi chè." loading="lazy">
+            </div>
+            <div class="tile-meta">
+              <span class="label">Ấn phẩm · Poster</span>
+              <h3>Suối nguồn trong từng chén trà</h3>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="work-tile tile-banner" href="mau.html">
+            <div class="tile-frame">
+              <img src="assets/img/banner-tra-may-1600.webp" width="1600" height="837" alt="Banner ngang Trà Mây: “Một vùng sương. Một vị trà.” cùng thẻ sản phẩm Trà Tuyết Cổ Thụ." loading="lazy">
+            </div>
+            <div class="tile-meta">
+              <span class="label">Mạng xã hội · Banner</span>
+              <h3>Một vùng sương. Một vị trà.</h3>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="work-tile tile-info" href="mau.html">
+            <div class="tile-frame">
+              <img src="assets/img/infographic-tra-may-640.webp" width="640" height="960" alt="Infographic 5 bước pha trà Trà Mây trên nền giấy và xanh rêu." loading="lazy">
+            </div>
+            <div class="tile-meta">
+              <span class="label">Infographic</span>
+              <h3>Năm bước cho một chén trà</h3>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+          <a class="work-tile tile-motion" href="mau.html">
+            <div class="tile-frame">
+              <img src="assets/img/motion-cover-1600.webp" width="1600" height="900" alt="Khung hình mở đầu video Trà Mây Lúa 2026: tiêu đề trên ảnh đồi chè." loading="lazy">
+            </div>
+            <div class="tile-meta">
+              <span class="label">Chuyển động · Video 1080p</span>
+              <h3>Trà Mây Lúa 2026</h3>
+              <span class="tile-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="featured-foot">
+          <p>Trà Mây là dự án mẫu/thương hiệu hư cấu; ảnh minh hoạ CC0 từ rawpixel và Wikimedia Commons. Không phải khách hàng hay sản phẩm đang bán.</p>
+          <a class="btn btn-outline btn-sm" href="mau.html">Xem toàn bộ 12 mẫu <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-study on-dark" aria-labelledby="case-title">
+      <div class="container">
+        <div class="case-head">
+          <p class="label">Hồ sơ mẫu nổi bật</p>
+          <span class="case-flag">Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0</span>
+        </div>
+        <div class="case-grid reveal">
+          <div class="case-quote">
+            <h2 class="case-title" id="case-title">Trà Mây — <em>một chiến dịch, hai lớp kiểm chứng.</em></h2>
+            <p>Để chứng minh quy trình, xưởng dựng trọn một thương hiệu trà giả định: nhận diện, poster, banner, infographic, catalogue 6 trang, bài trình bày 7 slide và video 33 giây.</p>
+            <p>Mỗi tệp đầu ra đều đi qua bước kiểm tra bằng script thật — đọc file, đối chiếu kích thước, cấu trúc OOXML, font nhúng, credit ảnh và render trên trình duyệt. Kết quả nằm trong báo cáo QA, kể cả phần chưa kiểm chứng được.</p>
+            <a class="link-underline link-light" href="quy-trinh.html#kiem-chung">Xem chi tiết kiểm chứng <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="case-stats">
+            <div>
+              <dt>31</dt>
+              <dd><strong>Kiểm tra chiến dịch · 30 đạt · 1 cảnh báo</strong><span>Ảnh, PDF, PPTX, SVG, credit, DOM. Ghi lúc 11:19:32 · 19/12/2026.</span></dd>
+            </div>
+            <div>
+              <dt>17</dt>
+              <dd><strong>Kiểm tra chuyển động · 16 đạt · 1 cảnh báo</strong><span>Timeline, OOXML, MP4 1080p, SVG. Ghi lúc 11:19:09 · 19/12/2026.</span></dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd><strong>Lỗi trên cả hai báo cáo</strong><span>Cả 2 cảnh báo: máy không có Microsoft PowerPoint desktop để phát thử animation.</span></dd>
+            </div>
+          </dl>
+        </div>
+        <p class="case-foot">Minh bạch dữ liệu: thương hiệu Trà Mây, tên sản phẩm, nhân vật, giá bán và số liệu thị trường trong bài trình bày là hư cấu hoặc số liệu minh hoạ cho bài thử nghiệm. Ảnh minh hoạ CC0 từ rawpixel và Wikimedia Commons; không phải ảnh sản phẩm thật. <a href="mau.html#ghi-cong">Xem ghi công ảnh</a>.</p>
+      </div>
+    </section>
+
+    <section class="section process-teaser" id="quy-trinh" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Quy trình</p>
+            <h2 class="section-title" id="process-title">Năm bước, bắt đầu từ <em>một tờ brief.</em></h2>
+          </div>
+          <p class="section-intro">Không nhận “làm cho đẹp” rồi đoán ý. Mọi dự án đi theo cùng một nhịp: làm rõ mục tiêu trước, kiểm chứng sau, bàn giao kèm bằng chứng.</p>
+        </div>
+
+        <ol class="steps-row reveal">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Brief &amp; mục tiêu</h3>
+            <p>Chốt đầu ra, đối tượng, thông điệp chính và mốc thời gian. Một tờ brief đủ rõ thay cho mười tin nhắn rời rạc.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>Hướng &amp; nội dung</h3>
+            <p>Chọn concept, hệ chữ, màu và bố cục. Nội dung được viết thật, gắn nhãn rõ đâu là dữ liệu mẫu.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Dàn trang &amp; dựng tệp</h3>
+            <p>Dàn trên lưới, dựng ảnh, đồ hoạ, biểu đồ và chuyển động. Mỗi đầu ra có đặc tả kỹ thuật riêng.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3>Kiểm chứng</h3>
+            <p>Chạy Visual QA: kích thước, font, PDF, OOXML, DOM, credit ảnh. Ghi lại cảnh báo thay vì che đi.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">05</span>
+            <h3>Bàn giao &amp; vòng sửa</h3>
+            <p>Giao tệp xuất, tệp nguồn khi thống nhất và báo cáo kiểm tra. Sửa theo phản hồi, chạy lại kiểm chứng trước khi chốt.</p>
+          </li>
+        </ol>
+
+        <div class="featured-foot">
+          <p>Quy trình chi tiết gồm 6 chặng, ma trận đầu ra và danh sách giới hạn kỹ thuật đã biết.</p>
+          <a class="btn btn-outline btn-sm" href="quy-trinh.html">Xem quy trình đầy đủ <span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section transparency" id="minh-bach" aria-labelledby="faq-title">
+      <div class="container faq-layout reveal">
+        <div class="faq-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Minh bạch</p>
+          <h2 class="section-title" id="faq-title">Câu hỏi khó, <em>trả lời thẳng.</em></h2>
+          <p class="section-intro">Sáu điều khách hàng thường hỏi trước khi tin một hồ sơ thiết kế. Câu trả lời dưới đây dựa trên những gì đã thực sự kiểm chứng — và cả những gì chưa.</p>
+          <a class="link-underline" href="quy-trinh.html#gioi-han">Đọc toàn bộ giới hạn kỹ thuật <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Đã kiểm thử phát animation trong Microsoft PowerPoint desktop chưa?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Chưa. Máy chạy kiểm thử không cài Microsoft PowerPoint desktop (không có <code>POWERPNT.EXE</code>). Xưởng đã bù bằng kiểm tra cấu trúc OOXML, round-trip python-pptx, render PDF qua LibreOffice và chuyển PPTX sang PDF bằng WPS. Việc phát animation trong PowerPoint desktop hoặc WPS GUI vẫn chưa được kiểm chứng — báo cáo QA ghi rõ 2 cảnh báo tương ứng thay vì tuyên bố đã test.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Tệp PPTX có chỉnh sửa được không hay chỉ là ảnh?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Slide được dựng từ shape và text box native để biên tập được, không phải ảnh chụp slide. Bản chuyển động dùng 70 hiệu ứng animation OOXML (10 nhóm tự chạy, 0 click) và đã được kiểm tra cấu trúc; giới hạn phát thử trong PowerPoint desktop vẫn giữ nguyên như câu trên.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Đưa lên Canva thì animation có còn không?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Không nên kỳ vọng Canva giữ nguyên animation OOXML. Nếu cần bản chuyển động ổn định để trình chiếu hoặc đăng mạng xã hội, hãy dùng video MP4 1080p được xuất từ cùng timeline.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">PDF đã chuẩn in offset CMYK chưa?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Chưa. PDF hiện phục vụ xem và chia sẻ; chưa tách màu CMYK và chưa kiểm tra với nhà in offset. Trước khi in offset cần gia công màu, bleed và kiểm tra proof với đơn vị in.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Ảnh trong hồ sơ mẫu có phải ảnh sản phẩm thật không?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Không. Trà Mây là thương hiệu hư cấu; tên sản phẩm, giá, nhân vật và số liệu thị trường là dữ liệu minh hoạ. Ảnh là ảnh CC0 từ rawpixel và Wikimedia Commons dùng để minh hoạ phong cách, không phải ảnh sản phẩm thật.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Công cụ lập brief gửi dữ liệu đi đâu?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Không đi đâu cả. Công cụ chạy hoàn toàn trong trình duyệt, không có backend, không cookie, không analytics. Bản nháp lưu trong <code>localStorage</code> trên máy của bạn; bạn tự sao chép hoặc tải tệp <code>.txt</code> để gửi qua kênh của mình.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner reveal">
+        <div>
+          <p class="label">Bắt đầu từ một tờ brief</p>
+          <h2 class="cta-title" id="cta-title">Có ý tưởng? <em>Đừng bắt đầu bằng tệp trống.</em></h2>
+        </div>
+        <div class="cta-side">
+          <p>Trả lời 5 mục bắt buộc để có một tờ brief rõ ràng: mục tiêu, đầu ra, đối tượng, thông điệp và ràng buộc. Công cụ chạy ngay trong trình duyệt, không cần tài khoản.</p>
+          <a class="btn btn-light" href="brief.html">Tạo brief ngay <span class="btn-arrow" aria-hidden="true">→</span></a>
+          <p class="cta-note">Miễn phí · Dữ liệu không rời khỏi trình duyệt của bạn</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="label">AI Graphic Studio</p>
+          <p class="footer-big">Tệp thật. <em>Quy trình rõ.</em></p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-h">Khám phá</p>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="studio.html">Xưởng thiết kế</a></li>
+              <li><a href="mau.html">Hồ sơ mẫu</a></li>
+              <li><a href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+              <li><a href="brief.html">Lập brief dự án</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Đi thẳng tới</p>
+            <ul>
+              <li><a href="quy-trinh.html#kiem-chung">Bằng chứng kiểm chứng</a></li>
+              <li><a href="quy-trinh.html#gioi-han">Giới hạn đã biết</a></li>
+              <li><a href="mau.html#ghi-cong">Ghi công ảnh CC0</a></li>
+              <li><a href="index.html#minh-bach">Câu hỏi minh bạch</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Minh bạch</p>
+            <p class="footer-note">Dự án mẫu “Trà Mây” là thương hiệu hư cấu, dùng để trình diễn năng lực. Ảnh minh hoạ CC0, không phải ảnh sản phẩm thật. Website tĩnh, không backend, không cookie, không analytics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> AI Graphic Studio · Website giới thiệu năng lực xưởng.</p>
+        <p class="footer-tech">Static site · Không backend · Không cookie</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
