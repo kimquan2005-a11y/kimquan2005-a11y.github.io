@@ -1,6 +1,6 @@
 {
   "base": "https://kimquan2005-a11y.github.io",
-  "executedAt": "2026-12-20T11:25:05.325Z",
+  "executedAt": "2026-12-20T13:42:50.910Z",
   "checks": {
     "page:index:status": {
       "ok": true,
@@ -130,6 +130,38 @@
       "ok": true,
       "detail": []
     },
+    "page:kho:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:kho:meta": {
+      "ok": true,
+      "detail": {
+        "title": "Kho sản phẩm — tải poster, infographic, bài trình bày đã xuất | AI Graphic Studio",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/kho.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/kho.html",
+        "fonts": "loaded",
+        "desc": 214
+      }
+    },
+    "page:kho:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/kho.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/kho.html",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/kho.html"
+      }
+    },
+    "page:kho:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:kho:console": {
+      "ok": true,
+      "detail": []
+    },
     "page:studio:status": {
       "ok": true,
       "detail": 200
@@ -143,7 +175,7 @@
         "canon": "https://kimquan2005-a11y.github.io/studio.html",
         "ogUrl": "https://kimquan2005-a11y.github.io/studio.html",
         "fonts": "loaded",
-        "desc": 219
+        "desc": 272
       }
     },
     "page:studio:canonical": {
@@ -162,6 +194,77 @@
       "ok": true,
       "detail": []
     },
+    "kho:manifest-status": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "items": 7
+      }
+    },
+    "kho:files-http": {
+      "ok": true,
+      "detail": {
+        "files": 7,
+        "totalBytes": 1715329,
+        "badFiles": []
+      }
+    },
+    "kho:thumbs-http": {
+      "ok": true,
+      "detail": {
+        "thumbs": 3,
+        "badThumbs": []
+      }
+    },
+    "kho:page-cards": {
+      "ok": true,
+      "detail": {
+        "cards": 7,
+        "count": "7 tệp trong kho",
+        "counts": "all=7,poster=2,infographic=2,slides=3",
+        "errorHidden": true,
+        "links": 7,
+        "thumbsOk": true,
+        "imgs": 7,
+        "downloadAttrs": true,
+        "navLink": 1
+      }
+    },
+    "kho:page-thumbs": {
+      "ok": true,
+      "detail": {
+        "imgs": 7,
+        "thumbsOk": true
+      }
+    },
+    "kho:nav-link": {
+      "ok": true,
+      "detail": 1
+    },
+    "kho:filter-poster": {
+      "ok": true,
+      "detail": {
+        "visible": [
+          "poster",
+          "poster"
+        ],
+        "text": "Hiển thị 2 / 7 tệp",
+        "pressed": "true"
+      }
+    },
+    "kho:download-browser": {
+      "ok": true,
+      "detail": {
+        "name": "tra-may-poster-ra-mat-poster.png",
+        "bytes": 202376,
+        "want": 202376,
+        "magicOk": true
+      }
+    },
+    "kho:console": {
+      "ok": true,
+      "detail": []
+    },
     "404:status": {
       "ok": true,
       "detail": 404
@@ -177,6 +280,7 @@
         "locs": [
           "https://kimquan2005-a11y.github.io/",
           "https://kimquan2005-a11y.github.io/studio.html",
+          "https://kimquan2005-a11y.github.io/kho.html",
           "https://kimquan2005-a11y.github.io/mau.html",
           "https://kimquan2005-a11y.github.io/quy-trinh.html",
           "https://kimquan2005-a11y.github.io/brief.html"
@@ -327,6 +431,17 @@
       "desc": 175,
       "errors": []
     },
+    "kho": {
+      "status": 200,
+      "title": "Kho sản phẩm — tải poster, infographic, bài trình bày đã xuất | AI Graphic Studio",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/kho.html",
+      "ogUrl": "https://kimquan2005-a11y.github.io/kho.html",
+      "fonts": "loaded",
+      "desc": 214,
+      "errors": []
+    },
     "studio": {
       "status": 200,
       "title": "Xưởng thiết kế trong trình duyệt — AI Graphic Studio",
@@ -335,7 +450,7 @@
       "canon": "https://kimquan2005-a11y.github.io/studio.html",
       "ogUrl": "https://kimquan2005-a11y.github.io/studio.html",
       "fonts": "loaded",
-      "desc": 219,
+      "desc": 272,
       "errors": []
     }
   },
@@ -346,7 +461,7 @@
     "server": "GitHub.com"
   },
   "studioErrors": [],
-  "passed": 45,
-  "total": 45,
+  "passed": 59,
+  "total": 59,
   "failed": 0
 }

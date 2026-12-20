@@ -5,29 +5,31 @@
 | Dự án / slug | Website AI Graphic Studio — `/` (`ai-graphic-studio`) |
 | Ngày bàn giao | `2026-12-20` |
 | Người thực hiện | Autonomous Web Development Studio (`web-director`, phối hợp các vai trò kiến trúc / UI-UX / frontend / QA / security / DevOps / SEO theo mô hình trong `AGENTS.md`) |
-| Trạng thái tổng | `COMPLETE` — **đã deploy công khai**, đã kiểm thử thật cả local và production |
+| Trạng thái tổng | `COMPLETE` — **đã deploy công khai**, đã kiểm thử thật cả local và production (trừ lần **ghi thật** lên Kho bằng PAT của người dùng — xem mục 9) |
 | Thư mục source | `D:\khởi nghiệp\web-studio\projects\ai-graphic-studio\` |
-| Website công khai | **https://kimquan2005-a11y.github.io/** — Xưởng thiết kế: **https://kimquan2005-a11y.github.io/studio.html** |
+| Website công khai | **https://kimquan2005-a11y.github.io/** — Xưởng thiết kế: **https://kimquan2005-a11y.github.io/studio.html** — Kho sản phẩm: **https://kimquan2005-a11y.github.io/kho.html** |
 | GitHub repo | **https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io** (công khai) |
-| Website local | `http://127.0.0.1:4173/` — Xưởng thiết kế: `http://127.0.0.1:4173/studio.html` (`npm.cmd run preview` sau khi build, hoặc `npm.cmd run dev`) |
-| Nhánh / deploy | `main` = source + tài liệu + bằng chứng; `gh-pages` = bản build tĩnh của `dist/` (GitHub Pages, HTTPS bắt buộc) |
+| Website local | `http://127.0.0.1:4173/` — Xưởng thiết kế: `http://127.0.0.1:4173/studio.html`, Kho: `http://127.0.0.1:4173/kho.html` (`npm.cmd run preview` sau khi build, hoặc `npm.cmd run dev`) |
+| Nhánh / deploy | `main` = source + tài liệu + bằng chứng (tính năng Kho ở commit `c753070`); `gh-pages` = bản build tĩnh của `dist/` + `.nojekyll` (commit deploy `9942351`, 91 tệp theo dõi; GitHub Pages, HTTPS bắt buộc) |
 
 ## 1. Tóm tắt bàn giao
 
-- **Đã làm được:** website tĩnh 5 trang nội dung + 404 (+ `robots.txt`, `sitemap.xml`), tiếng Việt đủ dấu, nhận diện “toà soạn in ấn gặp bản vẽ kỹ thuật” (giấy ấm / mực xanh rêu / đất nung / vàng son; Playfair Display + Be Vietnam Pro self-host WOFF2). Trưng bày 12 mẫu thật từ dự án mẫu Trà Mây (luôn dán nhãn “Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0”), trang Quy trình công bố số liệu QA thật + giới hạn, **Brief Builder** chạy hoàn toàn client-side, và **Xưởng thiết kế** (`studio.html`) — ứng dụng web client-side thực sự: quản lý dự án trong `localStorage`, trình biên tập Poster 1080×1350 / Infographic 1080×1620 / Bài trình bày 16:9 (5 bố cục slide, ghi chú diễn giả, 4 theme), **xuất tệp thật PNG / PDF / PPTX** ngay trong trình duyệt (PptxGenJS 4.0.1 + jsPDF 4.2.1 vendored, nạp lazy).
-- **Chất lượng đã đo thật (local):** bộ kiểm thử `npm test` **91/91 đạt** (240,2 giây, `executedAt 2026-12-20T10:41:56.468Z`, sau khi sửa lỗi chữ “null” trong trình quản lý slide + thêm kiểm tra hồi quy); Playwright Test E2E **14/14 passed** (26,8 giây, bắt đầu `2026-12-20T10:42:09.603Z`); axe-core **38/38 lượt 0 vi phạm / 1.632 pass / 0 lỗi chạy** (127,7 giây, `executedAt 2026-12-20T10:44:54.932Z`); Lighthouse local 10 lượt (5 trang × mobile/desktop): **desktop Performance 100 cả 5 trang**, **mobile trung bình 92**, Accessibility/Best Practices/SEO **100 cả 10 lượt**; `npm audit` **0 lỗ hổng** trên 152 dependency dev (đã ghim `image-size` lên 2.4.0 bằng `overrides`).
-- **Đã deploy & kiểm chứng production thật:** repo công khai + push `main` + nhánh `gh-pages` + GitHub Pages bật HTTPS bắt buộc (build Pages hoàn tất `2026-12-20T11:23:13Z`). Build với `SITE_URL=https://kimquan2005-a11y.github.io` sinh `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` 5 URL, `robots.txt` có dòng `Sitemap:`. **Kiểm tra production 45/45 đạt, 0 lỗi** (`docs/evidence/production-check.json`, `executedAt 2026-12-20T11:25:05.325Z`): 5 trang HTTP 200 + meta/canonical/font/0 tràn ngang/0 lỗi console, 404 đúng HTTP 404, sitemap/robots/OG, video Range 206, Xưởng thiết kế mở đủ 3 dự án mẫu + sửa tiêu đề + xuất PNG/PDF/PPTX thật đọc lại đúng cấu trúc, Brief Builder tải `.txt` thật, mobile 390 không tràn ngang/0 lỗi. **Lighthouse production 10/10 lượt** (`docs/evidence/lighthouse-production-summary.json`, `executedAt 2026-12-20T11:27:58.179Z`): desktop Performance **100** (trung bình, 4/5 trang 100, `index` 99), mobile trung bình **89** (`index` 90, `mau` 88, `quy-trinh` 96, `brief` 98, `studio` 73), Accessibility/Best Practices/SEO **100 cả 10 lượt**.
-- **Hạn chế chính:** `studio.html` mobile Lighthouse Perf **73 trên production** (local 78; TBT 1620 ms) do chi phí layout lần đầu + nạp module/font/canvas trên CPU throttle 4× (khi máy ấm logic ứng dụng chỉ ~40,5 ms) — đã điều tra, chưa sửa sâu. Chưa có thông tin liên hệ thật nên không có form gửi mail. PPTX mới kiểm cấu trúc OOXML/zip, chưa mở trong Microsoft PowerPoint/LibreOffice/WPS (máy không cài). Chỉ kiểm chứng trên Chrome 159 / Windows 11. PDF là raster JPEG. Dữ liệu dự án/brief chỉ nằm trong `localStorage` trình duyệt.
-- **Việc còn lại của người dùng:** không bắt buộc để dùng website. Nếu muốn cập nhật nội dung: sửa `src/` (hoặc `docs/`), chạy lại test, build với `SITE_URL`, cập nhật nhánh `gh-pages` (xem mục 8). Muốn dùng tên miền riêng: mua tên miền và cấu hình Custom domain trên GitHub Pages (phát sinh chi phí — chưa làm).
+- **Đã làm được:** website tĩnh **6 trang nội dung + 404** (+ `robots.txt`, `sitemap.xml`), tiếng Việt đủ dấu, nhận diện “toà soạn in ấn gặp bản vẽ kỹ thuật” (giấy ấm / mực xanh rêu / đất nung / vàng son; Playfair Display + Be Vietnam Pro self-host WOFF2). Trưng bày 12 mẫu thật từ dự án mẫu Trà Mây (luôn dán nhãn “Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0”), trang Quy trình công bố số liệu QA thật + giới hạn, **Brief Builder** chạy hoàn toàn client-side, **Xưởng thiết kế** (`studio.html`) — ứng dụng web client-side thực sự: quản lý dự án trong `localStorage`, trình biên tập Poster 1080×1350 / Infographic 1080×1620 / Bài trình bày 16:9 (5 bố cục slide, ghi chú diễn giả, 4 theme), **xuất tệp thật PNG / PDF / PPTX** ngay trong trình duyệt (PptxGenJS 4.0.1 + jsPDF 4.2.1 vendored, nạp lazy), và **Kho sản phẩm** (`kho.html`) — trang công khai liệt kê **7 tệp mẫu thật** (poster PNG+PDF, infographic PNG+PDF, bài trình bày PNG+PDF+PPTX; tổng 1.715.329 byte) + 3 ảnh xem trước JPEG 560 px, lọc theo loại, tải trực tiếp; kèm **panel “Kho sản phẩm” + hộp thoại kết nối GitHub** trong Xưởng thiết kế để người dùng (tùy chọn) **đưa tệp đã xuất lên kho công khai** bằng fine-grained PAT của chính họ qua GitHub Git Data API (ghi 2 nhánh `gh-pages` `kho/…` và `main` `src/kho/…`).
+- **Chất lượng đã đo thật (local):** bộ kiểm thử `npm test` **104/104 đạt** (398,5 giây, `executedAt 2026-12-20T13:02:39.048Z`); Playwright Test E2E **14/14 passed** (62,4 giây, bắt đầu `2026-12-20T12:54:28.409Z`); axe-core **40/40 lượt 0 vi phạm / 1.722 pass / 0 lỗi chạy** (252,6 giây, `executedAt 2026-12-20T12:53:12.322Z`; còn 401 node “cần xem tay” — không phải vi phạm); Lighthouse local **12/12 lượt** (6 trang × mobile/desktop): **desktop Performance TB 98**, **mobile TB 86**, Accessibility/Best Practices/SEO **100 cả 12 lượt**; `npm audit` **0 lỗ hổng** trên 152 dependency dev (`2026-12-20T10:47:52.364Z`).
+- **Đã deploy & kiểm chứng production thật:** repo công khai + push `main` + nhánh `gh-pages` + GitHub Pages bật HTTPS bắt buộc. Build với `SITE_URL=https://kimquan2005-a11y.github.io` sinh `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` **6 URL** (947 byte, gồm `kho.html`), `robots.txt` có dòng `Sitemap:`. **Kiểm tra production 59/59 đạt, 0 lỗi** (`docs/evidence/production-check.json`, `executedAt 2026-12-20T13:42:50.910Z`): 6 trang HTTP 200 + meta/canonical/font/0 tràn ngang/0 lỗi console; `/kho/manifest.json` 200 (7 mục), 7 tệp kho qua HTTP đúng byte/MIME (1.715.329 byte), 3 ảnh xem trước 200; `/kho.html` 7 thẻ + lọc poster còn 2 + tải thật `tra-may-poster-ra-mat-poster.png` đủ 202.376 byte; 404 đúng HTTP 404; sitemap 6 URL; robots; `og-cover.jpg` 200; video Range 206; Xưởng thiết kế mở 3 dự án mẫu + sửa tiêu đề + xuất PNG/PDF/PPTX thật đọc lại đúng cấu trúc; Brief Builder tải `.txt` thật; mobile 390 không tràn ngang/0 lỗi. **Lighthouse production 12/12 lượt** (`docs/evidence/lighthouse-production-summary.json`, `executedAt 2026-12-20T13:36:18.927Z`): desktop Performance **TB 97** (`index`/`quy-trinh`/`brief`/`kho` 99, `mau` 97, `studio` 87), mobile **TB 88** (`kho` 93, `mau`/`brief` 90, `index`/`quy-trinh`/`studio` 85), Accessibility/Best Practices/SEO **100 cả 12 lượt** (tổng **24/24 lượt** local + production).
+- **Hạn chế chính:** (1) **Performance mobile trung bình vẫn dưới ngưỡng 90** (local 86, production 88) và dao động giữa các lần đo — thấp nhất local là `brief.html` 74 (TBT 1476 ms), production `index`/`quy-trinh`/`studio` 85; desktop production `studio` 87 (TBT 291 ms); nguyên nhân là TBT trên CPU throttle 4× (style/layout lần đầu + nạp module/font/canvas) cộng dao động, logic ứng dụng khi máy ấm chỉ ~40 ms; đã điều tra, chưa tối ưu sâu. (2) **Luồng đưa tệp lên kho mới kiểm thử bằng GitHub API giả lập** (K9–K13 + trình duyệt thật với route chặn); đường **đọc** + CORS preflight đã đối chiếu GitHub API thật; **chưa chạy lần ghi thật nào bằng fine-grained PAT** — cần người dùng tự tạo token và bấm thử. (3) Mọi tệp trong kho là **công khai** (repo công khai + lịch sử Git); token nằm trong `localStorage` (`ags.kho.token.v1`). (4) PPTX mới kiểm cấu trúc OOXML/zip, chưa mở trong Microsoft PowerPoint/LibreOffice/WPS (máy không cài). (5) Chỉ kiểm chứng trên Chrome 159 / Windows 11. (6) PDF là raster JPEG. (7) Dữ liệu dự án/brief chỉ nằm trong `localStorage` trình duyệt.
+- **Việc còn lại của người dùng:** không bắt buộc để dùng website. Muốn thử đưa tệp lên kho: mở https://kimquan2005-a11y.github.io/studio.html → xuất một tệp → “Kết nối kho…” → làm theo 4 bước tạo fine-grained PAT (Only select repositories: `kimquan2005-a11y/kimquan2005-a11y.github.io`; Contents: Read and write) → dán token → “Kiểm tra & lưu token” → “Đưa lên kho (công khai)”. Muốn cập nhật nội dung: sửa `src/` (hoặc `docs/`), chạy lại test, build với `SITE_URL`, cập nhật nhánh `gh-pages` (xem mục 8). Muốn dùng tên miền riêng: mua tên miền và cấu hình Custom domain trên GitHub Pages (phát sinh chi phí — chưa làm).
 
 ## 2. Công nghệ sử dụng
 
 | Thành phần | Công nghệ / phiên bản | Lý do chọn |
 |---|---|---|
-| Frontend | HTML5, CSS hiện đại (custom properties, grid, `clamp()`), JavaScript thuần (IIFE cho trang tĩnh, 7 ES module cho `studio/`), không framework | Nhẹ, không phụ thuộc runtime, dễ bảo trì, hosting tĩnh 0 ₫ |
+| Frontend | HTML5, CSS hiện đại (custom properties, grid, `clamp()`), JavaScript thuần (IIFE cho trang tĩnh, ES module cho `studio/` và `kho.js`), không framework | Nhẹ, không phụ thuộc runtime, dễ bảo trì, hosting tĩnh 0 ₫ |
 | Xưởng thiết kế | Scene graph dùng chung (`rect`/`line`/`circle`/`text`, đo chữ bằng `canvas.measureText`) → canvas 2D (preview/PNG/PDF) + ánh xạ shape/text gốc cho PPTX | Một nguồn dựng hình duy nhất, đảm bảo preview = tệp xuất; PPTX biên tập được |
 | Thư viện xuất tệp | PptxGenJS 4.0.1 (`pptxgen.bundle.js`, 450,1 KB) + jsPDF 4.2.1 (`jspdf.umd.min.js`, 410,3 KB), vendored trong `src/assets/vendor/` | Nạp lazy khi bấm xuất, không gọi mạng, không phụ thuộc CDN |
-| Backend / API | **Không có** | Brief và dự án lưu `localStorage` (`ags.brief.v1`, `ags.studio.v1`); dữ liệu không rời máy người dùng |
+| Kho sản phẩm | Dữ liệu tĩnh `src/kho/` (`manifest.json` `version: 1`, 7 tệp, 3 ảnh xem trước) copy sang `dist/kho/`; trang đọc manifest + render DOM bằng `createElement`/`textContent`, không `innerHTML` | Tĩnh 100%, không backend, ai có URL cũng tải được; dễ thêm tệp bằng tay hoặc qua API |
+| Đưa tệp lên kho (tùy chọn) | Gọi trực tiếp **GitHub REST API** từ trình duyệt bằng **fine-grained PAT của chính người dùng** (`github_pat_…`, cũng nhận classic `ghp_…`; từ chối OAuth `gho_…`): `GET /repos/{repo}`, `GET /user`, Git Data API (`blob → tree(base_tree) → commit → PATCH ref force:false`) trên 2 nhánh, chờ GitHub Pages live bằng `HEAD` | Không cần backend/trung gian, 0 ₫, token chỉ nằm trên máy người dùng; retry ≤ 2 khi non-fast-forward |
+| Backend / API | **Không có** (không server, không database, không auth riêng) | Brief (`ags.brief.v1`), dự án (`ags.studio.v1`), token kho (`ags.kho.token.v1`) lưu `localStorage`; dữ liệu không rời máy trừ khi người dùng chủ động bấm đưa tệp lên kho |
 | Database | **Không có** | Không cần cho phạm vi |
 | Font / ảnh / video | Playfair Display + Be Vietnam Pro self-host **21 WOFF2** (376.456 byte) + 2 OFL; 23 biến thể WebP responsive (2.386.548 byte) + `og-cover.jpg` 1200×630; MP4 H.264 1080p 33,3 giây chỉ tải khi mở dialog | Nhẹ, không request bên thứ ba |
 | Build | `node scripts/build.mjs` (copy `src → dist`, kiểm tra link/asset, chèn SEO tùy chọn khi có `SITE_URL`) | Build tĩnh zero-dependency, ~1–2 giây |
@@ -39,34 +41,35 @@
 
 ```text
 projects/ai-graphic-studio/
-├─ README.md                      # Giới thiệu, công nghệ, cài đặt, chạy, test, deploy, hạn chế
-├─ BRIEF.md                       # Brief, phạm vi, tiêu chí R1–R13, phê duyệt Bước 5 + bổ sung
+├─ README.md                      # Giới thiệu, công nghệ, cài đặt, chạy, test, deploy, Kho + upload, hạn chế
+├─ BRIEF.md                       # Brief, phạm vi, tiêu chí R1–R14, phê duyệt Bước 5 + bổ sung Kho
 ├─ HANDOFF.md                     # Báo cáo bàn giao (tệp này)
 ├─ package.json / package-lock.json
 ├─ playwright.config.mjs
 ├─ docs/
-│  ├─ architecture.md             # Kiến trúc, luồng dữ liệu, scene graph, bảo mật, deploy
+│  ├─ architecture.md             # Kiến trúc, luồng dữ liệu, scene graph, Kho + GitHub API upload, bảo mật, deploy
 │  ├─ design-plan.md              # Hướng thiết kế, token, component, trạng thái, studio
 │  ├─ test-report.md              # Báo cáo kiểm thử thật + bằng chứng
 │  ├─ optimization-report.md      # Lighthouse local + production, axe, SEO, hiệu năng, cơ hội
 │  ├─ design-review.md            # Rà soát thiết kế, tương phản, responsive, visual QA
-│  ├─ security-review.md          # Rà soát bảo mật, quyền riêng tư, dependency
-│  └─ evidence/                   # test-results.json, e2e-results.json, a11y-results.json,
-│                                 # lighthouse-summary.json + lighthouse/*.json (local),
-│                                 # lighthouse-production-summary.json + lighthouse-production/*.json,
-│                                 # production-check.json, npm-audit-summary.json,
-│                                 # image-optimization.json, screens/ (24 ảnh local + 2 ảnh production)
+│  ├─ security-review.md          # Rà soát bảo mật, quyền riêng tư, token GitHub, dependency
+│  └─ evidence/                   # test-results.json (104), e2e-results.json (14), a11y-results.json (40 lượt),
+│                                 # lighthouse-summary.json + lighthouse/*.json (12 local),
+│                                 # lighthouse-production-summary.json + lighthouse-production/*.json (12 production),
+│                                 # production-check.json (59/59), npm-audit-summary.json,
+│                                 # image-optimization.json, screens/ (26 ảnh local + 3 ảnh production = 29)
 ├─ scripts/                       # build.mjs, serve.mjs, lighthouse.mjs, capture-evidence.mjs,
 │                                 # optimize-images.mjs, make-og.mjs, og-template.html
 ├─ src/
-│  ├─ index.html, mau.html, quy-trinh.html, brief.html, studio.html, 404.html, robots.txt
-│  └─ assets/{css/{styles.css,studio.css}, js/{main.js,gallery.js,brief.js,studio/*}, vendor/, fonts/, img/, video/, icons...}
+│  ├─ index.html, mau.html, quy-trinh.html, brief.html, kho.html, studio.html, 404.html, robots.txt
+│  ├─ kho/{manifest.json, files/ (7 tệp PNG/PDF/PPTX), thumbs/ (3 JPEG 560px)}
+│  └─ assets/{css/{styles.css,kho.css,studio.css}, js/{main.js,gallery.js,brief.js,kho.js,studio/*}, vendor/, fonts/, img/, video/, icons...}
 ├─ tests/
-│  ├─ run-tests.mjs               # 91 kiểm tra (G, A–I, J1–J15)
-│  ├─ a11y-check.mjs              # 38 lượt axe-core
+│  ├─ run-tests.mjs               # 104 kiểm tra (G, A–I, J1–J15, K1–K13)
+│  ├─ a11y-check.mjs              # 40 lượt axe-core
 │  ├─ helpers.mjs
 │  └─ e2e/studio.spec.mjs         # 14 Playwright Test
-├─ dist/                          # Build tĩnh (không commit — .gitignore); bản deploy nằm trên nhánh gh-pages
+├─ dist/                          # Build tĩnh (không commit — .gitignore; 89 tệp không SITE_URL / 90 tệp có SITE_URL); bản deploy nằm trên nhánh gh-pages
 └─ node_modules/                  # Dependency dev (không commit — .gitignore)
 ```
 
@@ -80,135 +83,161 @@ npm.cmd install          # cài devDependencies (website build ra không cần n
 npm.cmd run dev          # server local cho src/ tại http://127.0.0.1:4173/
 npm.cmd run build        # build src/ -> dist/ (kiểm tra liên kết/asset)
 npm.cmd run preview      # server local cho dist/ tại http://127.0.0.1:4173/
-npm.cmd test             # tự build + 91 kiểm tra chức năng/SEO/a11y/studio (~4 phút)
-npm.cmd run test:e2e     # tự build + 14 Playwright Test (~30–70 giây)
-npm.cmd run test:a11y    # tự build + 38 lượt axe-core (~2,2 phút)
-npm.cmd run lighthouse   # 10 lượt Lighthouse local (~2 phút)
-node scripts/capture-evidence.mjs   # chụp 24 ảnh bằng chứng (cần dist/ đã build)
+npm.cmd test             # tự build + 104 kiểm tra chức năng/SEO/a11y/studio/kho (~6,6 phút)
+npm.cmd run test:e2e     # tự build + 14 Playwright Test (~60–70 giây)
+npm.cmd run test:a11y    # tự build + 40 lượt axe-core (~4,2 phút)
+npm.cmd run lighthouse   # 12 lượt Lighthouse local (6 trang × mobile/desktop, ~4 phút)
+node scripts/capture-evidence.mjs   # chụp 26 ảnh bằng chứng local (cần dist/ đã build)
 ```
 
-- **Biến môi trường (chỉ tên biến + mục đích):** `SITE_URL` (không bắt buộc — URL gốc thật; khi có sẽ sinh `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` 5 URL, dòng `Sitemap:` trong `robots.txt`; bản deploy đã build với `https://kimquan2005-a11y.github.io`); `CHROME_PATH` (không bắt buộc — đường dẫn `chrome.exe`). Không có biến bí mật, không cần `.env`.
-- **Lệnh build bản deploy:** `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` (khi xong có thể `Remove-Item Env:SITE_URL`). Build local không đặt `SITE_URL` sẽ không có canonical/sitemap — đúng thiết kế.
+- **Biến môi trường (chỉ tên biến + mục đích):** `SITE_URL` (không bắt buộc — URL gốc thật; khi có sẽ sinh `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` **6 URL**, dòng `Sitemap:` trong `robots.txt`; bản deploy đã build với `https://kimquan2005-a11y.github.io`); `CHROME_PATH` (không bắt buộc — đường dẫn `chrome.exe`). Không có biến bí mật, không cần `.env`.
+- **Lệnh build bản deploy:** `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` (khi xong có thể `Remove-Item Env:SITE_URL`). Build local không đặt `SITE_URL` (89 tệp, 11.793.270 byte) không có canonical/sitemap; bản có `SITE_URL` 90 tệp, 11.795.641 byte. **Lưu ý:** `npm.cmd test`/`test:e2e`/`test:a11y` tự build lại **không** `SITE_URL`, nên sau khi chạy test phải build lại với `SITE_URL` trước khi đồng bộ `gh-pages`.
+- **Cổng mặc định:** `dev`/`preview` dùng 4173; Playwright E2E dùng 4311 (`webServer` tự chạy `scripts/serve.mjs`). Nếu một tiến trình cũ đang giữ cổng, dừng tiến trình đó hoặc dùng cấu hình tạm đổi cổng (đã làm khi ghi bằng chứng E2E — xem `docs/test-report.md`).
 
 ## 5. Tính năng theo phạm vi đã duyệt
 
 | Mã | Yêu cầu / tính năng | Trạng thái | Cách kiểm chứng / bằng chứng |
 |---|---|---|---|
-| R1 | 5 trang nội dung + 404 mở được, điều hướng nội bộ đúng, không link gãy | ✅ | I1 (4 lần điều hướng đúng trang/`h1`), I2 (anchor sâu `#kiem-chung`), A8 (17 URL nội bộ kể cả fragment tồn tại), A13 (404 HTTP 404 + `noindex` + 3 lối thoát), E2E #13; production: 5 trang HTTP 200 + 404 HTTP 404 (`production-check.json`) |
-| R2 | Không lỗi console/runtime/network trên mọi trang | ✅ | A4 (5/5 trang tĩnh sạch sau khi cuộn hết, trừ console 404 dự kiến của trang lỗi), C8, F10; E2E `collectErrors`; production: 0 lỗi console trên 5 trang + Xưởng thiết kế + Brief Builder + mobile 390 |
-| R3 | Responsive 320/375/768/1024/1440 không tràn ngang, ảnh không vỡ | ✅ | B1–B6 (5 breakpoint × 5 trang), B7 (62 vùng chạm ≥ 44×44 px @375), J12 (Xưởng thiết kế 320–1440), E2E #12, #14; production 1440 + mobile 390 tràn ngang 0 |
+| R1 | 6 trang nội dung + 404 mở được, điều hướng nội bộ đúng, không link gãy | ✅ | I1 (4 lần điều hướng đúng trang/`h1`), I2 (anchor sâu `#kiem-chung`), A8 (26 URL nội bộ kể cả fragment tồn tại), A13 (404 HTTP 404 + `noindex` + 3 lối thoát), E2E #13; production: 6 trang HTTP 200 + 404 HTTP 404 (`production-check.json`) |
+| R2 | Không lỗi console/runtime/network trên mọi trang | ✅ | A4 (6/6 trang tĩnh sạch sau khi cuộn hết, trừ console 404 dự kiến của trang lỗi), C8, F10; E2E `collectErrors`; production: 0 lỗi console trên 6 trang (gồm Kho) + Xưởng thiết kế + Brief Builder + mobile 390 |
+| R3 | Responsive 320/375/768/1024/1440 không tràn ngang, ảnh không vỡ | ✅ | B1–B6 (5 breakpoint × 6 trang), B7 (94 vùng chạm ≥ 44×44 px @375), J12 (Xưởng thiết kế 320–1440), E2E #12, #14 (6 trang @320); production 1440 + mobile 390 tràn ngang 0 |
 | R4 | Tab năng lực đổi nội dung bằng chuột + bàn phím | ✅ | C1–C6 (7 tab ARIA, click, mũi tên/Home/End, vòng), E2E #1 |
 | R5 | Gallery lọc theo danh mục, mở/đóng modal, phục hồi focus | ✅ | E1–E15, E2E #5, #6 (video 1080p lazy) |
 | R6 | Brief Builder: validation, preview, đếm hoàn chỉnh, lưu nháp, khôi phục, sao chép, tải `.txt`, xóa | ✅ | F1–F18, E2E #7; production: điền ví dụ + tải `.txt` thật đọc lại có “Trà Mây” |
-| R7 | Mobile menu mở/đóng, Esc, focus trả về, khóa cuộn | ✅ | D1–D6, E2E #4 |
-| R8 | Accessibility: axe không vi phạm; keyboard đi hết luồng chính | ✅ | axe **38/38 lượt 0 vi phạm**, 1.632 pass, 0 lỗi chạy (`a11y-results.json`, `executedAt 2026-12-20T10:44:54.932Z`); còn 346 node “cần xem tay” (345 `color-contrast` + 1 `video-caption`), không phải vi phạm; Lighthouse Accessibility production 100 cả 10 lượt |
-| R9 | Lighthouse mobile đạt ngưỡng mục tiêu (hoặc ghi rõ điểm thật + lý do) | ⚠️ ghi rõ điểm thật | Local: desktop **100 cả 5 trang**, mobile TB **92** (`studio` 78). Production: desktop TB **100** (`index` 99), mobile TB **89** (`index` 90, `mau` 88, `quy-trinh` 96, `brief` 98, `studio` **73** — TBT 1620 ms); A11y/BP/SEO 100 cả 10 lượt. Nguyên nhân `studio` mobile + hướng xử lý: `docs/optimization-report.md` |
-| R10 | Không có nút/chức năng giả; dữ liệu mẫu được dán nhãn | ✅ | A9, A10, E13–E15, F11, J1 (nhãn “Dự án mẫu · Hư cấu” + ghi chú hư cấu/CC0) |
-| R11 | Build `dist/` chạy được, kiểm tra asset nội bộ | ✅ | G1–G3: 74 tệp/9.864.816 byte khi không `SITE_URL`, 0 lỗi liên kết, từ chối URL sai; bản có `SITE_URL` (77 tệp trong worktree deploy, gồm `sitemap.xml`, `.nojekyll`) đã lên GitHub Pages và kiểm tra production |
+| R7 | Mobile menu mở/đóng, Esc, focus trả về, khóa cuộn | ✅ | D1–D6, E2E #4 (menu gập dưới 1280 px) |
+| R8 | Accessibility: axe không vi phạm; keyboard đi hết luồng chính | ✅ | axe **40/40 lượt 0 vi phạm**, 1.722 pass, 0 lỗi chạy (`a11y-results.json`, `executedAt 2026-12-20T12:53:12.322Z`), gồm `kho.html` desktop + mobile và 12 trạng thái studio; đã sửa `label-content-name-mismatch` ×7 trên nút tải Kho; còn 401 node “cần xem tay” (386 `color-contrast` + 14 `link-in-text-block` + 1 `video-caption`), không phải vi phạm; Lighthouse Accessibility 100 cả 24/24 lượt |
+| R9 | Lighthouse mobile đạt ngưỡng mục tiêu (hoặc ghi rõ điểm thật + lý do) | ⚠️ ghi rõ điểm thật | Local 12/12 lượt (`executedAt 2026-12-20T13:08:40.194Z`): desktop TB **98** (4/6 trang 100, `brief` 99, `studio` 90), mobile TB **86** (`index` 86, `mau` 88, `quy-trinh` 84, `brief` 74, `kho` 89, `studio` 92). Production 12/12 lượt (`executedAt 2026-12-20T13:36:18.927Z`): desktop TB **97** (`index` 99, `mau` 97, `quy-trinh` 99, `brief` 99, `kho` 99, `studio` 87), mobile TB **88** (`index` 85, `mau` 90, `quy-trinh` 85, `brief` 90, `kho` 93, `studio` 85). A11y/BP/SEO 100 cả 24 lượt. Nguyên nhân mobile < 90: TBT trên CPU throttle 4× + dao động giữa các lần đo (`docs/optimization-report.md`) |
+| R10 | Không có nút/chức năng giả; dữ liệu mẫu được dán nhãn | ✅ | A9, A10, E13–E15, F11, J1 (nhãn “Dự án mẫu · Hư cấu” + ghi chú hư cấu/CC0), K1–K4 (7 tệp kho mẫu `sample: true` + nhãn “Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0”) |
+| R11 | Build `dist/` chạy được, kiểm tra asset nội bộ | ✅ | G1–G3: 89 tệp/11.793.270 byte khi không `SITE_URL` (có `kho/manifest.json` + tệp mẫu, không canonical/sitemap), 0 lỗi liên kết, từ chối URL sai; bản có `SITE_URL` 90 tệp/11.795.641 byte (gồm `sitemap.xml` 6 URL) đã lên GitHub Pages (nhánh `gh-pages` 91 tệp gồm `.nojekyll`) và kiểm tra production |
 | R12 | Xưởng thiết kế: quản lý dự án, trình biên tập, xuất PNG/PDF/PPTX thật, lưu trữ, lỗi | ✅ | J1–J15 (15/15, gồm J6–J8 đọc lại tệp xuất thật; J9–J11 storage hỏng/đầy/bị chặn; J14 thư viện xuất lỗi tải có phục hồi; J15 giới hạn 40 dự án), E2E #8–#12; production: sửa tiêu đề + xuất PNG 1080×1350, PDF 1 trang MediaBox 540×675, slide PNG 1920×1080, PPTX 5 slide + 5 notes + 0 media nhúng, đọc lại từ tệp tải về thật |
-| R13 | GitHub repo + deploy miễn phí tên miền mặc định | ✅ | Repo công khai `kimquan2005-a11y/kimquan2005-a11y.github.io`; website **https://kimquan2005-a11y.github.io/** (GitHub Pages nhánh `gh-pages`, HTTPS bắt buộc); kiểm chứng production 45/45 (`production-check.json`), Lighthouse production 10/10 (`lighthouse-production-summary.json`) |
+| R13 | GitHub repo + deploy miễn phí tên miền mặc định | ✅ | Repo công khai `kimquan2005-a11y/kimquan2005-a11y.github.io`; website **https://kimquan2005-a11y.github.io/** (GitHub Pages nhánh `gh-pages`, commit `9942351`, HTTPS bắt buộc); kiểm chứng production **59/59** (`production-check.json`), Lighthouse production **12/12** (`lighthouse-production-summary.json`) |
+| R14 | Kho sản phẩm công khai + đưa tệp từ Xưởng thiết kế lên kho (tính năng bổ sung đã duyệt — người dùng chốt “cả 2”) | ✅ phần local/production & mock; ⚠️ ghi thật cần PAT người dùng | K1–K5 (manifest 7 mục, 7 tệp + 3 ảnh xem trước đúng byte/chữ ký/MIME, 7 thẻ + lọc + tải thật, lỗi 503/manifest hỏng + thử lại); K6 (quét 29 tệp sạch secret, UI công khai/PAT/localStorage, không `innerHTML`); K7–K11 (token, 2 nhánh `gh-pages`/`main`, gộp manifest, retry non-fast-forward, lỗi một phần, poll live); K12–K13 (trình duyệt thật với GitHub API giả lập: hộp thoại, lưu token, upload 2 nhánh, 401 giữa chừng + gợi ý thay token); production: `/kho.html` 7 thẻ + 7 ảnh + lọc + tải tệp thật, `/kho/manifest.json` + 7 tệp + 3 ảnh HTTP 200 đúng byte; GitHub API thật: đường đọc + CORS preflight 200/204. **Chưa chạy ghi thật bằng fine-grained PAT** — cần người dùng tự tạo token (xem mục 9) |
 
 ## 6. Kết quả kiểm thử
 
 | Hạng mục | Kết quả thật | Lệnh / công cụ | Bằng chứng |
 |---|---|---|---|
-| Bộ kiểm thử chức năng/SEO/a11y/studio | **91/91 đạt**, 0 lỗi, 240,2 giây | `npm.cmd test` → `node tests/run-tests.mjs --dir dist` | `docs/evidence/test-results.json` (`executedAt 2026-12-20T10:41:56.468Z`) |
-| Playwright / E2E | **14/14 passed**, 0 failed/skipped/flaky, 26,8 giây | `npm.cmd run test:e2e` (`tests/e2e/studio.spec.mjs`, Chrome hệ thống) | `docs/evidence/e2e-results.json` (`stats.startTime 2026-12-20T10:42:09.603Z`, `duration 26769.213`) |
-| axe-core accessibility | **38/38 lượt 0 vi phạm**, 1.632 pass, 0 lỗi chạy, 127,7 giây | `npm.cmd run test:a11y` (axe-core 4.14.1) | `docs/evidence/a11y-results.json` (`executedAt 2026-12-20T10:44:54.932Z`) |
-| Kiểm tra console/runtime (local) | 0 lỗi ngoài dự kiến trên 5 trang tĩnh + toàn bộ luồng Xưởng thiết kế; 404 có đúng 1 console 404 dự kiến | Playwright `console`/`pageerror`/`requestfailed` | A4, C8, F10; E2E `collectErrors` |
-| Form & luồng chính | Brief Builder F1–F18 đạt; Xưởng thiết kế J1–J15 đạt; xuất PNG/PDF/PPTX thật được đọc lại và kiểm cấu trúc | Playwright + đọc tệp tải về | `test-results.json`, `e2e-results.json` |
-| Responsive (320/375/768/1024/1440) | 0 tràn ngang trên 5 trang nội dung × 5 breakpoint; Xưởng thiết kế 0 tràn ngang 320–1440, 0 vùng chạm < 44 px @375; 404 ổn định 320/1440 | Playwright đo `scrollWidth`/`getBoundingClientRect` | B1–B7, J12, E2E #12, #14 |
-| Điều hướng & liên kết | 17 URL nội bộ (kể cả fragment) tồn tại; 0 anchor chết; chuỗi điều hướng nav đúng; anchor sâu cuộn đúng mục | Playwright | A8, A9, I1, I2 |
+| Bộ kiểm thử chức năng/SEO/a11y/studio/kho | **104/104 đạt**, 0 lỗi, 398,5 giây | `npm.cmd test` → `node tests/run-tests.mjs --dir dist` | `docs/evidence/test-results.json` (`executedAt 2026-12-20T13:02:39.048Z`) |
+| Playwright / E2E | **14/14 passed**, 0 failed/skipped/flaky, 62,4 giây | `npm.cmd run test:e2e` (`tests/e2e/studio.spec.mjs`, Chrome hệ thống) | `docs/evidence/e2e-results.json` (`stats.startTime 2026-12-20T12:54:28.409Z`, `duration 62422`) |
+| axe-core accessibility | **40/40 lượt 0 vi phạm**, 1.722 pass, 0 lỗi chạy, 252,6 giây | `npm.cmd run test:a11y` (axe-core 4.14.1) | `docs/evidence/a11y-results.json` (`executedAt 2026-12-20T12:53:12.322Z`) |
+| Kiểm tra console/runtime (local) | 0 lỗi ngoài dự kiến trên 6 trang tĩnh (gồm Kho) + toàn bộ luồng Xưởng thiết kế; 404 có đúng 1 console 404 dự kiến | Playwright `console`/`pageerror`/`requestfailed` | A4, C8, F10; E2E `collectErrors` |
+| Form & luồng chính | Brief Builder F1–F18 đạt; Xưởng thiết kế J1–J15 đạt; Kho + upload K1–K13 đạt; xuất PNG/PDF/PPTX thật được đọc lại và kiểm cấu trúc | Playwright + đọc tệp tải về + mock GitHub API | `test-results.json`, `e2e-results.json` |
+| Responsive (320/375/768/1024/1440) | 0 tràn ngang trên 6 trang nội dung × 5 breakpoint; Xưởng thiết kế 0 tràn ngang 320–1440, 0 vùng chạm < 44 px @375; 404 ổn định 320/1440; Kho + hộp thoại GitHub 375 px vừa màn hình, nút ≥ 44 px | Playwright đo `scrollWidth`/`getBoundingClientRect` | B1–B7, J12, K3, K12, E2E #12, #14 |
+| Điều hướng & liên kết | 26 URL nội bộ (kể cả fragment) tồn tại; 0 anchor chết; chuỗi điều hướng nav đúng; anchor sâu cuộn đúng mục | Playwright | A8, A9, I1, I2 |
 | npm audit | 0 lỗ hổng (info/low/moderate/high/critical = 0) trên 152 dependency dev | `npm audit --json` (npm 11.21.3) | `docs/evidence/npm-audit-summary.json` (`2026-12-20T10:47:52.364Z`) |
-| **Kiểm tra production (URL công khai)** | **45/45 đạt, 0 lỗi** — 5 trang HTTP 200 + title/description/1 `h1`/canonical/`og:url`/font/0 tràn ngang/0 lỗi console; 404 → HTTP 404; sitemap 5 URL; robots có Sitemap; `og-cover.jpg` 200; video Range → 206 đúng 1024 byte; studio 3 dự án mẫu, sửa poster + PNG 1080×1350 + PDF 1 trang; slides không có chữ “null”, 5 slide, PNG 1920×1080, PPTX 5 slide + 5 notes + 0 media; Brief ví dụ + tải `.txt`; mobile 390 không tràn ngang | Script Playwright trên `https://kimquan2005-a11y.github.io` | `docs/evidence/production-check.json` (`executedAt 2026-12-20T11:25:05.325Z`), ảnh `screens/production-home-1440.png`, `screens/production-studio-slides-1440.png` |
-| **Lighthouse production (URL công khai)** | **10/10 lượt đo thành công**, 126,6 giây — xem bảng mục 7 | Lighthouse 13.9.1 + Chrome headless trên `https://kimquan2005-a11y.github.io` | `docs/evidence/lighthouse-production-summary.json` (`executedAt 2026-12-20T11:27:58.179Z`) + `docs/evidence/lighthouse-production/*.json` |
+| **Kiểm tra production (URL công khai)** | **59/59 đạt, 0 lỗi** — 6 trang HTTP 200 + title/description/1 `h1`/canonical/`og:url`/font/0 tràn ngang/0 lỗi console; `/kho/manifest.json` 7 mục; 7 tệp kho qua HTTP đúng byte/MIME (1.715.329 byte) + 3 ảnh xem trước 200; `/kho.html` 7 thẻ, 7 ảnh, lọc poster 2/7, tải thật PNG 202.376 byte đúng chữ ký; 404 → HTTP 404 + 3 lối thoát; sitemap 6 URL; robots có Sitemap; `og-cover.jpg` 200; video Range → 206 đúng 1024 byte; studio 3 dự án mẫu, sửa poster + PNG 1080×1350 + PDF 1 trang; slides không có chữ “null”, 5 slide, PNG 1920×1080, PPTX 5 slide + 5 notes + 0 media nhúng; Brief ví dụ + tải `.txt` 1.608 byte; mobile 390 không tràn ngang/0 lỗi | Script Playwright trên `https://kimquan2005-a11y.github.io` | `docs/evidence/production-check.json` (`executedAt 2026-12-20T13:42:50.910Z`), ảnh `screens/production-home-1440.png`, `screens/production-kho-1440.png`, `screens/production-studio-slides-1440.png` |
+| **Lighthouse production (URL công khai)** | **12/12 lượt đo thành công**, 260,0 giây — xem bảng mục 7.2 | Lighthouse 13.9.1 + Chrome headless trên `https://kimquan2005-a11y.github.io` | `docs/evidence/lighthouse-production-summary.json` (`executedAt 2026-12-20T13:36:18.927Z`) + `docs/evidence/lighthouse-production/*.json` (12 tệp) |
 
 ## 7. Tối ưu & chất lượng (chỉ số đã đo thật)
 
-### 7.1. Lighthouse local (server tĩnh localhost, không nén)
+### 7.1. Lighthouse local (server tĩnh localhost, không nén) — 12/12 lượt, `2026-12-20T13:08:40.194Z`
 
-| Hạng mục | Kết quả đo | Ghi chú |
-|---|---|---|
-| Performance — desktop | **100 cả 5 trang** (LCP 314–464 ms, TBT 0–60 ms, CLS 0,008–0,016) | `lighthouse-summary.json` (`executedAt 2026-12-19T11:40:52.144Z`, 10/10 lượt, 117,4 giây); `studio.html` tăng 85 → 100 nhờ sửa CLS `min-height: 100vh` cho `.studio-shell` |
-| Performance — mobile | Trung bình **92**: `index` 98, `mau` 100, `quy-trinh` 92, `brief` 94, **`studio` 78** (TBT 937 ms) | Cùng lần đo; LCP 1205–1661 ms; TTFB 1–7 ms |
-| A11y / Best Practices / SEO | **100 cả 10/10 lượt** | Cùng lần đo |
+| Preset | Trang | Performance | A11y / BP / SEO | LCP (ms) | TBT (ms) | CLS | TTFB (ms) |
+|---|---|---:|---|---:|---:|---:|---:|
+| Mobile | `index.html` | 86 | 100 / 100 / 100 | 1795 | 515 | 0 | 5 |
+| Mobile | `mau.html` | 88 | 100 / 100 / 100 | 1852 | 405 | 0 | 4 |
+| Mobile | `quy-trinh.html` | 84 | 100 / 100 / 100 | 1965 | 532 | 0 | 3 |
+| Mobile | `brief.html` | **74** | 100 / 100 / 100 | 1210 | **1476** | 0 | 5 |
+| Mobile | `kho.html` | 89 | 100 / 100 / 100 | 1532 | 430 | 0 | 4 |
+| Mobile | `studio.html` | 92 | 100 / 100 / 100 | 1513 | 320 | 0 | 3 |
+| Desktop | `index.html` | 100 | 100 / 100 / 100 | 508 | 3 | 0,014 | 3 |
+| Desktop | `mau.html` | 100 | 100 / 100 / 100 | 491 | 8 | 0,014 | 6 |
+| Desktop | `quy-trinh.html` | 100 | 100 / 100 / 100 | 530 | 13 | 0,014 | 3 |
+| Desktop | `brief.html` | 99 | 100 / 100 / 100 | 672 | 39 | 0,019 | 4 |
+| Desktop | `kho.html` | 100 | 100 / 100 / 100 | 454 | 0 | 0,013 | 3 |
+| Desktop | `studio.html` | **90** | 100 / 100 / 100 | 400 | 264 | 0,024 | 3 |
 
-### 7.2. Lighthouse production (GitHub Pages: gzip, HTTP/2, CDN, HTTPS)
+- **Trung bình local:** desktop Performance **98**, mobile Performance **86**; Accessibility / Best Practices / SEO **100 cả 12 lượt**.
+- `studio.html` desktop từng đạt 100 sau khi sửa CLS `min-height: 100vh` cho `.studio-shell` (footer không bị đẩy); lần này 90 do TBT 264 ms — dao động giữa các lần đo, CLS vẫn nhỏ (0,008–0,024).
+
+### 7.2. Lighthouse production (GitHub Pages: gzip, CDN, HTTPS) — 12/12 lượt, `2026-12-20T13:36:18.927Z`
 
 | Preset | Trang | Performance | Accessibility | Best Practices | SEO | LCP (ms) | TBT (ms) | CLS | TTFB (ms) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mobile | `index` | 90 | 100 | 100 | 100 | 987 | 418 | 0 | 50 |
-| Mobile | `mau` | 88 | 100 | 100 | 100 | 991 | 466 | 0 | 56 |
-| Mobile | `quy-trinh` | 96 | 100 | 100 | 100 | 1612 | 192 | 0 | 297 |
-| Mobile | `brief` | 98 | 100 | 100 | 100 | 1291 | 152 | 0 | 317 |
-| Mobile | `studio` | **73** | 100 | 100 | 100 | 1373 | **1620** | 0 | 299 |
-| Desktop | `index` | 99 | 100 | 100 | 100 | 611 | 0 | 0,008 | 288 |
-| Desktop | `mau` | 100 | 100 | 100 | 100 | 441 | 11 | 0,016 | 317 |
-| Desktop | `quy-trinh` | 100 | 100 | 100 | 100 | 411 | 0 | 0,015 | 300 |
-| Desktop | `brief` | 100 | 100 | 100 | 100 | 348 | 8 | 0,013 | 288 |
-| Desktop | `studio` | 100 | 100 | 100 | 100 | 364 | 76 | 0,009 | 287 |
+| Mobile | `index` | 85 | 100 | 100 | 100 | 1964 | 473 | 0 | 62 |
+| Mobile | `mau` | 90 | 100 | 100 | 100 | 1950 | 335 | 0 | 414 |
+| Mobile | `quy-trinh` | 85 | 100 | 100 | 100 | 2376 | 383 | 0 | 488 |
+| Mobile | `brief` | 90 | 100 | 100 | 100 | 1778 | 362 | 0 | 405 |
+| Mobile | `kho` | **93** | 100 | 100 | 100 | 1721 | 273 | 0 | 61 |
+| Mobile | `studio` | 85 | 100 | 100 | 100 | 1813 | 510 | 0 | 342 |
+| Desktop | `index` | 99 | 100 | 100 | 100 | 599 | 23 | 0,008 | 337 |
+| Desktop | `mau` | 97 | 100 | 100 | 100 | 792 | 1 | 0,013 | 525 |
+| Desktop | `quy-trinh` | 99 | 100 | 100 | 100 | 585 | 16 | 0,014 | 407 |
+| Desktop | `brief` | 99 | 100 | 100 | 100 | 512 | 81 | 0,02 | 346 |
+| Desktop | `kho` | 99 | 100 | 100 | 100 | 505 | 0 | 0,009 | 514 |
+| Desktop | `studio` | **87** | 100 | 100 | 100 | 483 | 291 | 0,009 | 331 |
 
-- **Trung bình production:** mobile Performance **89**, desktop **100**; Accessibility / Best Practices / SEO **100 cả 10 lượt**.
-- **Đọc số liệu trung thực:** mobile production thấp hơn local ở các trang tĩnh (do TTFB mạng thật 50–317 ms so với 1–7 ms local và biến động CPU/mạng khi đo), ngược lại `index` mobile production LCP nhanh hơn (987 ms nhờ nén + CDN). Riêng `studio.html` mobile còn **73** (TBT 1620 ms) — cùng bản chất với local 78: chi phí layout lần đầu + boot module/canvas/font trên CPU throttle 4×, không phải do mạng. Chưa tối ưu sâu trong đợt này (xem mục 9).
-- **Bảo mật / header quan sát từ production:** `https` bắt buộc (GitHub Pages `https_enforced: true`), HSTS `max-age=31556952`, `Server: GitHub.com`, gzip, `Cache-Control: max-age=600`. Không có CSP tùy chỉnh (giới hạn của GitHub Pages).
+- **Trung bình production:** mobile Performance **88**, desktop Performance **97**; Accessibility / Best Practices / SEO **100 cả 12 lượt** (tổng **24/24** local + production).
+- **Đọc số liệu trung thực:** mobile trung bình vẫn **dưới ngưỡng 90** ở cả local (86) và production (88); điểm dao động rõ giữa các lần đo trên cùng mã nguồn (`studio.html` mobile từng 73–78 ở các lần trước, lần này 92 local / 85 production; `brief.html` mobile từng 94–98, lần này 74 local do TBT 1476 ms). Nguyên nhân chính là TBT trên CPU throttle 4× (style/layout lần đầu + nạp module/font/canvas) cộng dao động CPU/mạng; logic ứng dụng khi máy ấm chỉ ~40,5 ms. Chưa tối ưu sâu trong đợt này (xem mục 9).
+- **Header production quan sát được:** `content-encoding: gzip`, `cache-control: max-age=600`, `server: GitHub.com`; HTTPS bắt buộc (GitHub Pages `https_enforced: true`), HSTS. Không có CSP tùy chỉnh (giới hạn GitHub Pages).
+
+### 7.3. Accessibility, bảo mật, dependency
+
+- axe-core **40 lượt, 0 vi phạm, 1.722 pass** (7 trang × desktop/mobile gồm `kho.html`; 7 tab trang chủ; 4 trạng thái gallery/dialog; 3 trạng thái brief; 12 trạng thái studio). Đã sửa thêm `label-content-name-mismatch` ×7 trên `a.kho-download` (aria-label bắt đầu bằng nhãn nhìn thấy). Còn **401 node incomplete** (386 `color-contrast` — mũi tên `aria-hidden`, nền ảnh/hover, ảnh xem trước Kho, canvas studio; 14 `link-in-text-block`; 1 `video-caption` — video không âm thanh, đã có mô tả văn bản) — không phải vi phạm, chi tiết trong `docs/test-report.md`.
+- **Kho & token GitHub:** không có secret nào trong repo/build (K6 quét 29 tệp); token fine-grained PAT chỉ nằm trong `localStorage` (`ags.kho.token.v1`) trên máy người dùng, chỉ gửi header tới `https://api.github.com`, không vào URL/body/log/lỗi; nút “Ngắt kết nối”; cảnh báo công khai ở panel/hộp thoại. Chi tiết `docs/security-review.md`.
 - **npm audit:** 0 lỗ hổng / 152 dependency dev (`npm-audit-summary.json` `2026-12-20T10:47:52.364Z`).
 - Chi tiết phân tích: `docs/optimization-report.md`, `docs/test-report.md`, `docs/design-review.md`, `docs/security-review.md`.
 
 ## 8. GitHub & deploy (đã thực hiện)
 
-- **Xác thực:** người dùng đồng ý và thực hiện xác thực thiết bị GitHub qua `gh` CLI portable v2.108.0 (đăng nhập tài khoản `kimquan2005-a11y`, token lưu trong OS keyring — **không có token/secret nào trong repo**). Sau đó `gh auth setup-git` cấu hình credential helper cho HTTPS; không còn prompt treo.
+- **Xác thực:** người dùng đồng ý và thực hiện xác thực thiết bị GitHub qua `gh` CLI portable v2.108.0 tại `C:\Users\Kimqu\AppData\Local\Temp\opencode\gh-cli\bin\gh.exe` (tài khoản `kimquan2005-a11y`, token OAuth `gho_…` lưu trong OS keyring — **không có token/secret nào trong repo**). `gh auth setup-git` cấu hình credential helper cho HTTPS. Token này là OAuth `gho_…` nên **không dùng** cho nút upload (client từ chối `gho_…`); upload cần fine-grained PAT `github_pat_…` do người dùng tự tạo.
 - **Repository:** `gh repo create kimquan2005-a11y/kimquan2005-a11y.github.io --public` → **https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io** (public, default branch `main`).
-- **Nhánh `main`:** push commit source + tài liệu (commit `f319d46` “feat: website AI Graphic Studio + Xuong thiet ke xuat PNG/PDF/PPTX that”, 138 tệp; các commit tài liệu/bằng chứng production tiếp theo nằm trên `main`). `.gitignore` loại trừ `node_modules/`, `dist/`, `.env*`, log, artifact E2E — không có `node_modules/`/`dist/` trong repo.
-- **Deploy (GitHub Pages):**
-  1. Build với URL thật: `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` → `dist/` có `canonical`/`og:url`/`og:image` tuyệt đối, `sitemap.xml` 5 URL, `robots.txt` dòng `Sitemap:`.
-  2. Tạo nhánh orphan `gh-pages` (worktree tạm), sao chép toàn bộ `dist/` + `.nojekyll`, commit “deploy: build tinh voi SITE_URL=https://kimquan2005-a11y.github.io (2026-12-20)” (`526d604`), push lên `origin gh-pages`.
-  3. Bật Pages nguồn nhánh `gh-pages`, thư mục `/` (GitHub Pages mặc định ban đầu trỏ `main`; đã chuyển sang `gh-pages` qua API); build Pages hoàn tất lúc `2026-12-20T11:22:50Z` → `2026-12-20T11:23:13Z`, trạng thái `built`, `https_enforced: true`.
-  4. Kiểm tra thực tế URL công khai: xem mục 6 (45/45 đạt) và Lighthouse production mục 7.2.
+- **Nhánh `main`:** commit `f319d46` (website + Xưởng thiết kế), các commit tài liệu/bằng chứng, và commit **`c753070`** `feat(kho): trang Kho san pham + dua tep tu Xuong thiet ke len GitHub Pages` (source Kho + upload + tests 104 + evidence 13:xx). `node_modules/`, `dist/` bị `.gitignore`; không có `dist/`/`node_modules/` trong repo.
+- **Nhánh `gh-pages` (deploy):**
+  1. Build với URL thật: `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` → `dist/` 90 tệp, 11.795.641 byte (gồm `sitemap.xml` 6 URL, `kho/manifest.json`, 7 tệp kho, 3 ảnh xem trước).
+  2. Worktree `gh-pages` tại `C:\Users\Kimqu\AppData\Local\Temp\opencode\pages-deploy` (git worktree của repo): xóa nội dung cũ (trừ `.git`, `.nojekyll`), copy toàn bộ `dist/*`, commit **`9942351`** `deploy: Kho san pham + Xưởng đưa tệp lên GitHub Pages (2026-12-20)`, push lên `origin gh-pages` (nhanh, không force). Nhánh `gh-pages` có **91 tệp theo dõi** (90 tệp build + `.nojekyll`).
+  3. GitHub Pages nguồn nhánh `gh-pages`, thư mục `/`, HTTPS bắt buộc (`https_enforced: true`).
+  4. Kiểm tra thực tế URL công khai: `/kho.html`, `/kho/manifest.json`, 7 tệp kho, 3 ảnh xem trước, `/sitemap.xml` HTTP 200; kiểm tra production **59/59 đạt** (mục 6) và Lighthouse production **12/12** (mục 7.2).
+- **Quy ước đồng bộ:** chỉ thay đổi `docs/`/`tests/`/`evidence` trên `main` **không cần** cập nhật `gh-pages`. Khi sửa `src/` (hoặc `scripts/build.mjs`, `src/kho/`): chạy lại test, build với `SITE_URL`, copy `dist/*` vào worktree `pages-deploy`, commit + push `gh-pages`, chờ Pages build rồi kiểm lại production. Build local không `SITE_URL` (sau khi chạy `npm.cmd test`) không được đem đi deploy.
 - **Ai chạy khi cần deploy/cập nhật lại:**
   ```powershell
   cd "D:\khởi nghiệp\web-studio\projects\ai-graphic-studio"
-  $gh = "C:\Users\Kimqu\AppData\Local\Temp\opencode\gh-cli\bin\gh.exe"
-  npm.cmd test; npm.cmd run test:e2e; npm.cmd run test:a11y   # kiểm thử lại
+  npm.cmd test; npm.cmd run test:e2e; npm.cmd run test:a11y   # kiểm thử lại (tự build không SITE_URL)
   $env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build; Remove-Item Env:SITE_URL
-  # cập nhật nhánh gh-pages (orphan worktree tạm) rồi push:
-  #   git worktree add --orphan -b gh-pages <thư-mục-tạm> ; copy dist/* + .nojekyll ; commit ; push -u origin gh-pages
-  # nếu chỉ sửa docs/tests: git add -A; git commit -m "..."; git push origin main
+  # đồng bộ gh-pages: copy dist/* (giữ .nojekyll) vào worktree pages-deploy, commit, rồi:
+  git -C "C:\Users\Kimqu\AppData\Local\Temp\opencode\pages-deploy" push origin gh-pages
+  # đẩy main:
+  git -c http.version=HTTP/1.1 -c http.postBuffer=524288000 push origin main
   ```
-  Nếu phiên khác không có `gh`/keyring: đăng nhập lại bằng `gh auth login --web --hostname github.com --git-protocol https` (cần người dùng xác thực trên trình duyệt) — khi đó `git push` tự dùng credential helper đã cấu hình. Có thể xóa worktree tạm sau khi push (`git worktree remove <thư-mục-tạm>`) — **lưu ý:** worktree `C:\Users\Kimqu\AppData\Local\Temp\opencode\pages-deploy` chứa nhánh `gh-pages` đang được giữ; chỉ xóa khi không cần dùng lại.
-- **Rollback:** sửa nội dung nhánh `gh-pages` về commit `526d604` (hoặc commit tốt gần nhất) rồi push lại, hoặc đổi nguồn Pages trong Settings. Lịch sử `main` giữ nguyên để đối chiếu.
+  Nếu phiên khác không có `gh`/keyring: đăng nhập lại bằng `gh auth login --web --hostname github.com --git-protocol https` (cần người dùng xác thực trên trình duyệt). Push lần đầu/lượng lớn dùng `-c http.version=HTTP/1.1 -c http.postBuffer=524288000`.
+- **Rollback:** `git -C <worktree pages-deploy> log --oneline` → `git revert 9942351` (hoặc push lại commit tốt gần nhất) trên `gh-pages`; lịch sử `main` giữ nguyên để đối chiếu.
 - **Chi phí deploy:** 0 ₫ (GitHub repo công khai + GitHub Pages miễn phí, tên miền mặc định `*.github.io`). Không dùng thẻ thanh toán, không mua tên miền, không dùng API trả phí.
 
 ## 9. Hạn chế còn tồn tại & việc làm tiếp
 
 | # | Hạn chế | Lý do | Hướng xử lý / việc cần người dùng |
 |---:|---|---|---|
-| 1 | `studio.html` mobile Lighthouse Perf **73** trên production (local 78; TBT 1620 ms / 937 ms) | Chi phí layout lần đầu + nạp module/font/canvas trên CPU throttle 4×; logic ứng dụng khi máy ấm chỉ ~40,5 ms; không phải do mạng | Đo trace production nếu muốn tối ưu sâu: trì hoãn dựng thumbnail ngoài viewport, giảm control hiển thị ban đầu, hoặc dựng sẵn ảnh thu nhỏ cho dự án mẫu — cần test kỹ, không đánh đổi chức năng |
-| 2 | Chưa có thông tin liên hệ thật; không có form gửi email | Người dùng chưa cung cấp | Brief Builder cho phép sao chép/tải `.txt` để tự gửi; cập nhật khi có thông tin thật |
-| 3 | Chỉ kiểm chứng trên Chrome 159 / Windows 11 | Môi trường chỉ có Chrome | Chạy thử Firefox/Safari/Edge và thiết bị di động thật; responsive đã kiểm tự động 320–1440 px |
-| 4 | PPTX chưa mở thử trong Microsoft PowerPoint / LibreOffice / WPS | Máy không cài các phần mềm này | Mới kiểm cấu trúc zip/OOXML (kể cả trên tệp tải từ production): 5 slide, shape/text gốc, 5 notes, 0 ảnh nhúng, tiếng Việt; nên mở thử trên máy có PowerPoint. Font thay thế Georgia/Arial/Consolas |
-| 5 | PDF là ảnh raster JPEG (chất lượng 0.92), không phải vector/CMYK | Thiết kế jsPDF trong trình duyệt | Phù hợp xuất nhanh; nếu cần in offset CMYK phải dùng quy trình chuyên nghiệp |
-| 6 | Dự án Xưởng thiết kế chỉ lưu trong `localStorage` trình duyệt (tối đa 40 dự án) | Không có backend | Không đồng bộ thiết bị; xóa dữ liệu trình duyệt sẽ mất dự án; nhắc người dùng xuất tệp để lưu |
-| 7 | Bộ ảnh bằng chứng local chưa có breakpoint tablet 768/1024 | Ảnh chụp local chỉ 1440/390 px (thêm 2 ảnh production 1440) | Các breakpoint này đã kiểm tự động (không tràn ngang, vùng chạm); bổ sung ảnh nếu cần hồ sơ thiết kế đầy đủ |
-| 8 | 346 node axe “cần xem tay” local (không phải vi phạm) | Ký tự mũi tên `aria-hidden`, nền ảnh/hover, canvas preview studio axe không phân tích pixel, video không có caption (video không âm thanh, đã có mô tả văn bản) | Xem `docs/test-report.md`; axe chưa chạy lại trên URL production (Lighthouse Accessibility production 100 cả 10 lượt) |
-| 9 | Chưa có analytics/đo người dùng thật | Không thu thập dữ liệu | Chủ ý; số hiệu năng là Lighthouse local + production, không phải RUM |
-| 10 | Không có CSP tùy chỉnh trên GitHub Pages; cache asset `max-age=600` (không immutable) | Giới hạn GitHub Pages (không đặt được header tùy ý) | Nếu cần siết CSP/cache lâu dài: chuyển sang Cloudflare Pages/Vercel (cần tài khoản thêm, 0 ₫ ở gói miễn phí) |
-| 11 | `dist/` không nằm trên `main` (bị `.gitignore`) — bản deploy nằm trên nhánh `gh-pages` | Tránh phình repo / lệch nguồn | Quy trình deploy đã ghi ở mục 8; bản `gh-pages` là build từ `main` với `SITE_URL` thật |
+| 1 | **Mobile Lighthouse Performance trung bình dưới 90 và dao động:** local TB 86 (`brief` 74, TBT 1476 ms; `kho` 89; `studio` 92), production TB 88 (`index`/`quy-trinh`/`studio` 85; `kho` 93; `mau`/`brief` 90); desktop production `studio` 87 (TBT 291 ms), local `studio` 90 | TBT trên CPU throttle 4×: style/layout lần đầu + nạp module/font/canvas + dao động CPU/mạng giữa các lần đo; logic ứng dụng khi máy ấm chỉ ~40,5 ms | Soi trace Lighthouse mobile cho `brief.html`/`studio.html` trên production; trì hoãn dựng thumbnail ngoài viewport, giảm control hiển thị ban đầu, hoặc dựng sẵn ảnh thu nhỏ cho dự án mẫu; cân nhắc `font-display: optional` cho weight phụ — cần test kỹ, không đánh đổi chức năng. Chi tiết `docs/optimization-report.md` mục 6 |
+| 2 | **Chưa chạy ghi thật lên Kho bằng fine-grained PAT** — đường ghi mới kiểm bằng mock API (K9–K13 + trình duyệt thật với route chặn) | Cần chủ repo tự tạo token; `gh` keyring là OAuth `gho_…` bị từ chối có chủ đích | Người dùng tự tạo fine-grained PAT (Only select repositories: `kimquan2005-a11y/kimquan2005-a11y.github.io`; Contents: Read and write), mở `/studio.html` → xuất tệp → “Kết nối kho…” → dán token → “Kiểm tra & lưu token” → “Đưa lên kho (công khai)”; nếu lỗi, UI hiển thị thông báo cụ thể và gợi ý thay token. Đường đọc + CORS preflight đã đối chiếu GitHub API thật (200/204) |
+| 3 | **Tệp trong Kho là công khai vĩnh viễn** (repo công khai + lịch sử Git nhánh `gh-pages`/`main`); gỡ khỏi manifest không xóa được lịch sử | Bản chất kho tĩnh trên repo công khai | Không đưa tài liệu nội bộ/bí mật; UI cảnh báo “mọi tệp trong kho là công khai” ở panel, nút, hộp thoại, ghi chú; nếu lỡ đưa tệp nhạy cảm: xóa khỏi manifest + `kho/files/`, cân nhắc viết lại lịch sử repo (thao tác không thể hoàn tác — cần người dùng quyết định) và thu hồi token |
+| 4 | **Token fine-grained PAT lưu trong `localStorage`** (`ags.kho.token.v1`) | Không có backend để giữ token server-side; thiết kế thuần client | Chỉ dùng trên máy cá nhân; bấm “Ngắt kết nối” để xóa khỏi trình duyệt; thu hồi/xoay token trong GitHub Settings bất cứ lúc nào; website không nhúng script bên thứ ba nên rủi ro XSS/bên thứ ba thấp nhưng không bằng 0; nếu cần chặt hơn, chuyển sang OAuth device flow/app backend (phát sinh hạ tầng) |
+| 5 | **Giới hạn kỹ thuật của upload:** manifest đọc qua Contents API giới hạn **1 MB** (hiện 3.756 byte); ghi đồng thời bởi 2 người → retry tối đa 2 lần rồi báo non-fast-forward; lỗi một nhánh (ví dụ `main`) sau khi `gh-pages` đã ghi → báo lỗi một phần kèm link live + entry, không tự rollback | GitHub Git Data API không có giao dịch 2 nhánh; token chỉ có quyền Contents | Dùng cho kho mẫu vài chục tệp (mỗi tệp vài MB là thoải mái); nếu manifest phình > 1 MB cần chuyển sang đọc raw URL hoặc chia manifest; tránh 2 người cùng đưa tệp một lúc; khi gặp lỗi một phần, chạy lại thao tác (hàm gộp manifest theo `id`, không nhân đôi) |
+| 6 | Chưa có thông tin liên hệ thật; không có form gửi email | Người dùng chưa cung cấp | Brief Builder cho phép sao chép/tải `.txt` để tự gửi; cập nhật khi có thông tin thật |
+| 7 | Chỉ kiểm chứng trên Chrome 159.0.8154.108 / Windows 11 | Môi trường chỉ có Chrome | Chạy thử Firefox/Safari/Edge và thiết bị di động thật; responsive đã kiểm tự động 320–1440 px |
+| 8 | PPTX chưa mở thử trong Microsoft PowerPoint / LibreOffice / WPS | Máy không cài các phần mềm này | Mới kiểm cấu trúc zip/OOXML (kể cả trên tệp tải từ production): 5 slide, shape/text gốc, 5 notes, 0 ảnh nhúng, tiếng Việt; nên mở thử trên máy có PowerPoint. Font thay thế Georgia/Arial/Consolas |
+| 9 | PDF là ảnh raster JPEG (chất lượng 0.92), không phải vector/CMYK | Thiết kế jsPDF trong trình duyệt | Phù hợp xuất nhanh; nếu cần in offset CMYK phải dùng quy trình chuyên nghiệp |
+| 10 | Dự án Xưởng thiết kế chỉ lưu trong `localStorage` trình duyệt (tối đa 40 dự án) | Không có backend | Không đồng bộ thiết bị; xóa dữ liệu trình duyệt sẽ mất dự án; nhắc người dùng xuất tệp để lưu (hoặc đưa lên Kho để tải lại từ thiết bị khác) |
+| 11 | Bộ ảnh bằng chứng chưa có breakpoint tablet 768/1024; chưa có ảnh riêng cho hộp thoại kết nối GitHub / trạng thái lỗi Kho | Ảnh chụp local 1440/390 + Xưởng thiết kế; production 3 ảnh 1440 (gồm `production-kho-1440.png`) | Các trạng thái này đã kiểm tự động (K5, K12, axe); bổ sung ảnh nếu cần hồ sơ thiết kế đầy đủ |
+| 12 | 401 node axe “cần xem tay” (không phải vi phạm) | Ký tự mũi tên `aria-hidden`, nền ảnh/hover, ảnh xem trước Kho, canvas preview studio (axe không phân tích pixel), 14 `link-in-text-block`, video không âm thanh/không caption (đã có mô tả văn bản) | Xem `docs/test-report.md`; axe chưa chạy lại trên URL production (Lighthouse Accessibility production 100 cả 12 lượt) |
+| 13 | Chưa có analytics/đo người dùng thật (RUM) | Chủ ý không thu thập dữ liệu | Số hiệu năng là Lighthouse local + production, không phải RUM |
+| 14 | Không có CSP tùy chỉnh trên GitHub Pages; cache asset `max-age=600` (không immutable) | Giới hạn GitHub Pages (không đặt được header tùy ý) | Nếu cần siết CSP/cache lâu dài: chuyển sang Cloudflare Pages hoặc dùng thẻ `<meta http-equiv="Content-Security-Policy">` (cần rà JSON-LD/inline script và cho phép `connect-src https://api.github.com` nếu giữ upload) |
+| 15 | `dist/` không nằm trên `main` (bị `.gitignore`) — bản deploy nằm trên nhánh `gh-pages` và phải đồng bộ tay khi `src/` đổi | Tránh phình repo / lệch nguồn | Quy trình deploy đã ghi ở mục 8; `gh-pages` là build từ `main` với `SITE_URL` thật (hiện commit `9942351`, 91 tệp) |
 
 ## 10. Chi phí & tài nguyên
 
-- **Chi phí phát sinh trong dự án:** **0 ₫** — chỉ dùng công cụ mã nguồn mở/miễn phí đã cài và GitHub Pages miễn phí; không mua tên miền, không dùng dịch vụ/API trả phí, không gọi API ngoài khi chạy website.
-- **Tài khoản/dịch vụ đã dùng:** tài khoản GitHub của người dùng (`kimquan2005-a11y`) sau khi người dùng tự xác thực thiết bị; `gh` CLI portable tại thư mục tạm; không tạo thêm tài khoản/hosting nào khác. Không có secret/API key nào trong repo hay tài liệu.
-- **Tài nguyên chạy:** website tĩnh trên GitHub Pages (gzip + CDN); `dist/` local 74 tệp / 9.864.816 byte khi không đặt `SITE_URL` (lớn nhất là video MP4 5,35 MB chỉ tải khi mở dialog); worktree `gh-pages` 77 tệp gồm `sitemap.xml`, `.nojekyll`. Không cần server/DB.
+- **Chi phí phát sinh trong dự án:** **0 ₫** — chỉ dùng công cụ mã nguồn mở/miễn phí đã cài và GitHub Pages miễn phí; không mua tên miền, không dùng dịch vụ/API trả phí, không gọi API ngoài khi chạy website (trừ khi người dùng chủ động bấm đưa tệp lên Kho → gọi `api.github.com` bằng token của chính họ).
+- **Tài khoản/dịch vụ đã dùng:** tài khoản GitHub của người dùng (`kimquan2005-a11y`) sau khi người dùng tự xác thực thiết bị; `gh` CLI portable tại thư mục tạm; không tạo thêm tài khoản/hosting nào khác. Không có secret/API key nào trong repo hay tài liệu. Token upload (nếu người dùng dùng) do chính người dùng tạo trong tài khoản GitHub của họ, không lưu ở đâu khác ngoài `localStorage` trình duyệt họ.
+- **Tài nguyên chạy:** website tĩnh trên GitHub Pages (gzip + CDN); `dist/` local **89 tệp / 11.793.270 byte** khi không đặt `SITE_URL` (lớn nhất là video MP4 5,35 MB chỉ tải khi mở dialog); bản deploy **90 tệp / 11.795.641 byte** (thêm `sitemap.xml` 947 byte); trong đó Kho chiếm 3.756 B manifest + 1.715.329 B 7 tệp + 267.297 B 3 ảnh xem trước; worktree `gh-pages` **91 tệp** theo dõi (90 tệp + `.nojekyll`). Không cần server/DB.
 
 ## 11. Checklist bàn giao
 
-- [x] Website chạy thực tế **trên Internet**: https://kimquan2005-a11y.github.io/ (và local `http://127.0.0.1:4173/`)
-- [x] Source code đầy đủ trong `projects/ai-graphic-studio/` + GitHub repo công khai
-- [x] Responsive desktop/tablet/mobile có bằng chứng (320/375/768/1024/1440 px, tự động + ảnh chụp + production 1440/390)
-- [x] Chức năng trong phạm vi đã kiểm thử thật (91/91, 14/14 E2E, 38/38 axe; production 45/45 gồm xuất PNG/PDF/PPTX thật)
-- [x] Không có nút/form/chức năng giả (A9, A10, E2E)
+- [x] Website chạy thực tế **trên Internet**: https://kimquan2005-a11y.github.io/ (Kho: `/kho.html`, Xưởng thiết kế: `/studio.html`; local `http://127.0.0.1:4173/`)
+- [x] Source code đầy đủ trong `projects/ai-graphic-studio/` + GitHub repo công khai (commit tính năng Kho `c753070` trên `main`; deploy `9942351` trên `gh-pages`)
+- [x] Responsive desktop/tablet/mobile có bằng chứng (320/375/768/1024/1440 px, tự động + ảnh chụp + production 1440/390, gồm trang Kho)
+- [x] Chức năng trong phạm vi đã kiểm thử thật (**104/104**, **14/14** E2E, **40/40** axe; production **59/59** gồm Kho + xuất PNG/PDF/PPTX thật); luồng **ghi** lên Kho kiểm bằng mock API — chờ người dùng chạy thử với PAT của chính họ
+- [x] Không có nút/form/chức năng giả (A9, A10, E2E; nút upload/ kết nối hoạt động thật với API giả lập và API đọc thật)
 - [x] Không có lỗi console nghiêm trọng (local: A4, C8, F10, E2E; production: 0 lỗi)
-- [x] README: cài đặt, chạy, build, test, deploy, danh sách công nghệ
-- [x] Báo cáo kiểm thử + danh sách hạn chế (`docs/test-report.md`, mục 9)
-- [x] Không có secret trong source/báo cáo
-- [x] GitHub URL + URL deploy thật + trạng thái build/test sau deploy: repo `kimquan2005-a11y/kimquan2005-a11y.github.io`, site `https://kimquan2005-a11y.github.io/`, Pages build `built` lúc `2026-12-20T11:23:13Z`, kiểm tra production 45/45, Lighthouse production 10/10
+- [x] README: cài đặt, chạy, build, test, deploy, Kho + PAT, danh sách công nghệ, hạn chế
+- [x] Báo cáo kiểm thử + danh sách hạn chế (`docs/test-report.md`, mục 9 tệp này)
+- [x] Không có secret trong source/báo cáo/repo (K6 quét 29 tệp)
+- [x] GitHub URL + URL deploy thật + trạng thái build/test sau deploy: repo `kimquan2005-a11y/kimquan2005-a11y.github.io`, site `https://kimquan2005-a11y.github.io/`, Pages nhánh `gh-pages` HTTPS bắt buộc, kiểm tra production **59/59**, Lighthouse production **12/12** (mobile TB 88, desktop TB 97; A11y/BP/SEO 100 cả 24 lượt local + production)
