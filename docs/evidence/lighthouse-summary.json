@@ -1,0 +1,279 @@
+{
+  "suite": "scripts/lighthouse.mjs",
+  "executedAt": "2026-12-19T11:40:52.144Z",
+  "lighthouseVersion": "13.9.1",
+  "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "targetDir": "dist",
+  "baseUrl": "http://127.0.0.1:4320",
+  "note": "Đo trên server tĩnh localhost (không nén, không CDN, không cache); Chrome headless. Số liệu local chỉ để đối chiếu tương đối.",
+  "durationMs": 117368,
+  "totalRuns": 10,
+  "okRuns": 10,
+  "failedRuns": 0,
+  "averages": {
+    "mobile": {
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  "runs": [
+    {
+      "page": "index.html",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4320/index.html",
+      "fetchedUrl": "http://127.0.0.1:4320/index.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1642,
+        "lcpMs": 1642,
+        "tbtMs": 109,
+        "cls": 0,
+        "speedIndexMs": 1642,
+        "ttfbMs": 2
+      },
+      "outputPath": "docs/evidence/lighthouse/index-mobile.json",
+      "durationMs": 13573
+    },
+    {
+      "page": "mau.html",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4320/mau.html",
+      "fetchedUrl": "http://127.0.0.1:4320/mau.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1359,
+        "lcpMs": 1359,
+        "tbtMs": 80,
+        "cls": 0.017,
+        "speedIndexMs": 1359,
+        "ttfbMs": 7
+      },
+      "outputPath": "docs/evidence/lighthouse/mau-mobile.json",
+      "durationMs": 12275
+    },
+    {
+      "page": "quy-trinh.html",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4320/quy-trinh.html",
+      "fetchedUrl": "http://127.0.0.1:4320/quy-trinh.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 92,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1483,
+        "lcpMs": 1483,
+        "tbtMs": 343,
+        "cls": 0,
+        "speedIndexMs": 1483,
+        "ttfbMs": 3
+      },
+      "outputPath": "docs/evidence/lighthouse/quy-trinh-mobile.json",
+      "durationMs": 13148
+    },
+    {
+      "page": "brief.html",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4320/brief.html",
+      "fetchedUrl": "http://127.0.0.1:4320/brief.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1205,
+        "lcpMs": 1205,
+        "tbtMs": 275,
+        "cls": 0.017,
+        "speedIndexMs": 1205,
+        "ttfbMs": 1
+      },
+      "outputPath": "docs/evidence/lighthouse/brief-mobile.json",
+      "durationMs": 11609
+    },
+    {
+      "page": "studio.html",
+      "preset": "mobile",
+      "url": "http://127.0.0.1:4320/studio.html",
+      "fetchedUrl": "http://127.0.0.1:4320/studio.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 78,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1661,
+        "lcpMs": 1661,
+        "tbtMs": 937,
+        "cls": 0.006,
+        "speedIndexMs": 1661,
+        "ttfbMs": 4
+      },
+      "outputPath": "docs/evidence/lighthouse/studio-mobile.json",
+      "durationMs": 10905
+    },
+    {
+      "page": "index.html",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4320/index.html",
+      "fetchedUrl": "http://127.0.0.1:4320/index.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 314,
+        "lcpMs": 314,
+        "tbtMs": 0,
+        "cls": 0.012,
+        "speedIndexMs": 421,
+        "ttfbMs": 2
+      },
+      "outputPath": "docs/evidence/lighthouse/index-desktop.json",
+      "durationMs": 11700
+    },
+    {
+      "page": "mau.html",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4320/mau.html",
+      "fetchedUrl": "http://127.0.0.1:4320/mau.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 325,
+        "lcpMs": 325,
+        "tbtMs": 0,
+        "cls": 0.012,
+        "speedIndexMs": 325,
+        "ttfbMs": 2
+      },
+      "outputPath": "docs/evidence/lighthouse/mau-desktop.json",
+      "durationMs": 12059
+    },
+    {
+      "page": "quy-trinh.html",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4320/quy-trinh.html",
+      "fetchedUrl": "http://127.0.0.1:4320/quy-trinh.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 464,
+        "lcpMs": 464,
+        "tbtMs": 0,
+        "cls": 0.013,
+        "speedIndexMs": 668,
+        "ttfbMs": 4
+      },
+      "outputPath": "docs/evidence/lighthouse/quy-trinh-desktop.json",
+      "durationMs": 11489
+    },
+    {
+      "page": "brief.html",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4320/brief.html",
+      "fetchedUrl": "http://127.0.0.1:4320/brief.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 461,
+        "lcpMs": 461,
+        "tbtMs": 60,
+        "cls": 0.016,
+        "speedIndexMs": 464,
+        "ttfbMs": 1
+      },
+      "outputPath": "docs/evidence/lighthouse/brief-desktop.json",
+      "durationMs": 10822
+    },
+    {
+      "page": "studio.html",
+      "preset": "desktop",
+      "url": "http://127.0.0.1:4320/studio.html",
+      "fetchedUrl": "http://127.0.0.1:4320/studio.html",
+      "lighthouseVersion": "13.9.1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 364,
+        "lcpMs": 364,
+        "tbtMs": 43,
+        "cls": 0.008,
+        "speedIndexMs": 412,
+        "ttfbMs": 2
+      },
+      "outputPath": "docs/evidence/lighthouse/studio-desktop.json",
+      "durationMs": 9555
+    }
+  ]
+}

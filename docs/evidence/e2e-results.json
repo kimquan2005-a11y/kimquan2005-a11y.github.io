@@ -1,0 +1,657 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\khởi nghiệp\\web-studio\\projects\\ai-graphic-studio\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\khởi nghiệp\\web-studio\\projects\\ai-graphic-studio\\playwright.config.mjs",
+    "rootDir": "D:/khởi nghiệp/web-studio/projects/ai-graphic-studio/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/khởi nghiệp/web-studio/projects/ai-graphic-studio/docs/evidence/e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/khởi nghiệp/web-studio/projects/ai-graphic-studio/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\khởi nghiệp\\web-studio\\projects\\ai-graphic-studio\\docs\\evidence\\e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\khởi nghiệp\\web-studio\\projects\\ai-graphic-studio\\tests\\e2e",
+        "snapshotDir": "D:\\khởi nghiệp\\web-studio\\projects\\ai-graphic-studio\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4311",
+          "channel": "chrome",
+          "headless": true,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "vi-VN",
+          "trace": "off",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/evidence/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/serve.mjs --dir dist --port 4311 --quiet",
+      "url": "http://127.0.0.1:4311/index.html",
+      "reuseExistingServer": false,
+      "timeout": 20000
+    }
+  },
+  "suites": [
+    {
+      "title": "studio.spec.mjs",
+      "file": "studio.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Trang chủ — nội dung, tab, bàn phím, FAQ",
+          "file": "studio.spec.mjs",
+          "line": 76,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tải sạch, đổi tab bằng chuột và phím mũi tên, FAQ mở bằng bàn phím",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 945,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:10.234Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-e1ab19cb417281dfe335",
+              "file": "studio.spec.mjs",
+              "line": 77,
+              "column": 3
+            },
+            {
+              "title": "skip-link là điểm dừng Tab đầu tiên và đưa tới #main",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 559,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:11.602Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-8fc07767435f61faf48d",
+              "file": "studio.spec.mjs",
+              "line": 108,
+              "column": 3
+            },
+            {
+              "title": "dải định dạng: hover tạm dừng, nút toggle đổi trạng thái",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 952,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:12.166Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-aae4358cffa62a149fad",
+              "file": "studio.spec.mjs",
+              "line": 116,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Menu mobile 375px",
+          "file": "studio.spec.mjs",
+          "line": 138,
+          "column": 6,
+          "specs": [
+            {
+              "title": "mở menu, bẫy focus, Esc trả focus, chọn trang điều hướng đúng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 942,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:13.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-b741af74f96291f2f8e4",
+              "file": "studio.spec.mjs",
+              "line": 141,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Hồ sơ mẫu — lọc, dialog, video",
+          "file": "studio.spec.mjs",
+          "line": 164,
+          "column": 6,
+          "specs": [
+            {
+              "title": "lọc theo nhóm và mở/đóng dialog kèm trả focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 846,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:14.072Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-eee9ef69e8432d6669d8",
+              "file": "studio.spec.mjs",
+              "line": 165,
+              "column": 3
+            },
+            {
+              "title": "video 1080p chỉ tải khi mở dialog, phát được và bị gỡ khi đóng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:14.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-91a6e2d29bd4dcafbb79",
+              "file": "studio.spec.mjs",
+              "line": 190,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Brief Builder",
+          "file": "studio.spec.mjs",
+          "line": 218,
+          "column": 6,
+          "specs": [
+            {
+              "title": "chặn submit rỗng, điền ví dụ, tải tệp .txt và xóa 2 bước",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:16.265Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-827cf958a64f31a1ef88",
+              "file": "studio.spec.mjs",
+              "line": 219,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Xưởng thiết kế — dự án, trình biên tập, xuất tệp thật",
+          "file": "studio.spec.mjs",
+          "line": 263,
+          "column": 6,
+          "specs": [
+            {
+              "title": "bàn làm việc: 3 dự án mẫu có nhãn hư cấu, tạo/đổi tên/nhân bản/xóa 2 bước/lọc, lưu sau reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2963,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:18.431Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-35eb8ef450d75b9db277",
+              "file": "studio.spec.mjs",
+              "line": 264,
+              "column": 3
+            },
+            {
+              "title": "poster: đổi theme + sửa tiêu đề vẽ lại ảnh thật, xuất PNG 1080×1350 và PDF 1 trang",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3463,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:21.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-24bb7e078aca57e7ff19",
+              "file": "studio.spec.mjs",
+              "line": 339,
+              "column": 3
+            },
+            {
+              "title": "bài trình bày: thêm/đổi thứ tự/xóa slide, Escape hủy, xuất PPTX native kèm ghi chú",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4280,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:24.872Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-e5e7c5286f2b66681193",
+              "file": "studio.spec.mjs",
+              "line": 391,
+              "column": 3
+            },
+            {
+              "title": "infographic: không có nút PPTX, xuất PNG 1080×1620 và PDF 1 trang",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1348,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:29.157Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-a8a890acab7cbf5ebf00",
+              "file": "studio.spec.mjs",
+              "line": 460,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Xưởng thiết kế trên mobile 375px",
+          "file": "studio.spec.mjs",
+          "line": 483,
+          "column": 6,
+          "specs": [
+            {
+              "title": "bàn làm việc và trình biên tập không tràn ngang, vùng chạm đủ lớn",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:30.510Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-cac7005856809b679003",
+              "file": "studio.spec.mjs",
+              "line": 486,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Trang 404 & ổn định responsive",
+          "file": "studio.spec.mjs",
+          "line": 516,
+          "column": 6,
+          "specs": [
+            {
+              "title": "URL lạ trả HTTP 404, có 3 lối thoát hoạt động",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 603,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:34.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-0ed97f4569f134dd987c",
+              "file": "studio.spec.mjs",
+              "line": 517,
+              "column": 3
+            },
+            {
+              "title": "320px: 5 trang không tràn ngang",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 937,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-20T10:42:34.839Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8dd80a1ef5ec9356bd84-f85bb062bf212566098e",
+              "file": "studio.spec.mjs",
+              "line": 529,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T10:42:09.603Z",
+    "duration": 26769.213,
+    "expected": 14,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>OG cover template</title>
+<style>
+  @font-face {
+    font-family: "Playfair Display";
+    src: url("../src/assets/fonts/PlayfairDisplay-Variable.ttf") format("truetype");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Playfair Display";
+    src: url("../src/assets/fonts/PlayfairDisplay-Italic-Variable.ttf") format("truetype");
+    font-weight: 400 900;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../src/assets/fonts/BeVietnamPro-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Be Vietnam Pro";
+    src: url("../src/assets/fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #f3eee4;
+    color: #14211b;
+    font-family: "Be Vietnam Pro", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .left {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 724px;
+    padding: 64px 56px 52px 70px;
+    display: flex;
+    flex-direction: column;
+  }
+  .eyebrow {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: #b44624;
+    white-space: nowrap;
+  }
+  .rule {
+    height: 1px;
+    margin-top: 24px;
+    background: #cdc3b1;
+  }
+  h1 {
+    margin-top: 44px;
+    font-family: "Playfair Display", serif;
+    font-weight: 500;
+    font-size: 76px;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    color: #14211b;
+  }
+  h1 em {
+    display: block;
+    margin-top: 6px;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 85px;
+    color: #b44624;
+    white-space: nowrap;
+  }
+  .gold-rule {
+    width: 112px;
+    height: 3px;
+    margin-top: 34px;
+    background: #bf8c3f;
+  }
+  .lead {
+    margin-top: 28px;
+    font-size: 24px;
+    line-height: 1.42;
+    color: #35433b;
+    white-space: nowrap;
+  }
+  .metrics {
+    margin-top: auto;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    color: #4e5a52;
+    white-space: nowrap;
+  }
+  .right {
+    position: absolute;
+    inset: 0 0 0 724px;
+    background: #173d33;
+    overflow: hidden;
+  }
+  .poster-shadow {
+    position: absolute;
+    top: 68px;
+    left: 58px;
+    width: 384px;
+    height: 480px;
+    background: rgba(14, 42, 35, 0.55);
+  }
+  .poster {
+    position: absolute;
+    top: 54px;
+    left: 48px;
+    width: 384px;
+    height: 480px;
+    object-fit: cover;
+    display: block;
+  }
+  .credit {
+    position: absolute;
+    left: 48px;
+    bottom: 38px;
+    width: 384px;
+    font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+    color: #d8b36b;
+    white-space: nowrap;
+  }
+  .corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border: 0 solid #b44624;
+  }
+  .corner.tl { top: 38px; left: 42px; border-top-width: 2px; border-left-width: 2px; }
+  .corner.bl { bottom: 38px; left: 42px; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-tr { top: 38px; right: 42px; border-top-width: 2px; border-right-width: 2px; border-color: #d8b36b; }
+  .corner-br { bottom: 38px; right: 42px; border-bottom-width: 2px; border-right-width: 2px; border-color: #d8b36b; }
+</style>
+</head>
+<body>
+  <main class="left">
+    <p class="eyebrow">AI Graphic Studio · Xưởng thiết kế &amp; trình bày</p>
+    <div class="rule"></div>
+    <h1>Thiết kế đẹp.<em>Xuất ra tệp thật.</em></h1>
+    <div class="gold-rule"></div>
+    <p class="lead">Poster, banner, infographic, catalogue,<br>bài trình bày &amp; video 1080p — có kiểm chứng.</p>
+    <p class="metrics">48 KIỂM TRA · 0 LỖI · 2 CẢNH BÁO · DỰ ÁN MẪU TRÀ MÂY</p>
+  </main>
+  <div class="right" aria-hidden="true">
+    <span class="corner tr"></span>
+    <span class="corner br"></span>
+    <div class="poster-shadow"></div>
+    <img class="poster" src="../src/assets/img/poster-tra-may-1400.webp" width="1400" height="1750" alt="">
+    <p class="credit">Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0</p>
+  </div>
+  <span class="corner tl"></span>
+  <span class="corner bl"></span>
+</body>
+</html>

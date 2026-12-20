@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xưởng thiết kế trong trình duyệt — AI Graphic Studio</title>
+  <meta name="description" content="Xưởng thiết kế AI Graphic Studio chạy ngay trong trình duyệt: dựng poster, infographic và bài trình bày, xem trước theo thời gian thực và xuất PNG, PDF, PPTX thật. Dự án lưu trong máy bạn, không tài khoản, không upload.">
+  <meta name="theme-color" content="#F3EEE4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="AI Graphic Studio">
+  <meta property="og:title" content="Xưởng thiết kế trong trình duyệt — AI Graphic Studio">
+  <meta property="og:description" content="Dựng poster, infographic, bài trình bày và xuất PNG, PDF, PPTX thật — ngay trong trình duyệt, dữ liệu lưu trên máy bạn.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Graphic Studio — Xưởng thiết kế trong trình duyệt.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Xưởng thiết kế trong trình duyệt — AI Graphic Studio">
+  <meta name="twitter:description" content="Dựng poster, infographic, bài trình bày và xuất PNG, PDF, PPTX thật — ngay trong trình duyệt.">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Xưởng thiết kế AI Graphic Studio",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Trình duyệt web hiện đại hỗ trợ JavaScript module",
+        "inLanguage": "vi-VN",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "VND"
+        },
+        "description": "Xưởng thiết kế chạy phía trình duyệt để dựng poster, infographic và bài trình bày; xem trước bằng canvas và xuất PNG, PDF, PPTX thật. Dự án lưu trong localStorage của người dùng."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Dự án trong xưởng thiết kế được lưu ở đâu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dự án được lưu trong localStorage ngay trên trình duyệt của bạn (khóa ags.studio.v1). Không có tài khoản, không backend, không upload. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, dự án sẽ không còn — hãy xuất PNG, PDF hoặc PPTX để giữ bản."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Xưởng thiết kế xuất được định dạng nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PNG độ phân giải gốc cho trang hoặc slide đang chọn; PDF toàn bộ trang dưới dạng ảnh raster; PPTX cho dự án Bài trình bày với shape và text box native kèm ghi chú thuyết trình. PPTX dùng font thay thế Georgia, Arial, Consolas nên có thể lệch nhẹ so với bản xem trước."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Các dự án Trà Mây trong xưởng có phải dữ liệu thật không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không. Trà Mây là thương hiệu hư cấu dùng để minh hoạ; tên sản phẩm và số liệu trong các dự án mẫu là dữ liệu minh hoạ, ảnh minh hoạ CC0, không phải số liệu thị trường hay ảnh sản phẩm thật."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="studio-page">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" fill="#14211B"/>
+          <g fill="none" stroke="#F3EEE4" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="32" cy="32" r="15"/>
+            <path d="M32 10v10M32 44v10M10 32h10M44 32h10"/>
+          </g>
+          <rect x="26" y="26" width="12" height="12" fill="#C99A4E" transform="rotate(45 32 32)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AI Graphic Studio</span>
+          <span class="brand-sub">Xưởng thiết kế &amp; trình bày</span>
+        </span>
+        <span class="sr-only">— về trang chủ</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="studio.html" aria-current="page">Xưởng thiết kế</a></li>
+          <li><a class="nav-link" href="mau.html">Hồ sơ mẫu</a></li>
+          <li><a class="nav-link" href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+          <li><a class="nav-link" href="brief.html">Lập brief</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="brief.html">Tạo brief <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="studio-hero" aria-labelledby="studio-title">
+      <div class="container studio-hero-grid">
+        <div class="studio-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Xưởng thiết kế trong trình duyệt</p>
+          <h1 class="studio-title" id="studio-title">Thiết kế ngay.<br><em>Xuất tệp thật.</em></h1>
+          <p class="lead studio-lead">Chọn một dự án mẫu hoặc bắt đầu từ trang trắng: dựng poster, infographic và bài trình bày, xem trước theo từng nét chữ rồi tải về PNG, PDF hoặc PPTX. Mọi thứ chạy trong trình duyệt của bạn — không tài khoản, không upload.</p>
+        </div>
+        <ul class="studio-facts" aria-label="Điều cần biết trước khi dùng xưởng">
+          <li>
+            <span class="label">Lưu trữ</span>
+            <p>Dự án nằm trong <code>localStorage</code> trên máy bạn. Xóa dữ liệu trình duyệt là mất — hãy xuất tệp để giữ bản.</p>
+          </li>
+          <li>
+            <span class="label">Xuất tệp</span>
+            <p>PNG đủ độ phân giải · PDF ảnh raster · PPTX shape &amp; text native kèm ghi chú cho Bài trình bày.</p>
+          </li>
+          <li>
+            <span class="label">Dữ liệu mẫu</span>
+            <p>3 dự án Trà Mây là <strong>dự án mẫu thuộc thương hiệu hư cấu</strong>, số liệu minh hoạ, ảnh CC0 — không phải dữ liệu thị trường.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="studio-shell" aria-label="Không gian làm việc">
+      <div class="container">
+        <noscript>
+          <p class="studio-noscript" role="note">Xưởng thiết kế cần JavaScript để dựng canvas và xuất tệp. Bạn vẫn có thể xem <a href="mau.html">hồ sơ mẫu Trà Mây</a> hoặc <a href="brief.html">lập brief dự án</a>.</p>
+        </noscript>
+
+        <div id="studio-app" class="studio-app" hidden>
+          <div id="storage-banner" class="studio-banner" role="alert" hidden></div>
+          <p id="studio-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+          <!-- Bàn làm việc -->
+          <section id="view-dashboard" class="studio-view" aria-labelledby="dash-title">
+            <div class="dash-head">
+              <div class="dash-intro">
+                <p class="label">Bàn làm việc</p>
+                <h2 id="dash-title">Dự án của bạn</h2>
+                <p class="dash-count" id="dash-count">0 dự án</p>
+              </div>
+              <div class="new-group" role="group" aria-labelledby="new-label">
+                <p class="label" id="new-label">Tạo dự án mới</p>
+                <div class="new-buttons" id="new-buttons">
+                  <button class="new-btn" type="button" data-new="poster">
+                    <span class="new-name">Poster</span>
+                    <span class="new-meta">4:5 · 1080×1350</span>
+                  </button>
+                  <button class="new-btn" type="button" data-new="infographic">
+                    <span class="new-name">Infographic</span>
+                    <span class="new-meta">2:3 · 1080×1620</span>
+                  </button>
+                  <button class="new-btn" type="button" data-new="slides">
+                    <span class="new-name">Bài trình bày</span>
+                    <span class="new-meta">16:9 · 1–8 slide</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="dash-notice" id="dash-notice" hidden></p>
+
+            <div class="filter-row" id="project-filters" role="group" aria-label="Lọc dự án theo loại">
+              <button class="studio-filter" type="button" data-filter="all" aria-pressed="true">Tất cả <span class="filter-count" data-count-for="all">0</span></button>
+              <button class="studio-filter" type="button" data-filter="poster" aria-pressed="false">Poster <span class="filter-count" data-count-for="poster">0</span></button>
+              <button class="studio-filter" type="button" data-filter="infographic" aria-pressed="false">Infographic <span class="filter-count" data-count-for="infographic">0</span></button>
+              <button class="studio-filter" type="button" data-filter="slides" aria-pressed="false">Bài trình bày <span class="filter-count" data-count-for="slides">0</span></button>
+            </div>
+
+            <p class="sample-note" id="sample-note">Dự án mẫu Trà Mây thuộc <strong>thương hiệu hư cấu</strong>; tên sản phẩm và số liệu là dữ liệu minh hoạ, ảnh minh hoạ CC0 — không phải dữ liệu thị trường hay ảnh sản phẩm thật.</p>
+
+            <div class="project-grid" id="project-grid"></div>
+            <div class="dash-empty" id="dash-empty" hidden>
+              <p class="label">Chưa có gì để mở</p>
+              <p id="dash-empty-text"></p>
+            </div>
+          </section>
+
+          <!-- Trình biên tập -->
+          <section id="view-editor" class="studio-view editor-view" aria-labelledby="editor-heading" hidden>
+            <div class="editor-bar">
+              <button class="btn btn-quiet btn-sm" id="back-btn" type="button"><span aria-hidden="true">←</span> Tất cả dự án</button>
+              <div class="editor-name">
+                <h2 class="label editor-heading" id="editor-heading" tabindex="-1">Đang thiết kế</h2>
+                <label class="sr-only" for="project-name">Tên dự án</label>
+                <input id="project-name" class="studio-input project-name-input" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+                <p class="editor-meta"><span id="editor-meta"></span> <span class="tag tag-status" id="editor-status" data-status="draft">Nháp</span></p>
+              </div>
+              <p class="save-state" id="save-state" data-state="saved">Đã lưu</p>
+            </div>
+
+            <div class="editor-tools">
+              <div class="theme-group">
+                <p class="label" id="theme-label">Bảng màu</p>
+                <div class="theme-picker" id="theme-picker" role="group" aria-labelledby="theme-label"></div>
+              </div>
+              <div class="export-group">
+                <p class="label" id="export-label">Xuất tệp</p>
+                <div class="export-bar" id="export-bar" role="group" aria-labelledby="export-label">
+                  <button class="btn btn-outline btn-sm" id="export-png" type="button"><span data-export-label>Xuất PNG</span></button>
+                  <button class="btn btn-outline btn-sm" id="export-pdf" type="button"><span data-export-label>Xuất PDF</span></button>
+                  <button class="btn btn-primary btn-sm" id="export-pptx" type="button"><span data-export-label>Xuất PPTX</span></button>
+                </div>
+                <p class="export-hint" id="export-hint"></p>
+              </div>
+            </div>
+            <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
+
+            <div class="editor-grid">
+              <div class="editor-panel" id="editor-panel"></div>
+              <div class="editor-preview">
+                <div class="preview-head">
+                  <p class="label">Bản xem trước</p>
+                  <p class="preview-caption" id="preview-caption">Xem trước</p>
+                </div>
+                <div class="canvas-stage">
+                  <canvas id="preview-canvas" width="10" height="10" role="img" aria-label="Xem trước thiết kế"></canvas>
+                </div>
+                <div class="slide-nav" id="slide-nav" hidden>
+                  <button class="btn btn-outline btn-sm" id="prev-slide" type="button">← Slide trước</button>
+                  <p class="slide-pos label" id="slide-pos" tabindex="-1" aria-live="polite">Slide 1 / 1</p>
+                  <button class="btn btn-outline btn-sm" id="next-slide" type="button">Slide sau →</button>
+                </div>
+                <p class="preview-note">Bản xem trước vẽ bằng canvas cùng hệ với tệp xuất. PDF là ảnh raster (không tách màu CMYK); PPTX dùng shape và text box native với font thay thế Georgia · Arial · Consolas nên có thể lệch nhẹ so với bản xem trước.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="app-fallback" class="studio-noscript" hidden>
+          Đang tải xưởng thiết kế… Nếu thông báo này không biến mất, hãy bật JavaScript và dùng trình duyệt hiện đại (Chrome, Edge, Firefox, Safari).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="label">AI Graphic Studio</p>
+          <p class="footer-big">Tệp thật. <em>Quy trình rõ.</em></p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-h">Khám phá</p>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="studio.html">Xưởng thiết kế</a></li>
+              <li><a href="mau.html">Hồ sơ mẫu</a></li>
+              <li><a href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+              <li><a href="brief.html">Lập brief dự án</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Đi thẳng tới</p>
+            <ul>
+              <li><a href="quy-trinh.html#kiem-chung">Bằng chứng kiểm chứng</a></li>
+              <li><a href="quy-trinh.html#gioi-han">Giới hạn đã biết</a></li>
+              <li><a href="mau.html#ghi-cong">Ghi công ảnh CC0</a></li>
+              <li><a href="index.html#minh-bach">Câu hỏi minh bạch</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Minh bạch</p>
+            <p class="footer-note">Dự án mẫu “Trà Mây” là thương hiệu hư cấu, dùng để trình diễn năng lực. Ảnh minh hoạ CC0, không phải ảnh sản phẩm thật. Xưởng thiết kế chạy hoàn toàn trong trình duyệt: không backend, không cookie, không analytics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> AI Graphic Studio · Website giới thiệu &amp; xưởng thiết kế chạy trong trình duyệt.</p>
+        <p class="footer-tech">Static site · Không backend · Dữ liệu lưu trên máy bạn</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/studio/app.js"></script>
+</body>
+</html>

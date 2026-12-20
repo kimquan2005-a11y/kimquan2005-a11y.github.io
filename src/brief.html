@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lập brief dự án — công cụ 5 mục, chạy trong trình duyệt | AI Graphic Studio</title>
+  <meta name="description" content="Tạo tờ brief rõ ràng cho dự án thiết kế: 5 mục bắt buộc, xem trước trực tiếp, sao chép hoặc tải tệp .txt. Dữ liệu không rời khỏi trình duyệt của bạn; bản nháp tự lưu trên máy.">
+  <meta name="theme-color" content="#F3EEE4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="AI Graphic Studio">
+  <meta property="og:title" content="Lập brief dự án — công cụ 5 mục | AI Graphic Studio">
+  <meta property="og:description" content="Trả lời 5 mục bắt buộc để có tờ brief rõ ràng: mục tiêu, đầu ra, đối tượng, thông điệp và ràng buộc. Chạy trong trình duyệt, không gửi dữ liệu đi đâu.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Graphic Studio — Thiết kế đẹp. Xuất ra tệp thật. Poster mẫu Trà Mây.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lập brief dự án — công cụ 5 mục | AI Graphic Studio">
+  <meta name="twitter:description" content="Trả lời 5 mục bắt buộc để có tờ brief rõ ràng. Chạy trong trình duyệt, không gửi dữ liệu đi đâu.">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/brief.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Brief Builder — AI Graphic Studio",
+        "description": "Công cụ tạo brief dự án thiết kế 5 mục bắt buộc, chạy hoàn toàn trong trình duyệt, không gửi dữ liệu đi đâu.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Trình duyệt web hiện đại",
+        "inLanguage": "vi-VN",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Brief tôi nhập có được gửi đi đâu không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không. Công cụ chạy hoàn toàn trong trình duyệt: không backend, không cookie, không analytics. Bản nháp được lưu bằng localStorage ngay trên máy bạn và bạn có thể xóa bằng nút “Xóa toàn bộ”."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Làm sao dùng tờ brief sau khi tạo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Khi đủ 5 mục bắt buộc, bạn có thể sao chép toàn bộ brief hoặc tải tệp .txt để lưu trữ và gửi qua kênh trao đổi của bạn, kèm tài liệu thương hiệu nếu có. Website tĩnh này không có biểu mẫu gửi trực tuyến."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ví dụ mẫu Trà Mây là dữ liệu thật à?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Không. Nút “Điền ví dụ mẫu” dùng dữ liệu hư cấu của thương hiệu mẫu Trà Mây để minh hoạ cách viết brief. Bạn có thể sửa lại toàn bộ nội dung sau khi điền."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng, đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" fill="#14211B"/>
+          <g fill="none" stroke="#F3EEE4" stroke-width="2.4" stroke-linecap="round">
+            <circle cx="32" cy="32" r="15"/>
+            <path d="M32 10v10M32 44v10M10 32h10M44 32h10"/>
+          </g>
+          <rect x="26" y="26" width="12" height="12" fill="#C99A4E" transform="rotate(45 32 32)"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AI Graphic Studio</span>
+          <span class="brand-sub">Xưởng thiết kế &amp; trình bày</span>
+        </span>
+        <span class="sr-only">— về trang chủ</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Trang chủ</a></li>
+          <li><a class="nav-link" href="studio.html">Xưởng thiết kế</a></li>
+          <li><a class="nav-link" href="mau.html">Hồ sơ mẫu</a></li>
+          <li><a class="nav-link" href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+          <li><a class="nav-link" href="brief.html" aria-current="page">Lập brief</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm nav-cta" href="#brief-form">Tạo brief <span class="btn-arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="crumbs" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Lập brief</span>
+        </nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Brief Builder · Chạy trong trình duyệt</p>
+            <h1 class="page-title" id="page-title">Brief rõ trước. <em>Thiết kế đỡ đoán.</em></h1>
+            <p class="lead">Trả lời năm mục bắt buộc — tên dự án, đầu ra, mục tiêu, khách hàng mục tiêu và thông điệp chính — để có một tờ brief đủ rõ. Bản xem trước cập nhật ngay khi bạn gõ; bạn có thể sao chép hoặc tải tệp <code>.txt</code>.</p>
+          </div>
+          <div class="page-hero-aside">
+            <div class="notice">
+              <strong>Công cụ thật, chạy cục bộ trong trình duyệt.</strong>
+              <span>Không backend, không tài khoản, không analytics, không cookie. Nháp được lưu bằng <code>localStorage</code> trên chính máy bạn và không được gửi đi đâu.</span>
+            </div>
+            <dl class="aside-facts">
+              <div><dt>Bắt buộc</dt><dd>5 mục</dd></div>
+              <div><dt>Tùy chọn</dt><dd>Thương hiệu, loại dự án, phong cách, mốc thời gian, ràng buộc, tham chiếu</dd></div>
+              <div><dt>Đầu ra</dt><dd>Sao chép · tệp <code>.txt</code></dd></div>
+              <div><dt>Lưu nháp</dt><dd>Tự động trên máy bạn</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief-section" aria-labelledby="form-title">
+      <div class="container">
+        <noscript>
+          <p class="noscript-note"><strong>JavaScript đang tắt.</strong> Biểu mẫu bên dưới vẫn điền được nhưng bản xem trước, nút sao chép, tải tệp và lưu nháp cần JavaScript. Hãy bật JavaScript để dùng đầy đủ công cụ Brief Builder.</p>
+        </noscript>
+
+        <div class="brief-layout">
+          <form class="brief-form" id="brief-form" action="#brief-form" method="get" novalidate aria-labelledby="form-title">
+            <div class="form-head">
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Brief Builder</p>
+              <h2 id="form-title">Năm mục bắt buộc. <em>Một tờ brief đủ rõ.</em></h2>
+              <p>Điền trực tiếp bên dưới. Những mục có nhãn “Bắt buộc” cần được trả lời trước khi sao chép hoặc tải tệp; các mục còn lại là tùy chọn nhưng giúp brief sát hơn.</p>
+              <p class="form-saved" id="draft-status" hidden>Bản nháp được lưu trên máy bạn</p>
+            </div>
+
+            <div class="form-error-summary" id="brief-errors" role="alert" tabindex="-1" hidden></div>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title"><span class="num">01</span> Thông tin dự án</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="project-name">Tên dự án <span class="req">Bắt buộc</span></label>
+                  <input id="project-name" name="projectName" type="text" maxlength="80" autocomplete="off" placeholder="Ví dụ: Trà Mây — ra mắt bộ sưu tập 2026" aria-describedby="help-project-name err-project-name">
+                  <p class="field-help" id="help-project-name">Tên ngắn gọn để phân biệt dự án này với các dự án khác.</p>
+                  <p class="field-error" id="err-project-name" hidden>Nhập tên dự án (tối đa 80 ký tự).</p>
+                </div>
+                <div class="field">
+                  <label for="brand-name">Thương hiệu / tổ chức <span class="opt">Tùy chọn</span></label>
+                  <input id="brand-name" name="brandName" type="text" maxlength="80" autocomplete="off" placeholder="Tên thương hiệu hoặc công ty" aria-describedby="help-brand-name">
+                  <p class="field-help" id="help-brand-name">Để trống nếu dự án chưa có tên thương hiệu.</p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="project-type">Loại dự án <span class="opt">Tùy chọn</span></label>
+                  <select id="project-type" name="projectType" aria-describedby="help-project-type">
+                    <option value="">Chọn loại dự án</option>
+                    <option value="campaign">Chiến dịch ra mắt sản phẩm</option>
+                    <option value="identity">Nhận diện thương hiệu</option>
+                    <option value="presentation">Bài trình bày / báo cáo</option>
+                    <option value="social">Nội dung mạng xã hội</option>
+                    <option value="print">Ấn phẩm / catalogue</option>
+                    <option value="motion">Video ngắn / chuyển động</option>
+                    <option value="other">Khác</option>
+                  </select>
+                  <p class="field-help" id="help-project-type">Chọn nhóm gần nhất; không bắt buộc.</p>
+                </div>
+                <div class="field">
+                  <label for="timeline">Mốc thời gian mong muốn <span class="opt">Tùy chọn</span></label>
+                  <input id="timeline" name="timeline" type="text" maxlength="80" autocomplete="off" placeholder="Ví dụ: 3 tuần, kịp ngày 20/01" aria-describedby="help-timeline">
+                  <p class="field-help" id="help-timeline">Ngày cần có tệp hoặc mốc chiến dịch bắt đầu.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section" aria-describedby="outputs-help outputs-error">
+              <legend class="form-section-title"><span class="num">02</span> Đầu ra cần bàn giao</legend>
+              <p class="field-help" id="outputs-help">Chọn ít nhất một đầu ra. Mỗi nhóm có định dạng và tiêu chí kiểm chứng riêng — xem <a href="quy-trinh.html#ma-tran">ma trận đầu ra</a>.</p>
+              <div class="choice-grid">
+                <label class="choice" for="output-poster">
+                  <input id="output-poster" type="checkbox" name="outputs" value="poster" aria-describedby="outputs-error">
+                  <span><strong>Poster / ấn phẩm chiến dịch</strong><small>PNG 1080×1350 + PDF · một thông điệp, một CTA</small></span>
+                </label>
+                <label class="choice" for="output-banner">
+                  <input id="output-banner" type="checkbox" name="outputs" value="banner" aria-describedby="outputs-error">
+                  <span><strong>Banner &amp; mạng xã hội</strong><small>1200×628 và các biến thể · cover, quảng cáo, bài đăng</small></span>
+                </label>
+                <label class="choice" for="output-infographic">
+                  <input id="output-infographic" type="checkbox" name="outputs" value="infographic" aria-describedby="outputs-error">
+                  <span><strong>Infographic</strong><small>1080×1620 dạng dọc · quy trình, số liệu, các bước</small></span>
+                </label>
+                <label class="choice" for="output-catalogue">
+                  <input id="output-catalogue" type="checkbox" name="outputs" value="catalogue" aria-describedby="outputs-error">
+                  <span><strong>Catalogue</strong><small>PDF nhiều trang · bìa, trang sản phẩm, bảng giá</small></span>
+                </label>
+                <label class="choice" for="output-identity">
+                  <input id="output-identity" type="checkbox" name="outputs" value="identity" aria-describedby="outputs-error">
+                  <span><strong>Nhận diện thương hiệu</strong><small>Logo, bảng màu, kiểu chữ, brand sheet</small></span>
+                </label>
+                <label class="choice" for="output-deck">
+                  <input id="output-deck" type="checkbox" name="outputs" value="deck" aria-describedby="outputs-error">
+                  <span><strong>Bài trình bày</strong><small>PPTX 16:9 chỉnh sửa được + PDF · biểu đồ, số liệu</small></span>
+                </label>
+                <label class="choice" for="output-motion">
+                  <input id="output-motion" type="checkbox" name="outputs" value="motion" aria-describedby="outputs-error">
+                  <span><strong>Video / chuyển động ngắn</strong><small>MP4 1080p 30 fps · mở màn, giới thiệu, mạng xã hội</small></span>
+                </label>
+              </div>
+              <p class="field-error" id="outputs-error" hidden>Chọn ít nhất một đầu ra cần bàn giao.</p>
+            </fieldset>
+
+            <div class="form-section">
+              <h3 class="form-section-title" id="goals-title"><span class="num">03</span> Mục tiêu &amp; thông điệp</h3>
+              <div class="field">
+                <label for="goal">Mục tiêu chính <span class="req">Bắt buộc</span></label>
+                <textarea id="goal" name="goal" rows="3" maxlength="600" placeholder="Dự án này cần đạt được điều gì? Ví dụ: giới thiệu bộ sưu tập mới đến nhóm khách hàng 25–40 tuổi và giải thích rõ quy trình pha trà." aria-describedby="help-goal err-goal"></textarea>
+                <p class="field-help" id="help-goal">Viết một đến hai câu, tập trung vào kết quả muốn đạt — tối đa 600 ký tự.</p>
+                <p class="field-error" id="err-goal" hidden>Mô tả mục tiêu chính của dự án.</p>
+              </div>
+              <div class="field">
+                <label for="audience">Khách hàng mục tiêu <span class="req">Bắt buộc</span></label>
+                <textarea id="audience" name="audience" rows="2" maxlength="400" placeholder="Họ là ai, đang quan tâm điều gì, thường gặp nội dung của bạn ở đâu?" aria-describedby="help-audience err-audience"></textarea>
+                <p class="field-help" id="help-audience">Càng cụ thể càng tốt: độ tuổi, bối cảnh, thói quen đọc xem — tối đa 400 ký tự.</p>
+                <p class="field-error" id="err-audience" hidden>Cho biết khách hàng mục tiêu là ai.</p>
+              </div>
+              <div class="field">
+                <label for="message">Thông điệp chính <span class="req">Bắt buộc</span></label>
+                <textarea id="message" name="message" rows="2" maxlength="500" placeholder="Một câu người xem cần nhớ sau khi lướt qua thiết kế. Ví dụ: Sương núi trong từng chén trà." aria-describedby="help-message err-message"></textarea>
+                <p class="field-help" id="help-message">Ưu tiên một ý duy nhất, có thể nói thành lời — tối đa 500 ký tự.</p>
+                <p class="field-error" id="err-message" hidden>Nhập thông điệp chính bạn muốn truyền tải.</p>
+              </div>
+            </div>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title"><span class="num">04</span> Ràng buộc &amp; tham chiếu <span class="opt">Tùy chọn</span></legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="tone">Phong cách mong muốn <span class="opt">Tùy chọn</span></label>
+                  <select id="tone" name="tone" aria-describedby="help-tone">
+                    <option value="">Chưa xác định</option>
+                    <option value="editorial">Biên tập, trang trọng</option>
+                    <option value="warm">Ấm áp, gần gũi</option>
+                    <option value="minimal">Tối giản, kỹ thuật</option>
+                    <option value="bright">Tươi sáng, trẻ trung</option>
+                    <option value="unsure">Chưa chắc — cần tư vấn</option>
+                  </select>
+                  <p class="field-help" id="help-tone">Chọn cảm giác gần nhất; xưởng sẽ đề xuất hướng cụ thể.</p>
+                </div>
+                <div class="field">
+                  <label for="references">Tham chiếu / cảm hứng <span class="opt">Tùy chọn</span></label>
+                  <input id="references" name="references" type="text" maxlength="500" autocomplete="off" placeholder="Tên phong cách, link hoặc thương hiệu bạn thích" aria-describedby="help-references">
+                  <p class="field-help" id="help-references">Có thể để trống nếu chưa có hình dung cụ thể.</p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="constraints">Ràng buộc &amp; điều cần tránh <span class="opt">Tùy chọn</span></label>
+                <textarea id="constraints" name="constraints" rows="2" maxlength="600" placeholder="Màu thương hiệu bắt buộc, tài sản đã có, điều cấm kỵ, yêu cầu về chữ hoặc ảnh…" aria-describedby="help-constraints"></textarea>
+                <p class="field-help" id="help-constraints">Những điều thiết kế bắt buộc phải tuân theo hoặc tuyệt đối tránh — tối đa 600 ký tự.</p>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="check-brief">Kiểm tra brief <span class="btn-arrow" aria-hidden="true">→</span></button>
+              <button class="btn btn-text" type="button" id="fill-example">Điền ví dụ mẫu</button>
+              <button class="btn btn-text btn-text-danger" type="button" id="reset-open" aria-expanded="false" aria-controls="reset-confirm">Xóa toàn bộ</button>
+              <div class="reset-confirm" id="reset-confirm" hidden>
+                <span>Xóa toàn bộ nội dung đã nhập và bản nháp lưu trên máy?</span>
+                <button class="btn btn-outline btn-sm" type="button" id="reset-confirm-btn">Xóa tất cả</button>
+                <button class="btn btn-text btn-sm" type="button" id="reset-cancel">Giữ lại</button>
+              </div>
+            </div>
+
+            <p class="form-note"><strong>Lưu ý:</strong> Brief Builder không gửi dữ liệu đi đâu và không tự liên hệ với xưởng. Khi đủ 5 mục bắt buộc, bạn tự sao chép hoặc tải tệp <code>.txt</code> để lưu và chia sẻ qua kênh trao đổi của mình. “Điền ví dụ mẫu” dùng dữ liệu hư cấu của thương hiệu mẫu Trà Mây.</p>
+          </form>
+
+          <aside class="brief-preview" aria-labelledby="preview-title">
+            <div class="preview-head">
+              <div>
+                <p class="label">Bản xem trước trực tiếp</p>
+                <h2 id="preview-title">Tờ brief của bạn</h2>
+              </div>
+              <p class="meter-text" id="completeness-text">0/5 mục bắt buộc</p>
+            </div>
+            <div class="meter" id="completeness-bar" role="progressbar" aria-labelledby="completeness-text" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span></span></div>
+            <div class="preview-sheet" id="brief-preview" tabindex="0" role="region" aria-label="Nội dung xem trước của tờ brief">
+              <div class="preview-empty">
+                <strong>Brief đang trống.</strong>
+                <span>Điền 5 mục bắt buộc — tên dự án, ít nhất một đầu ra, mục tiêu, khách hàng mục tiêu và thông điệp chính — để xem tờ brief hoàn chỉnh tại đây.</span>
+              </div>
+            </div>
+            <div class="preview-actions">
+              <button class="btn btn-light" type="button" id="copy-brief" disabled>Sao chép brief</button>
+              <button class="btn btn-on-dark" type="button" id="download-brief" disabled>Tải tệp .txt</button>
+            </div>
+            <p class="preview-status" id="brief-status" role="status" aria-live="polite"></p>
+            <p class="preview-privacy"><strong>Quyền riêng tư:</strong> nội dung bạn nhập chỉ nằm trong trình duyệt này. Nháp lưu bằng <code>localStorage</code> trên máy bạn; không cookie, không analytics, không máy chủ nhận dữ liệu. Dùng “Xóa toàn bộ” để xóa cả bản nháp.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="transparency section" aria-labelledby="brief-faq-title">
+      <div class="container faq-layout reveal">
+        <div class="faq-intro">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Trước khi bắt đầu</p>
+          <h2 class="section-title" id="brief-faq-title">Ba câu hỏi <em>về tờ brief.</em></h2>
+          <p class="section-intro">Công cụ này không phải biểu mẫu liên hệ và không gửi email thay bạn. Nó giúp bạn có một tờ brief mạch lạc trước khi trao đổi với xưởng hoặc bất kỳ đội thiết kế nào.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Brief tôi nhập có được gửi đi đâu không?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Không. Công cụ chạy hoàn toàn trong trình duyệt: không backend, không cookie, không analytics. Bản nháp được lưu bằng <code>localStorage</code> ngay trên máy bạn và bạn có thể xóa bằng nút “Xóa toàn bộ”.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Làm sao dùng tờ brief sau khi tạo?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Khi đủ 5 mục bắt buộc, bạn có thể sao chép toàn bộ brief hoặc tải tệp <code>.txt</code> để lưu trữ và gửi qua kênh trao đổi của bạn, kèm tài liệu thương hiệu nếu có. Website tĩnh này không có biểu mẫu gửi trực tuyến.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q">Ví dụ mẫu Trà Mây là dữ liệu thật à?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Không. Nút “Điền ví dụ mẫu” dùng dữ liệu hư cấu của thương hiệu mẫu Trà Mây để minh hoạ cách viết brief. Bạn có thể sửa lại toàn bộ nội dung sau khi điền.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="label">AI Graphic Studio</p>
+          <p class="footer-big">Tệp thật. <em>Quy trình rõ.</em></p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <p class="footer-h">Khám phá</p>
+            <ul>
+              <li><a href="index.html">Trang chủ</a></li>
+              <li><a href="studio.html">Xưởng thiết kế</a></li>
+              <li><a href="mau.html">Hồ sơ mẫu</a></li>
+              <li><a href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
+              <li><a href="brief.html">Lập brief dự án</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Đi thẳng tới</p>
+            <ul>
+              <li><a href="quy-trinh.html#kiem-chung">Bằng chứng kiểm chứng</a></li>
+              <li><a href="quy-trinh.html#gioi-han">Giới hạn đã biết</a></li>
+              <li><a href="mau.html#ghi-cong">Ghi công ảnh CC0</a></li>
+              <li><a href="index.html#minh-bach">Câu hỏi minh bạch</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-h">Minh bạch</p>
+            <p class="footer-note">Dự án mẫu “Trà Mây” là thương hiệu hư cấu, dùng để trình diễn năng lực. Ảnh minh hoạ CC0, không phải ảnh sản phẩm thật. Website tĩnh, không backend, không cookie, không analytics.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> AI Graphic Studio · Website giới thiệu năng lực xưởng.</p>
+        <p class="footer-tech">Static site · Không backend · Không cookie</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

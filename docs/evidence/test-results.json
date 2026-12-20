@@ -1,0 +1,651 @@
+{
+  "suite": "run-tests.mjs",
+  "executedAt": "2026-12-20T10:41:56.468Z",
+  "targetDir": "dist",
+  "baseUrl": "http://127.0.0.1:4317",
+  "node": "v26.15.1",
+  "browser": "Google Chrome 159.0.8154.108",
+  "durationMs": 240153,
+  "total": 91,
+  "passed": 91,
+  "failed": 0,
+  "results": [
+    {
+      "id": "G1",
+      "group": "1. Build & SITE_URL",
+      "name": "Build với SITE_URL: canonical, og:url, og:image tuyệt đối, sitemap, robots",
+      "ok": true,
+      "detail": "5 canonical + 5 og:url + sitemap 5 URL + robots Sitemap; 404 giữ noindex"
+    },
+    {
+      "id": "G2",
+      "group": "1. Build & SITE_URL",
+      "name": "Build từ chối SITE_URL không hợp lệ (không bịa domain)",
+      "ok": true,
+      "detail": "exit=1"
+    },
+    {
+      "id": "G3",
+      "group": "1. Build & SITE_URL",
+      "name": "Build không SITE_URL: không canonical, không sitemap, đủ 6 trang HTML + robots",
+      "ok": true,
+      "detail": "dist sạch: 74 tệp, 6 HTML, không canonical/sitemap"
+    },
+    {
+      "id": "A1",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "5 trang: title + description duy nhất, lang=vi, đúng 1 h1",
+      "ok": true,
+      "detail": "5 title & 5 description khác nhau; 1 h1/trang"
+    },
+    {
+      "id": "A2",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Landmarks đủ, skip-link là focusable đầu tiên và trỏ tới #main",
+      "ok": true,
+      "detail": "header + main#main + footer + skip-link #main"
+    },
+    {
+      "id": "A3",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "aria-current=\"page\" đúng trên nav từng trang",
+      "ok": true,
+      "detail": "mỗi trang đúng 1 nav-link aria-current"
+    },
+    {
+      "id": "A4",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Không console error/warning, pageerror, requestfailed hay HTTP ≥ 400",
+      "ok": true,
+      "detail": "5/5 trang sạch (sau khi cuộn hết trang)"
+    },
+    {
+      "id": "A5",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Ảnh hiển thị tải đủ; mọi ảnh có width/height/alt; ảnh dưới màn hình dùng loading=\"lazy\" (ảnh trong tab ẩn kiểm ở C2)",
+      "ok": true,
+      "detail": "26 ảnh (18 lazy đã tải, 6 trong tab ẩn chờ mở) đủ kích thước & alt"
+    },
+    {
+      "id": "A6",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Cấp heading không nhảy bậc trên cả 5 trang",
+      "ok": true,
+      "detail": "h1 → h2 → h3 hợp lệ"
+    },
+    {
+      "id": "A7",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "JSON-LD hợp lệ trên cả 5 trang",
+      "ok": true,
+      "detail": "5 khối JSON-LD parse thành công"
+    },
+    {
+      "id": "A8",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Mọi liên kết/tài nguyên nội bộ đều tồn tại (kể cả #fragment)",
+      "ok": true,
+      "detail": "17 URL nội bộ (kèm fragment) đều 200 & tồn tại đích"
+    },
+    {
+      "id": "A9",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Không anchor chết (href rỗng/#), mọi button có type hợp lệ",
+      "ok": true,
+      "detail": "không href=\"#\"/rỗng; mọi button có type"
+    },
+    {
+      "id": "A10",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Nhãn trung thực: dự án mẫu / hư cấu / CC0; không mailto-tel, không placeholder",
+      "ok": true,
+      "detail": "cả 5 trang dán nhãn mẫu/hư cấu/CC0; không bịa liên hệ"
+    },
+    {
+      "id": "A11",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "Reveal khi cuộn: mọi .reveal trên 4 trang giới thiệu đều .is-visible sau khi cuộn hết trang (studio không dùng reveal)",
+      "ok": true,
+      "detail": "index.html:9/9 · mau.html:3/3 · quy-trinh.html:11/11 · brief.html:1/1 · studio.html:0 reveal (nội dung luôn hiện)"
+    },
+    {
+      "id": "A12",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "[data-year] hiển thị năm hiện tại",
+      "ok": true,
+      "detail": "năm 2026"
+    },
+    {
+      "id": "A13",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "404: HTTP 404, noindex, 3 lối thoát, không aria-current/canonical",
+      "ok": true,
+      "detail": "status 404 · title · noindex · 3 CTA tuyệt đối · 0 lỗi runtime"
+    },
+    {
+      "id": "A14",
+      "group": "2. Nội dung tĩnh, SEO, liên kết, nhãn trung thực",
+      "name": "robots.txt phục vụ được và cho phép thu thập",
+      "ok": true,
+      "detail": "User-agent: * / Allow: /"
+    },
+    {
+      "id": "B1",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Không tràn ngang ở 320px (5 trang, sau khi cuộn hết)",
+      "ok": true,
+      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+    },
+    {
+      "id": "B2",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Không tràn ngang ở 375px (5 trang, sau khi cuộn hết)",
+      "ok": true,
+      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+    },
+    {
+      "id": "B3",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Không tràn ngang ở 768px (5 trang, sau khi cuộn hết)",
+      "ok": true,
+      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+    },
+    {
+      "id": "B4",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Không tràn ngang ở 1024px (5 trang, sau khi cuộn hết)",
+      "ok": true,
+      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+    },
+    {
+      "id": "B5",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Không tràn ngang ở 1440px (5 trang, sau khi cuộn hết)",
+      "ok": true,
+      "detail": "scrollWidth = innerWidth ở 5/5 trang"
+    },
+    {
+      "id": "B6",
+      "group": "3. Responsive 320 → 1440",
+      "name": "404 không tràn ngang ở 320px và 1440px",
+      "ok": true,
+      "detail": "404 ổn định ở 2 biên"
+    },
+    {
+      "id": "B7",
+      "group": "3. Responsive 320 → 1440",
+      "name": "Vùng chạm chính ≥ 44px ở 375px (nút, tab, filter, summary, ô nhập, label choice)",
+      "ok": true,
+      "detail": "82 phần tử tương tác đều ≥ 44×44px"
+    },
+    {
+      "id": "C1",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "7 tab năng lực: ARIA khớp panel, mặc định chỉ tab 1 & panel 1 mở",
+      "ok": true,
+      "detail": "7 tab ↔ 7 panel; roving tabindex; panel 1 mở"
+    },
+    {
+      "id": "C2",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Click tab đổi panel, aria-selected và tabindex",
+      "ok": true,
+      "detail": "tab 5 mở panel 5, aria/tabindex đồng bộ"
+    },
+    {
+      "id": "C3",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Bàn phím tab: ArrowRight/Down/Left/Up, Home, End, vòng đầu–cuối",
+      "ok": true,
+      "detail": "ArrowRight→cap-tab-6 ArrowDown→cap-tab-7 ArrowRight→cap-tab-1 ArrowLeft→cap-tab-7 ArrowUp→cap-tab-6 Home→cap-tab-1 End→cap-tab-7"
+    },
+    {
+      "id": "C4",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Dải định dạng: hover/focus-within tạm dừng; nút toggle bật/tắt aria-pressed",
+      "ok": true,
+      "detail": "hover/focus pause → running; toggle: is-paused + aria-pressed + nhãn đổi"
+    },
+    {
+      "id": "C5",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "FAQ 6 câu hỏi mở/đóng được bằng chuột & bàn phím",
+      "ok": true,
+      "detail": "6 details; mở câu 1, 4, 2 (Enter), đóng câu 1"
+    },
+    {
+      "id": "C6",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Reveal chỉ chạy khi cuộn: ban đầu còn ẩn, sau khi cuộn hết thì hiện đủ",
+      "ok": true,
+      "detail": "ban đầu 9/9 chờ → sau cuộn 0/9"
+    },
+    {
+      "id": "C7",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Skip-link: Tab đầu tiên focus skip-link; Enter nhảy tới #main",
+      "ok": true,
+      "detail": "Tab → skip-link hiện; Enter → #main"
+    },
+    {
+      "id": "C8",
+      "group": "4. Trang chủ: tabs, dải định dạng, FAQ, reveal, skip-link",
+      "name": "Không có request lỗi/console lỗi sau chuỗi tương tác trang chủ",
+      "ok": true,
+      "detail": "0 lỗi tích lũy"
+    },
+    {
+      "id": "D1",
+      "group": "5. Menu mobile (375px)",
+      "name": "Mặc định ở 375px: nút menu hiện, nav ẩn, aria-expanded=false",
+      "ok": true,
+      "detail": "toggle hiện · nav ẩn · aria-expanded=false"
+    },
+    {
+      "id": "D2",
+      "group": "5. Menu mobile (375px)",
+      "name": "Mở menu: html.nav-open, nav hiện, focus link đầu, khóa cuộn",
+      "ok": true,
+      "detail": "nav-open · display flex · focus link đầu · overflow hidden"
+    },
+    {
+      "id": "D3",
+      "group": "5. Menu mobile (375px)",
+      "name": "Bẫy focus: Shift+Tab từ link đầu → nút đóng; Tab từ nút đóng → link đầu",
+      "ok": true,
+      "detail": "nav-link:Trang chủ → Shift+Tab → toggle → Tab → nav-link:Trang chủ"
+    },
+    {
+      "id": "D4",
+      "group": "5. Menu mobile (375px)",
+      "name": "Esc đóng menu, trả focus về nút toggle",
+      "ok": true,
+      "detail": "đóng · aria-expanded=false · focus toggle · mở khóa cuộn"
+    },
+    {
+      "id": "D5",
+      "group": "5. Menu mobile (375px)",
+      "name": "Bấm link trong menu: đóng menu và điều hướng sang trang đích",
+      "ok": true,
+      "detail": "điều hướng mau.html, h1 “Mẫu thật…”"
+    },
+    {
+      "id": "D6",
+      "group": "5. Menu mobile (375px)",
+      "name": "Đổi breakpoint lên desktop khi menu mở: tự đóng, không khóa cuộn",
+      "ok": true,
+      "detail": "tự đóng · toggle ẩn · nav ngang hiện"
+    },
+    {
+      "id": "E1",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Mặc định: 12 thẻ hiển thị, số đếm bộ lọc khớp DOM (12/5/2/2/3)",
+      "ok": true,
+      "detail": "12 thẻ · 12/5/2/2/3 · aria-pressed chỉ \"Tất cả\""
+    },
+    {
+      "id": "E2",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Lọc “ấn phẩm”: đúng 5 thẻ, aria-pressed, #archive-count, empty ẩn",
+      "ok": true,
+      "detail": "visible=5 · “Đang hiển thị 5/12 mẫu · nhóm ấn phẩm”"
+    },
+    {
+      "id": "E3",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Lọc “trình bày”: đúng 2 thẻ, aria-pressed, #archive-count, empty ẩn",
+      "ok": true,
+      "detail": "visible=2 · “Đang hiển thị 2/12 mẫu · nhóm trình bày”"
+    },
+    {
+      "id": "E4",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Lọc “chuyển động”: đúng 2 thẻ, aria-pressed, #archive-count, empty ẩn",
+      "ok": true,
+      "detail": "visible=2 · “Đang hiển thị 2/12 mẫu · nhóm chuyển động”"
+    },
+    {
+      "id": "E5",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Lọc “nhận diện”: đúng 3 thẻ, aria-pressed, #archive-count, empty ẩn",
+      "ok": true,
+      "detail": "visible=3 · “Đang hiển thị 3/12 mẫu · nhóm nhận diện”"
+    },
+    {
+      "id": "E6",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Lọc “tất cả”: đúng 12 thẻ, aria-pressed, #archive-count, empty ẩn",
+      "ok": true,
+      "detail": "visible=12 · “Đang hiển thị 12/12 mẫu”"
+    },
+    {
+      "id": "E7",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Mở dialog poster: open, html.dialog-open, nội dung, nút tải, focus nút đóng, khóa cuộn",
+      "ok": true,
+      "detail": "“Suối nguồn trong từng chén trà” · focus nút đóng · overflow hidden"
+    },
+    {
+      "id": "E8",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Đóng bằng nút X: dialog đóng, nội dung xóa, focus trả về thẻ mở",
+      "ok": true,
+      "detail": "đóng · content rỗng · focus về thẻ poster"
+    },
+    {
+      "id": "E9",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Đóng bằng Esc: dialog đóng và trả focus",
+      "ok": true,
+      "detail": "Esc đóng · xóa nội dung · focus về thẻ banner"
+    },
+    {
+      "id": "E10",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Đóng bằng click backdrop (ngoài dialog)",
+      "ok": true,
+      "detail": "click (8,8) ngoài dialog → đóng · trả focus"
+    },
+    {
+      "id": "E11",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Bẫy focus trong dialog: 12 lần Tab/Shift+Tab vẫn ở trong dialog",
+      "ok": true,
+      "detail": "12 lần di chuyển focus đều nằm trong dialog"
+    },
+    {
+      "id": "E12",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Video lazy: chưa mở thì không có <video>; mở mẫu motion mới tải, đúng 1920×1080/33,3s, đóng thì xóa",
+      "ok": true,
+      "detail": "1920×1080 · 33.27s · phát được (t=0.28s) · đóng → 0 video"
+    },
+    {
+      "id": "E13",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Cả 12 mẫu đều mở được dialog: tiêu đề + credit + đóng Esc + trả focus",
+      "ok": true,
+      "detail": "12/12 dialog mở–đóng–trả focus"
+    },
+    {
+      "id": "E14",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Ghi công CC0: 5 nguồn trong #ghi-cong, link nguồn ngoài có noopener",
+      "ok": true,
+      "detail": "5 nguồn CC0 + link nguồn https an toàn + giấy phép font"
+    },
+    {
+      "id": "E15",
+      "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
+      "name": "Nhãn trung thực trong gallery: 12/12 template có “Dự án mẫu”, trang nêu hư cấu/CC0",
+      "ok": true,
+      "detail": "12/12 template + notice đầu trang đều dán nhãn"
+    },
+    {
+      "id": "F1",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Trạng thái ban đầu: preview rỗng, 0/5, nút copy/tải bị khóa, chưa có nháp",
+      "ok": true,
+      "detail": "preview-empty · 0/5 · copy/tải disabled · chưa có nháp"
+    },
+    {
+      "id": "F2",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Submit rỗng: 5 lỗi trường, summary 5 link, focus ô đầu, không điều hướng",
+      "ok": true,
+      "detail": "5 field errors + summary 5 link + aria-invalid + focus #project-name"
+    },
+    {
+      "id": "F3",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Link trong summary nhảy focus đúng trường (goal, outputs)",
+      "ok": true,
+      "detail": "link “Mục tiêu chính” → #goal; link “Đầu ra” → #output-poster"
+    },
+    {
+      "id": "F4",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Sửa trực tiếp: lỗi biến mất theo từng trường; đủ 5/5 mở khóa copy/tải",
+      "ok": true,
+      "detail": "lỗi giảm 5→4→3→0; meter 5/5, 100%, nút mở khóa"
+    },
+    {
+      "id": "F5",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Preview dựng bằng DOM: kicker, tiêu đề, các block, tag đầu ra, foot 5/5",
+      "ok": true,
+      "detail": "kicker · tiêu đề · 4 block · tags đúng thứ tự · foot 5/5"
+    },
+    {
+      "id": "F6",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Submit hợp lệ: không reload, không request non-GET, báo thành công",
+      "ok": true,
+      "detail": "status “Brief đã đủ 5/5 mục bắt buộc. Bạn có thể sao…” · 0 request gửi đi"
+    },
+    {
+      "id": "F7",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Tải tệp .txt: tên brief-du-an-kiem-thu-YYYYMMDD.txt, nội dung đủ mục",
+      "ok": true,
+      "detail": "brief-du-an-kiem-thu-20261220.txt · 599 byte · đủ mục"
+    },
+    {
+      "id": "F8",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Lưu nháp localStorage (ags.brief.v1) và khôi phục sau khi tải lại",
+      "ok": true,
+      "detail": "đã lưu JSON v1 → reload khôi phục đủ trường; “Đã khôi phục bản nháp lưu trên máy bạn lúc 17:40”"
+    },
+    {
+      "id": "F9",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "“Xóa toàn bộ” 2 bước: Hủy giữ dữ liệu & trả focus; Xác nhận xóa sạch form + localStorage",
+      "ok": true,
+      "detail": "Hủy giữ nguyên + focus về nút; Xác nhận xóa form, meter 0/5, nháp null, focus #project-name"
+    },
+    {
+      "id": "F10",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Sau khi xóa, tải lại trang: không khôi phục nháp cũ; 0 lỗi console/request",
+      "ok": true,
+      "detail": "form trống sau reload · 0 lỗi console/runtime/network"
+    },
+    {
+      "id": "F11",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Ví dụ mẫu: điền đủ Trà Mây (hư cấu), 5 đầu ra, meter 5/5, có nhãn ví dụ, lưu nháp ngay",
+      "ok": true,
+      "detail": "“Trà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)” · 5 đầu ra · 5/5 · “Đã lưu nháp trên máy bạn lúc 17:40”"
+    },
+    {
+      "id": "F12",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Sao chép brief: ghi clipboard thật (có quyền), nội dung đầy đủ + báo trạng thái",
+      "ok": true,
+      "detail": "clipboard 1257 ký tự · đủ 6 phần + ghi chú hư cấu"
+    },
+    {
+      "id": "F13",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Chống XSS: dữ liệu `<img onerror>`, `<script>`, `<svg onload>` chỉ hiện thành chữ trong preview",
+      "ok": true,
+      "detail": "0 phần tử chèn, 0 script chạy; chỉ tag DIV/P/H3/UL/LI/SPAN; chữ giữ nguyên"
+    },
+    {
+      "id": "F14",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Nháp độc hại trong localStorage được khôi phục an toàn (chỉ textContent)",
+      "ok": true,
+      "detail": "nháp chứa payload → hiện thành chữ, 0 phần tử chèn, 0 lỗi"
+    },
+    {
+      "id": "F15",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Nháp hỏng trong localStorage bị bỏ qua êm (không lỗi, form trống)",
+      "ok": true,
+      "detail": "JSON hỏng → bỏ qua, form trống, 0 lỗi console"
+    },
+    {
+      "id": "F16",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "localStorage bị chặn: công cụ vẫn chạy, báo “Không lưu được nháp”, không lỗi",
+      "ok": true,
+      "detail": "báo lỗi lưu nháp thân thiện; preview & nút vẫn hoạt động; 0 lỗi"
+    },
+    {
+      "id": "F17",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "Autosave debounce 400ms & flush khi rời trang (pagehide) không mất chữ",
+      "ok": true,
+      "detail": "ngay sau khi gõ: chưa lưu → 650ms: đã lưu → reload tức thì: pagehide flush giữ “Nháp pagehide”"
+    },
+    {
+      "id": "F18",
+      "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
+      "name": "maxlength các trường đúng thiết kế (80/600/400/500/600/500/80/80)",
+      "ok": true,
+      "detail": "8 trường đúng giới hạn ký tự"
+    },
+    {
+      "id": "H1",
+      "group": "8. prefers-reduced-motion & không JavaScript",
+      "name": "Reduced motion: dừng marquee, ẩn nút pause, reveal hiện ngay không cần cuộn",
+      "ok": true,
+      "detail": "marquee animation:none · toggle ẩn/disabled · 9/9 reveal hiện ngay"
+    },
+    {
+      "id": "H2",
+      "group": "8. prefers-reduced-motion & không JavaScript",
+      "name": "Reduced motion @320/375/1440: dải định dạng xuống dòng gọn, không tràn ngang, mọi mục nằm trong khung",
+      "ok": true,
+      "detail": "@320: 7 dòng · @375: 6 dòng · @1440: 2 dòng"
+    },
+    {
+      "id": "H3",
+      "group": "8. prefers-reduced-motion & không JavaScript",
+      "name": "Không JavaScript: nội dung vẫn đọc được, reveal không bị ẩn, brief có noscript-note",
+      "ok": true,
+      "detail": "trang chủ đọc được, reveal opacity 1, nav ngang hiện; brief hiện noscript-note"
+    },
+    {
+      "id": "I1",
+      "group": "9. Điều hướng chuỗi giữa các trang & anchor sâu",
+      "name": "Click nav tuần tự: Trang chủ → Hồ sơ mẫu → Quy trình → Lập brief → Trang chủ",
+      "ok": true,
+      "detail": "4 lần điều hướng đúng trang, đúng h1, 0 lỗi"
+    },
+    {
+      "id": "I2",
+      "group": "9. Điều hướng chuỗi giữa các trang & anchor sâu",
+      "name": "Anchor sâu từ footer: index → quy-trinh.html#kiem-chung cuộn tới đúng mục",
+      "ok": true,
+      "detail": "URL có #kiem-chung · mục nằm trong khung nhìn (scrollY=2733, top=810)"
+    },
+    {
+      "id": "J1",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Bàn làm việc: 3 dự án mẫu Trà Mây (nhãn hư cấu/CC0), bộ lọc và bộ đếm đúng",
+      "ok": true,
+      "detail": "3 thẻ mẫu gắn “Dự án mẫu · Hư cấu” + ghi chú hư cấu/CC0; đếm all=3 poster=1 infographic=1 slides=1; 3 ảnh thu nhỏ đã vẽ"
+    },
+    {
+      "id": "J2",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Tạo dự án mới + đổi tên nội tuyến: validate, cắt 60 ký tự, Escape/Hủy, focus trả về",
+      "ok": true,
+      "detail": "tạo “Poster mới” → đổi tên “Bản tin đã đổi tên” (bỏ khoảng trắng thừa); rỗng bị từ chối; 70→60 ký tự; Escape/nút Hủy trả focus nút Đổi tên"
+    },
+    {
+      "id": "J3",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Nhân bản, xóa 2 bước, bộ lọc, XSS tên dự án, lưu sau reload",
+      "ok": true,
+      "detail": "nhân bản “(bản sao)” rồi “(bản sao) 2”; xóa có xác nhận + Escape/Hủy giữ dự án; tên XSS chỉ hiện dạng chữ, không chạy; lọc poster/slides/infographic + trạng thái rỗng; reload giữ nguyên"
+    },
+    {
+      "id": "J4",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Trình biên tập Poster: 4 theme đổi ảnh thật + giữ sau reload, sửa tiêu đề đổi ảnh, tên dự án, ẩn PPTX",
+      "ok": true,
+      "detail": "paper→clay→ink→pine: 4 ảnh khác nhau; sửa tiêu đề đổi ảnh; reload giữ pine (nền 23,61,51) + tiêu đề; tên rỗng→“Poster chưa đặt tên”, 80→60 ký tự; PPTX ẩn với poster"
+    },
+    {
+      "id": "J5",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Trình biên tập Bài trình bày: điều hướng slide, thêm 4 bố cục, tối đa 8, xóa có xác nhận, di chuyển, tối thiểu 1, lưu sau reload",
+      "ok": true,
+      "detail": "5 slide mẫu: đầu/cuối chuyển focus đúng; thêm cover/stats/quote/closing đúng đường dẫn trường + vẽ lại ảnh; đủ 8 chặn thêm; xóa hỏi xác nhận (Escape/Hủy giữ slide); đổi thứ tự lên/xuống giữ nội dung; reload giữ 8 slide; bộ mới 3 slide → xóa còn 1 thì chặn"
+    },
+    {
+      "id": "J6",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Xuất Poster thật: PNG 1080×1350 và PDF 1 trang raster đúng khổ 540×675pt",
+      "ok": true,
+      "detail": "PNG 202376 B (1080×1350, chữ ký IHDR đúng) · PDF 151321 B (1 trang, jsPDF 4.2.1, MediaBox 540×675pt)"
+    },
+    {
+      "id": "J7",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Xuất Bài trình bày thật: PNG slide 1 1920×1080, PDF 5 trang 960×540pt, PPTX 5 slide native + ghi chú, không có ảnh nhúng",
+      "ok": true,
+      "detail": "PNG 200711 B · PDF 592589 B (5 trang, 5 DCTDecode, MediaBox 960×540) · PPTX 117462 B: 5 sldId, 5 slide + 5 notes XML, 0 ảnh nhúng/media, có chữ tiếng Việt + ghi chú; trạng thái “Sẵn sàng xuất”"
+    },
+    {
+      "id": "J8",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Xuất Infographic thật: PNG 1080×1620 và PDF 1 trang raster 540×810pt; không có nút PPTX",
+      "ok": true,
+      "detail": "PNG 255882 B (1080×1620) · PDF 195011 B (1 trang, MediaBox 540×810pt, jsPDF 4.2.1)"
+    },
+    {
+      "id": "J9",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Lưu trữ hỏng & dữ liệu rác: không crash, cảnh báo rõ, tạo dự án thay thế an toàn, chuẩn hoá mục rác",
+      "ok": true,
+      "detail": "3 kiểu dữ liệu hỏng (JSON/sai cấu trúc/mảng): banner “bị hỏng” + “Đã hiểu”, 0 thẻ + trạng thái rỗng, dữ liệu gốc giữ nguyên; tạo “Poster mới” thay thế an toàn, reload không seed lại; mục rác bị loại/chuẩn hoá (infographic 3 số liệu, theme clay, tiêu đề T)"
+    },
+    {
+      "id": "J10",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Hết dung lượng lưu trữ (QuotaExceeded): cảnh báo đầy, giữ chỉnh sửa trong bộ nhớ, phục hồi và lưu lại được",
+      "ok": true,
+      "detail": "khi đầy: “Chưa lưu được” + banner “đã đầy”, dữ liệu cũ chưa bị ghi; “Đã hiểu” ẩn banner, lỗi lặp không bật lại; có chỗ → “Đã lưu · …”, reload giữ “Sương mai đã lưu” và ảnh đổi"
+    },
+    {
+      "id": "J11",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Trình duyệt chặn localStorage: vẫn dùng 3 dự án mẫu trong bộ nhớ, cảnh báo rõ, vẫn xuất PNG được, reload mất thay đổi",
+      "ok": true,
+      "detail": "banner “chặn lưu trữ cục bộ”; 3 dự án mẫu dùng được trong bộ nhớ; dự án mới “Chưa lưu được” nhưng vẫn xuất PNG thật; reload quay về 3 mẫu + banner"
+    },
+    {
+      "id": "J12",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Xưởng thiết kế responsive 320–1440: không tràn ngang, vùng chạm ≥44px ở 375px, điều khiển vẫn dùng được",
+      "ok": true,
+      "detail": "dashboard + poster/infographic/slides ở 320/375/768/1024/1440px: tràn ngang 0; 375px cả 6 trạng thái (kể cả đổi tên/xác nhận xóa): 0 vùng chạm <44px"
+    },
+    {
+      "id": "J13",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Giảm chuyển động & không JavaScript: vẫn dùng được editor; thông báo noscript rõ ràng, không tràn ngang",
+      "ok": true,
+      "detail": "giảm chuyển động: transition/animation ≈ 0, editor vẫn vẽ lại ảnh khi sửa; không JS: thông báo “Xưởng thiết kế cần JavaScript” hiện rõ, link mau.html + brief.html, app ẩn, nav 5 link, 375px không tràn"
+    },
+    {
+      "id": "J14",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Thư viện xuất lỗi tải (chặn jsPDF/PPTX): báo lỗi rõ tiếng Việt, nút phục hồi, thử lại thành công",
+      "ok": true,
+      "detail": "chặn jsPDF → lỗi rõ + nút phục hồi → thử lại PDF 151321 B OK; chặn PptxGenJS → lỗi rõ → thử lại PPTX 117462 B OK; 0 pageerror, đúng 2 request lỗi dự kiến"
+    },
+    {
+      "id": "J15",
+      "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
+      "name": "Giới hạn 40 dự án: tạo 37 dự án qua UI đủ 40 tên duy nhất; chặn tạo/nhân bản kèm thông báo; xóa 1 thì tạo lại được",
+      "ok": true,
+      "detail": "tạo 37 dự án qua UI → 40 thẻ/40 bản lưu, tên “Poster mới”…“Poster mới 37” duy nhất; tạo/nhân bản khi đủ bị chặn kèm thông báo; xóa 1 rồi tạo lại được (40)"
+    }
+  ]
+}

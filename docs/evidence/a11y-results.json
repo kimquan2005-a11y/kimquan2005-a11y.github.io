@@ -1,0 +1,792 @@
+{
+  "suite": "tests/a11y-check.mjs",
+  "tool": "@axe-core/playwright",
+  "axeVersion": "4.14.1",
+  "executedAt": "2026-12-20T10:44:54.932Z",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "targetDir": "dist",
+  "baseUrl": "http://127.0.0.1:4318",
+  "browser": "Google Chrome 159.0.8154.108",
+  "durationMs": 127724,
+  "totalScans": 38,
+  "scansWithViolations": 0,
+  "totalViolations": 0,
+  "totalRuleNodeViolations": 0,
+  "byImpact": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "ruleCounts": {},
+  "runErrors": 0,
+  "totalPasses": 1632,
+  "scans": [
+    {
+      "name": "desktop-1440:index.html",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 9
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:mau.html",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 44,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 14
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:quy-trinh.html",
+      "url": "/quy-trinh.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 40,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:brief.html",
+      "url": "/brief.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 50,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio.html",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 17
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:404",
+      "url": "/khong-co-trang-nay",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 33,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 4
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:index.html",
+      "url": "/index.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 9
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:mau.html",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 44,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 14
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:quy-trinh.html",
+      "url": "/quy-trinh.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 42,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:brief.html",
+      "url": "/brief.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 50,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:studio.html",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:404",
+      "url": "/khong-co-trang-nay",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 35,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-1",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 9
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-2",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-3",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 9
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-4",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 10
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-5",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-6",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:index-tab-7",
+      "url": "/index.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 48,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 10
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:mau-filter-identity",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 44,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 7
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:mau-dialog-poster",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 24,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:mau-dialog-video",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 22,
+      "incompleteCount": 2,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        },
+        {
+          "id": "video-caption",
+          "impact": "critical",
+          "nodes": 1
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:mau-dialog-poster",
+      "url": "/mau.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 25,
+      "incompleteCount": 0,
+      "incomplete": [],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:brief-errors",
+      "url": "/brief.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 50,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:brief-example",
+      "url": "/brief.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 51,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-375:brief-example",
+      "url": "/brief.html",
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 51,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-dashboard",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 16
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-filter-slides",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-rename",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 43,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 16
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-delete-confirm",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 18
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-poster-editor",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 46,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-infographic-editor",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 46,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-slides-editor",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 47,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "desktop-1440:studio-slide-delete-confirm",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 47,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 17
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-390:studio-dashboard",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 13
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-390:studio-poster-editor",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 46,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-390:studio-slides-editor",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 47,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ],
+      "consoleIssues": []
+    },
+    {
+      "name": "mobile-390:studio-delete-confirm",
+      "url": "/studio.html",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "violations": [],
+      "violationCount": 0,
+      "passesCount": 39,
+      "incompleteCount": 1,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 11
+        }
+      ],
+      "consoleIssues": []
+    }
+  ]
+}

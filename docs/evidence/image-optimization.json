@@ -1,0 +1,191 @@
+{
+  "generated_at": "2026-12-19T05:30:15.590Z",
+  "studioRoot": "D:\\khởi nghiệp\\AI-GRAPHIC-STUDIO",
+  "total_bytes": 2386548,
+  "outputs": [
+    {
+      "output": "src/assets/img/poster-tra-may-1400.webp",
+      "source": "projects/tra-may-campaign/exports/poster-1080x1350.png",
+      "width": 1400,
+      "height": 1750,
+      "format": "webp",
+      "bytes": 461154
+    },
+    {
+      "output": "src/assets/img/poster-tra-may-800.webp",
+      "source": "projects/tra-may-campaign/exports/poster-1080x1350.png",
+      "width": 800,
+      "height": 1000,
+      "format": "webp",
+      "bytes": 150836
+    },
+    {
+      "output": "src/assets/img/banner-tra-may-1600.webp",
+      "source": "projects/tra-may-campaign/exports/facebook-banner-1200x628.png",
+      "width": 1600,
+      "height": 837,
+      "format": "webp",
+      "bytes": 199396
+    },
+    {
+      "output": "src/assets/img/banner-tra-may-900.webp",
+      "source": "projects/tra-may-campaign/exports/facebook-banner-1200x628.png",
+      "width": 900,
+      "height": 471,
+      "format": "webp",
+      "bytes": 71340
+    },
+    {
+      "output": "src/assets/img/infographic-tra-may-1080.webp",
+      "source": "projects/tra-may-campaign/exports/infographic-1080x1620.png",
+      "width": 1080,
+      "height": 1620,
+      "format": "webp",
+      "bytes": 99664
+    },
+    {
+      "output": "src/assets/img/infographic-tra-may-640.webp",
+      "source": "projects/tra-may-campaign/exports/infographic-1080x1620.png",
+      "width": 640,
+      "height": 960,
+      "format": "webp",
+      "bytes": 47216
+    },
+    {
+      "output": "src/assets/img/brand-sheet-1200.webp",
+      "source": "projects/tra-may-campaign/exports/brand-identity-sheet.png",
+      "width": 1200,
+      "height": 1698,
+      "format": "webp",
+      "bytes": 108636
+    },
+    {
+      "output": "src/assets/img/brand-sheet-800.webp",
+      "source": "projects/tra-may-campaign/exports/brand-identity-sheet.png",
+      "width": 800,
+      "height": 1132,
+      "format": "webp",
+      "bytes": 60854
+    },
+    {
+      "output": "src/assets/img/logo-on-pine-1200.webp",
+      "source": "projects/tra-may-campaign/exports/logo-light-on-pine-2080.png",
+      "width": 1200,
+      "height": 485,
+      "format": "webp",
+      "bytes": 23260
+    },
+    {
+      "output": "src/assets/img/logo-primary-1000.webp",
+      "source": "projects/tra-may-campaign/exports/logo-primary-1800.png",
+      "width": 1000,
+      "height": 289,
+      "format": "webp",
+      "bytes": 51132
+    },
+    {
+      "output": "src/assets/img/catalogue-1-1200.webp",
+      "source": "projects/tra-may-campaign/exports/catalogue-page-1.png",
+      "width": 1200,
+      "height": 847,
+      "format": "webp",
+      "bytes": 135066
+    },
+    {
+      "output": "src/assets/img/catalogue-1-720.webp",
+      "source": "projects/tra-may-campaign/exports/catalogue-page-1.png",
+      "width": 720,
+      "height": 508,
+      "format": "webp",
+      "bytes": 53350
+    },
+    {
+      "output": "src/assets/img/catalogue-3-1200.webp",
+      "source": "projects/tra-may-campaign/exports/catalogue-page-3.png",
+      "width": 1200,
+      "height": 847,
+      "format": "webp",
+      "bytes": 65006
+    },
+    {
+      "output": "src/assets/img/catalogue-3-720.webp",
+      "source": "projects/tra-may-campaign/exports/catalogue-page-3.png",
+      "width": 720,
+      "height": 508,
+      "format": "webp",
+      "bytes": 30508
+    },
+    {
+      "output": "src/assets/img/slide-cover-1600.webp",
+      "source": "projects/tra-may-campaign/exports/slide-01.png",
+      "width": 1488,
+      "height": 837,
+      "format": "webp",
+      "bytes": 252982
+    },
+    {
+      "output": "src/assets/img/slide-cover-900.webp",
+      "source": "projects/tra-may-campaign/exports/slide-01.png",
+      "width": 900,
+      "height": 506,
+      "format": "webp",
+      "bytes": 98244
+    },
+    {
+      "output": "src/assets/img/slide-chart-1600.webp",
+      "source": "projects/tra-may-campaign/exports/slide-04.png",
+      "width": 1488,
+      "height": 837,
+      "format": "webp",
+      "bytes": 30114
+    },
+    {
+      "output": "src/assets/img/slide-chart-900.webp",
+      "source": "projects/tra-may-campaign/exports/slide-04.png",
+      "width": 900,
+      "height": 506,
+      "format": "webp",
+      "bytes": 15362
+    },
+    {
+      "output": "src/assets/img/motion-cover-1600.webp",
+      "source": "projects/tra-may-motion/work/previews/slide-01.png",
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "bytes": 240768
+    },
+    {
+      "output": "src/assets/img/motion-cover-900.webp",
+      "source": "projects/tra-may-motion/work/previews/slide-01.png",
+      "width": 900,
+      "height": 506,
+      "format": "webp",
+      "bytes": 94732
+    },
+    {
+      "output": "src/assets/img/motion-quote-1600.webp",
+      "source": "projects/tra-may-motion/work/previews/slide-07.png",
+      "width": 1600,
+      "height": 900,
+      "format": "webp",
+      "bytes": 33494
+    },
+    {
+      "output": "src/assets/img/motion-quote-900.webp",
+      "source": "projects/tra-may-motion/work/previews/slide-07.png",
+      "width": 900,
+      "height": 506,
+      "format": "webp",
+      "bytes": 16294
+    },
+    {
+      "output": "src/assets/img/logo-mark-480.webp",
+      "source": "projects/tra-may-campaign/exports/logo-mark-960.png",
+      "width": 480,
+      "height": 480,
+      "format": "webp",
+      "bytes": 47140
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Dependencies & build output (dist/ được build lại từ src/ bằng `npm run build`)
+node_modules/
+dist/
+.env
+.env.*
+*.log
+
+# Playwright runtime artifacts
+docs/evidence/e2e-artifacts/
+test-results/
+playwright-report/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db

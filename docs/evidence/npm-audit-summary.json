@@ -1,0 +1,15 @@
+{
+  "executedAt": "2026-12-20T10:47:52.364Z",
+  "tool": "npm audit --json",
+  "npmVersion": "11.21.3",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "totalDependencies": 152,
+  "note": "Toàn bộ dependency là devDependencies; website build ra dist/ tĩnh không phụ thuộc runtime. Đã ghi đè image-size lên 2.4.0 bằng npm overrides (pptxgenjs không tham chiếu image-size trong bundle trình duyệt)."
+}
