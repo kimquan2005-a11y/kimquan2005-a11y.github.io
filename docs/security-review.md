@@ -1,8 +1,8 @@
 # Rà soát bảo mật & quyền riêng tư — Website AI Graphic Studio
 
-- **Ngày rà soát:** 2026-12-19.
-- **Phạm vi:** toàn bộ mã nguồn trong `src/`, `scripts/`, `tests/`, tài liệu `docs/` và thư mục build `dist/` (74 tệp, 9.864.816 byte).
-- **Trạng thái:** website tĩnh + ứng dụng client-side **chưa deploy** (chủ trương deploy đã được người dùng duyệt, đang chờ đăng nhập GitHub/hosting); chưa có backend, database hay đăng nhập.
+- **Ngày rà soát:** 2026-12-19 · **cập nhật sau deploy:** 2026-12-20.
+- **Phạm vi:** toàn bộ mã nguồn trong `src/`, `scripts/`, `tests/`, tài liệu `docs/` và thư mục build `dist/` (74 tệp, 9.864.816 byte khi không đặt `SITE_URL`), cùng bản deploy công khai trên GitHub Pages `https://kimquan2005-a11y.github.io/` (nhánh `gh-pages`).
+- **Trạng thái:** website tĩnh + ứng dụng client-side **đã deploy công khai** trên GitHub Pages (repo công khai `kimquan2005-a11y/kimquan2005-a11y.github.io`, HTTPS bắt buộc); chưa có backend, database hay đăng nhập.
 - **Nguyên tắc:** chỉ ghi nhận những gì đã kiểm tra thật; không có secret trong source/tài liệu/bằng chứng.
 
 ## 1. Mô hình mối đe dọa (gọn)
@@ -38,7 +38,7 @@
 
 - Brief chỉ nằm trong trình duyệt người dùng (bộ nhớ trang + `localStorage` khóa `ags.brief.v1`), không có request mạng nào mang dữ liệu brief: F6 xác nhận submit không reload và không phát sinh request non-GET; rà soát mã `brief.js` không có `fetch`/`XMLHttpRequest`/`sendBeacon`; báo cáo Lighthouse ghi nhận mọi request của `brief.html` đều tới máy chủ tĩnh local (không có domain bên thứ ba).
 - Nút “Xóa toàn bộ” xác nhận 2 bước, xóa form + nháp `localStorage`; kiểm F9–F10 (Hủy giữ dữ liệu, Xác nhận xóa cả form và nháp, reload không khôi phục, 0 lỗi).
-- Không cookie, không analytics, không fingerprinting, không lưu IP (website tĩnh; hosting sau này có thể có access log của nhà cung cấp — cần công bố khi deploy).
+- Không cookie, không analytics, không fingerprinting, không lưu IP trong ứng dụng. Trên production, GitHub Pages (nhà cung cấp hosting) có thể ghi access log phía hạ tầng theo chính sách của GitHub — website không kiểm soát và không truy cập các log này; không có mã theo dõi nào được nhúng.
 - Lưu ý riêng tư: nháp trong `localStorage` đọc được bởi bất kỳ script nào chạy cùng origin; vì vậy khi deploy phải giữ nguyên nguyên tắc **không nhúng script bên thứ ba** (analytics, chat widget, quảng cáo). Trên máy dùng chung, người khác dùng cùng hồ sơ trình duyệt có thể đọc được nháp — không nên nhập thông tin bí mật/nhạy cảm vào brief.
 - **Xưởng thiết kế:** dự án lưu trong `localStorage` khóa `ags.studio.v1` trên trình duyệt người dùng; không có `fetch`/`XMLHttpRequest`/`sendBeacon` trong các mô-đun `src/assets/js/studio/` (đã quét mã nguồn). Việc xuất PNG/PDF/PPTX diễn ra hoàn toàn cục bộ (canvas + thư viện vendor self-host), tệp được tải xuống qua `Blob` + `URL.createObjectURL`. Cùng lưu ý như brief: không nhúng script bên thứ ba và không lưu thông tin nhạy cảm trong dự án vì `localStorage` cùng origin đọc được bởi mọi script trên origin; xóa dữ liệu trình duyệt sẽ mất dự án (không có bản sao trên máy chủ).
 
@@ -82,15 +82,15 @@
 - Đã xử lý 2 cảnh báo `high` (dev-only, đường phụ thuộc `pptxgenjs → image-size@1.2.1`) bằng `overrides` trong `package.json` ghim `image-size` lên `^2.4.0`; `npm audit` sau đó về 0. Lưu ý `pptxgenjs` chỉ được dùng làm công cụ dev để tạo bundle trình duyệt và không tham chiếu `image-size` trong bundle đã vendored.
 - Toàn bộ dependency là `devDependencies` (`@playwright/test`, `@axe-core/playwright`, `lighthouse`, `sharp`, `pptxgenjs`, `jspdf` và dependency con); website sau build không cần Node hay `node_modules`.
 - Quét mẫu secret (`BEGIN PRIVATE KEY`, `BEGIN RSA/EC/OPENSSH PRIVATE KEY`, `api_key`, `secret`, `password`) trên `src/`, `scripts/`, `tests/`, `docs/` (trừ JSON Lighthouse): **0 kết quả**.
-- Không có tệp `.env`, không có token, không có tài khoản dịch vụ ngoài được kết nối.
+- Không có tệp `.env`, không có token trong repo/tài liệu. Tài khoản ngoài duy nhất được dùng là tài khoản GitHub của chủ dự án (`kimquan2005-a11y`) sau khi người dùng tự xác thực thiết bị qua `gh` CLI portable; token do `gh` lưu trong OS keyring, không nằm trong thư mục dự án. Repo không chứa `node_modules/`, `dist/` hay log.
 
 ## 4. Hạn chế & việc cần làm khi deploy
 
 | # | Hạn chế hiện tại | Rủi ro | Cách xử lý khi được phép deploy |
 |---:|---|---|---|
-| 1 | `scripts/serve.mjs` chưa gửi `Content-Security-Policy` và `Strict-Transport-Security` | Trung bình nếu dùng làm server công khai | Không dùng `serve.mjs` cho production; cấu hình CSP + HSTS tại hosting/CDN. CSP cần cho phép inline JSON-LD (`application/ld+json` không thực thi) và kiểm tra có cần `'unsafe-inline'` cho style/script không (hiện đã bỏ inline `style`; còn JSON-LD dạng script không chạy) |
-| 2 | Chưa có HTTPS/domain thật | Không có gì công khai | Chủ trương deploy miễn phí đã được người dùng duyệt; đang `BLOCKED` ở bước đăng nhập GitHub/hosting. Khi deploy: hosting tĩnh tự cấp TLS, build lại với `SITE_URL` |
-| 3 | Chưa cấu hình cache/nén/CDN | Ảnh hưởng hiệu năng, không phải bảo mật | Bật Brotli/gzip + cache asset; thêm header `Cross-Origin-Resource-Policy` nếu cần |
+| 1 | `scripts/serve.mjs` (local) chưa gửi `Content-Security-Policy`/`Strict-Transport-Security`; GitHub Pages cũng không cho đặt CSP tùy chỉnh | Thấp–trung bình: website tĩnh, không có form nhận dữ liệu, không script bên thứ ba | Không dùng `serve.mjs` cho production. Production đã có HSTS (`Strict-Transport-Security: max-age=31556952`) do GitHub Pages; muốn CSP tùy chỉnh phải chuyển sang Cloudflare Pages/Vercel hoặc đặt lớp proxy (chưa làm, cần tài khoản thêm) |
+| 2 | ~~Chưa có HTTPS/domain thật~~ **đã xử lý** | — | Đã deploy GitHub Pages với HTTPS bắt buộc (`https_enforced: true`), HSTS; build với `SITE_URL=https://kimquan2005-a11y.github.io` sinh canonical/`og:url`/`sitemap.xml` tuyệt đối |
+| 3 | ~~Chưa cấu hình cache/nén/CDN~~ **đã có gzip + CDN GitHub Pages**; cache asset chỉ `max-age=600`, không có `Cross-Origin-Resource-Policy` tùy chỉnh | Thấp (ảnh hưởng hiệu năng nhiều hơn bảo mật) | GitHub Pages tự gzip + CDN + HTTP/2; cache lâu hơn/CORP/COEP cần hosting khác (Cloudflare Pages/Vercel) nếu muốn |
 | 4 | Validation chỉ phía client | Không có server nên không có rủi ro injection phía server | Nếu sau này thêm backend nhận brief: validate lại phía server, giới hạn kích thước, rate limit, CSRF, chống spam; khi đó cần đánh giá lại mối đe dọa và bổ sung chính sách quyền riêng tư |
 | 5 | `localStorage` cùng origin đọc được bởi mọi script trên origin | Trung bình nếu nhúng bên thứ ba | Giữ nguyên không nhúng script bên thứ ba; nếu buộc phải nhúng, chuyển lưu nháp sang chỉ trong bộ nhớ hoặc mã hóa/không lưu |
 | 6 | Chưa quét SAST/DAST chuyên sâu | Thấp với website tĩnh nhỏ | Có thể bổ sung ESLint security plugin hoặc OWASP ZAP baseline sau khi deploy |
@@ -98,8 +98,15 @@
 | 8 | Ảnh/video/font trong `dist/` là tài sản công khai | Không có | Không đưa dữ liệu nội bộ/dự án khách hàng thật vào `src/assets/` khi chưa được phép; hiện chỉ dùng đầu ra dự án mẫu và ảnh CC0 |
 
 | 9 | Tệp xuất (PNG/PDF/PPTX) do thư viện bên thứ ba vendored tạo trong trình duyệt | Thấp: thư viện cố định, không nhận dữ liệu mạng; lỗi thư viện chỉ ảnh hưởng tác vụ xuất cục bộ | Bản sao cố định trong `src/assets/vendor/`; cập nhật có kiểm soát khi có bản vá; không có upload/xử lý phía máy chủ |
-| 10 | `localStorage` chứa dự án Xưởng thiết kế (`ags.studio.v1`) đọc được bởi script cùng origin | Trung bình nếu nhúng bên thứ ba | Giữ nguyên nguyên tắc không nhúng script bên thứ ba; khi deploy cấu hình CSP chặt; không lưu thông tin nhạy cảm trong dự án |
+| 10 | `localStorage` chứa dự án Xưởng thiết kế (`ags.studio.v1`) đọc được bởi script cùng origin | Trung bình nếu nhúng bên thứ ba | Nguyên tắc **không nhúng script bên thứ ba** được giữ nguyên trên production (không analytics/chat/widget); không lưu thông tin nhạy cảm trong dự án |
+
+### 4.1. Quan sát sau deploy (2026-12-20)
+
+- **Header thật từ `https://kimquan2005-a11y.github.io/`:** `HTTP/1.1 200 OK`, `Server: GitHub.com`, `Content-Type: text/html; charset=utf-8`, `Content-Encoding: gzip`, `Strict-Transport-Security: max-age=31556952`, `Cache-Control: max-age=600`, `Access-Control-Allow-Origin: *`, `x-proxy-cache: MISS`, `ETag`; URL `http` sẽ được GitHub Pages chuyển sang `https` (HTTPS bắt buộc). Không có CSP tùy chỉnh (giới hạn GitHub Pages).
+- **Repo công khai:** chỉ chứa source, tests, scripts, tài liệu, bằng chứng; `node_modules/`, `dist/` bị `.gitignore`; bản deploy nằm trên nhánh `gh-pages` (chỉ nội dung tĩnh của `dist/` + `.nojekyll`). Không có `.env`/secret trong lịch sử commit (commit đầu `f319d46`).
+- **Kiểm tra production 45/45** (`docs/evidence/production-check.json`) xác nhận không có request bên thứ ba, không lỗi console/network, xuất tệp chạy cục bộ trên trình duyệt.
+- **Việc chưa làm:** CSP tùy chỉnh, quét SAST/DAST chuyên sâu (OWASP ZAP...), kiểm thử xâm nhập độc lập — ngoài phạm vi website tĩnh không backend; có thể bổ sung nếu chuyển hosting hoặc mở rộng phạm vi.
 
 ## 5. Kết luận
 
-Trong phạm vi một website tĩnh không backend, không thu thập dữ liệu, cấu hình bảo mật và quyền riêng tư ở mức **tốt**: không có secret, 0 lỗ hổng dependency đã biết tại ngày rà soát (152 dependency dev), chống XSS bằng DOM API + đã kiểm thử thực tế, không rò rỉ dữ liệu brief hay dự án Xưởng thiết kế, liên kết ngoài an toàn. Các việc còn lại (CSP/HSTS, HTTPS, cache/CDN, chính sách log truy cập của hosting) chỉ có thể hoàn tất **sau khi deploy** — deploy đã được duyệt chủ trương nhưng đang chờ xác thực GitHub/hosting, chưa thực hiện ở bước bàn giao local này.
+Trong phạm vi một website tĩnh không backend, không thu thập dữ liệu, cấu hình bảo mật và quyền riêng tư ở mức **tốt**: không có secret trong repo, 0 lỗ hổng dependency đã biết tại ngày rà soát (152 dependency dev), chống XSS bằng DOM API + đã kiểm thử thực tế, không rò rỉ dữ liệu brief hay dự án Xưởng thiết kế, liên kết ngoài an toàn. Đã deploy công khai trên GitHub Pages với HTTPS bắt buộc + HSTS + gzip/CDN; **CSP tùy chỉnh, cache dài hạn/CORP, chính sách log truy cập của nhà cung cấp và quét SAST/DAST chuyên sâu** là các việc còn lại, không chặn phát hành với phạm vi hiện tại (ghi rõ trong mục 4 và 4.1).

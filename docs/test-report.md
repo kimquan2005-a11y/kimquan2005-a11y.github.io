@@ -1,8 +1,8 @@
 # Báo cáo kiểm thử — Website AI Graphic Studio
 
-- **Ngày thực hiện:** 2026-12-19 (bộ kiểm thử gốc) · **chạy lại toàn bộ 2026-12-20** sau khi sửa lỗi chữ “null” trong trình quản lý slide (giờ lưu bằng chứng: UTC; máy chạy UTC+7).
+- **Ngày thực hiện:** 2026-12-19 (bộ kiểm thử gốc) · **chạy lại toàn bộ 2026-12-20** sau khi sửa lỗi chữ “null” trong trình quản lý slide; **kiểm tra production + Lighthouse production 2026-12-20** trên URL công khai (giờ lưu bằng chứng: UTC; máy chạy UTC+7).
 - **Môi trường:** Windows 11, Node.js v26.15.1, npm 11.21.3, Google Chrome 159.0.8154.108 (Playwright dùng `channel: 'chrome'`).
-- **Đối tượng kiểm thử:** bản build tĩnh `dist/` (74 tệp, 9.864.816 byte), phục vụ bởi `scripts/serve.mjs` (Node `http` thuần, zero-dependency).
+- **Đối tượng kiểm thử:** bản build tĩnh `dist/` (74 tệp, 9.864.816 byte khi không đặt `SITE_URL`), phục vụ bởi `scripts/serve.mjs` (Node `http` thuần, zero-dependency) — và **bản deploy công khai** tại `https://kimquan2005-a11y.github.io/` (GitHub Pages, nhánh `gh-pages`, build với `SITE_URL=https://kimquan2005-a11y.github.io`).
 - **Nguyên tắc:** mọi kết quả dưới đây là kết quả chạy thật, lưu trong `docs/evidence/`; không có kết quả suy đoán.
 
 ## 1. Tổng hợp kết quả
@@ -14,6 +14,8 @@
 | axe-core accessibility | `node tests/a11y-check.mjs` (hoặc `npm.cmd run test:a11y`) | **38/38 lượt 0 vi phạm** · 1.632 pass · 0 lỗi chạy | 127,7 giây | `docs/evidence/a11y-results.json` |
 | Lighthouse (5 trang × mobile/desktop) | `node scripts/lighthouse.mjs` (hoặc `npm.cmd run lighthouse`) | 10/10 lượt đo thành công (117,4 giây) | xem `lighthouse-summary.json` | `docs/evidence/lighthouse-summary.json` + `docs/evidence/lighthouse/` |
 | npm audit | `npm audit --json` | 0 lỗ hổng trên 152 dependency dev | — | `docs/evidence/npm-audit-summary.json` |
+| Kiểm tra production (URL công khai) | Playwright chạy trên `https://kimquan2005-a11y.github.io` | **45/45 đạt · 0 lỗi** (5 trang + 404 + sitemap/robots/OG + video Range + studio xuất PNG/PDF/PPTX + Brief `.txt` + mobile 390) | — | `docs/evidence/production-check.json` |
+| Lighthouse production (5 trang × mobile/desktop) | Lighthouse 13.9.1 + Chrome headless trên URL công khai | 10/10 lượt thành công (126,6 giây) — desktop TB **100** (`index` 99), mobile TB **89** (`studio` 73); A11y/BP/SEO 100 cả 10 lượt | xem `lighthouse-production-summary.json` | `docs/evidence/lighthouse-production-summary.json` + `docs/evidence/lighthouse-production/` |
 
 Thời điểm ghi bằng chứng (UTC):
 
@@ -21,7 +23,19 @@ Thời điểm ghi bằng chứng (UTC):
 - `e2e-results.json`: bắt đầu `2026-12-20T10:42:09.603Z`
 - `a11y-results.json`: `2026-12-20T10:44:54.932Z`
 - `npm-audit-summary.json`: `2026-12-20T10:47:52.364Z` (npm 11.21.3; lần trước `2026-12-19T11:28:07.031Z`, cùng 0 lỗ hổng)
-- `lighthouse-summary.json`: `2026-12-19T11:40:52.144Z` (10 lượt, 117,4 giây)
+- `lighthouse-summary.json`: `2026-12-19T11:40:52.144Z` (10 lượt local, 117,4 giây)
+- `production-check.json`: `2026-12-20T11:25:05.325Z` (45/45 đạt, 0 lỗi; URL `https://kimquan2005-a11y.github.io`)
+- `lighthouse-production-summary.json`: `2026-12-20T11:27:58.179Z` (10/10 lượt, 126,6 giây)
+
+### 1.1. Kiểm tra production chi tiết (`production-check.json`, 45/45 đạt)
+
+- **5 trang nội dung** (`/`, `/mau.html`, `/quy-trinh.html`, `/brief.html`, `/studio.html`): HTTP 200; `title` > 5 ký tự + chứa “AI Graphic Studio”; đúng 1 `h1`; meta description > 30 ký tự; font tải xong (`document.fonts.status === 'loaded'`); `link[rel=canonical]` và `meta[property=og:url]` đúng URL tuyệt đối của từng trang; 0 tràn ngang ở 1440 px; 0 lỗi console/requestfailed/HTTP ≥ 400.
+- **404:** `/khong-co-trang-nay-kiem-thu` trả HTTP 404 thật, có ≥ 3 lối thoát; console chỉ có đúng 1 lỗi 404 dự kiến của trình duyệt.
+- **SEO/asset:** `sitemap.xml` HTTP 200, đúng 5 `<loc>` đều bắt đầu bằng `https://kimquan2005-a11y.github.io`; `robots.txt` có `Sitemap: https://kimquan2005-a11y.github.io/sitemap.xml`; `og-cover.jpg` HTTP 200 `image/jpeg`; video `Range: bytes=0-1023` trả HTTP 206 đúng 1024 byte; header: `content-encoding: gzip`, `cache-control: max-age=600`, `server: GitHub.com`.
+- **Xưởng thiết kế trên production:** 3 thẻ dự án mẫu; mở “Trà Mây — Poster ra mắt”, sửa tiêu đề thành “Sương núi thức dậy”, tải **PNG** `tra-may-poster-ra-mat-poster.png` (1080×1350, chữ ký PNG đúng) và **PDF** `tra-may-poster-ra-mat.pdf` (1 trang, `/MediaBox [0 0 540. 675.]`, `/Producer (jsPDF 4.2.1)`); mở “Bài trình bày 5 slide”, trình quản lý slide không còn chữ `null`/`undefined`, 5 slide, tải **PNG** slide 1920×1080 và **PPTX** `tra-may-bai-trinh-bay-5-slide.pptx` (đúng các entry `[Content_Types].xml`, `ppt/presentation.xml`, `ppt/slides/slide1.xml`, `slide5.xml`, `ppt/notesSlides/notesSlide1.xml`, `notesSlide5.xml`; 0 tệp trong `ppt/media/`/`ppt/embeddings/`); 0 lỗi console/network.
+- **Brief Builder trên production:** bấm “Điền ví dụ mẫu” → preview có “Trà Mây” và ghi chú “hư cấu”; tải tệp `.txt` thật > 400 byte, nội dung có “Trà Mây”; 0 lỗi console.
+- **Mobile 390×844 trên production:** `/` và `/studio.html` đều tràn ngang 0; 0 lỗi console.
+- Ảnh chụp production: `docs/evidence/screens/production-home-1440.png`, `docs/evidence/screens/production-studio-slides-1440.png`.
 
 ## 2. Bộ 91 kiểm tra (`tests/run-tests.mjs`)
 
@@ -109,6 +123,8 @@ Cấu hình `playwright.config.mjs`: `testDir: ./tests/e2e`, 1 worker, không re
 
 Ảnh chụp là bằng chứng thị giác; kiểm tra tự động (tràn ngang, kích thước, vị trí focus, console) mới là bằng chứng máy kiểm chứng.
 
+Ảnh production (chụp trên `https://kimquan2005-a11y.github.io`, 2026-12-20): `production-home-1440.png`, `production-studio-slides-1440.png` — tổng cộng 26 ảnh trong `docs/evidence/screens/`.
+
 ## 7. Cách chạy lại
 
 ```powershell
@@ -120,13 +136,13 @@ npm.cmd run test:a11y # tự build + 38 lượt axe
 npm.cmd run lighthouse
 ```
 
-Các lệnh đều chạy local, không gửi dữ liệu ra ngoài, không cần tài khoản.
+Các lệnh trên chạy local, không gửi dữ liệu ra ngoài, không cần tài khoản. Kiểm tra production (2026-12-20) chạy Playwright + Lighthouse trực tiếp trên `https://kimquan2005-a11y.github.io` bằng script tạm (không đưa vào repo vì cần mạng); kết quả lưu ở `docs/evidence/production-check.json`, `docs/evidence/lighthouse-production-summary.json` và `docs/evidence/lighthouse-production/`.
 
 ## 8. Hạn chế của kiểm thử
 
 - Chỉ chạy trên Chrome 159 / Windows 11; chưa chạy Firefox, WebKit/Safari, Edge thật hoặc thiết bị di động vật lý.
 - Không có backend nên không có kiểm thử API/DB/auth; phạm vi bảo mật tập trung vào client-side (xem `docs/security-review.md`).
-- Lighthouse đo trên localhost không nén/không CDN, mang tính đối chiếu; kết quả trên hosting thật cần đo lại sau deploy.
+- Lighthouse local đo trên localhost không nén/không CDN (chỉ để đối chiếu); Lighthouse production (10 lượt, `lighthouse-production-summary.json`) đo trên GitHub Pages thật — mobile TB 89 (`studio.html` 73, TBT 1620 ms), desktop TB 100. Mobile `studio.html` vẫn dưới ngưỡng 90 và chỉ đo 1 lần trên production, chưa đo RUM/thực tế nhiều thiết bị.
 - `tests/run-tests.mjs` chạy tuần tự và mất ~4,3 phút; chưa có test song song hóa.
 - Video không có caption vì không có lời thoại/âm thanh; đã có mô tả văn bản thay thế. Nếu sau này thêm âm thanh, cần bổ sung caption/transcript đạt WCAG.
 - Tệp PPTX chưa được mở trong Microsoft PowerPoint / LibreOffice / WPS (máy không cài); mới kiểm cấu trúc gói OOXML, số slide, shape/text gốc, ghi chú và việc không nhúng ảnh. PDF là raster JPEG, không kiểm tra ngữ nghĩa vector/CMYK.

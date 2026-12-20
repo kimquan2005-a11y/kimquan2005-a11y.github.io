@@ -1,11 +1,12 @@
 # Báo cáo tối ưu & chất lượng — Website AI Graphic Studio
 
-- **Ngày đo:** 2026-12-19 (UTC).
+- **Ngày đo:** 2026-12-19 (Lighthouse local, UTC) · 2026-12-20 (Lighthouse production + kiểm tra production, UTC).
 - **Môi trường:** Windows 11, Node.js v26.15.1, Chrome 159.0.8154.108 (`C:\Program Files\Google\Chrome\Application\chrome.exe`), Lighthouse 13.9.1.
-- **Cách đo:** `node scripts/lighthouse.mjs` — server tĩnh localhost `http://127.0.0.1:4320` phục vụ `dist/` (không nén gzip/brotli, không CDN, không cache, header `Cache-Control: no-store`), Chrome headless. Lighthouse dùng cấu hình mặc định (mobile: Moto G Power, CPU 4×, mạng chậm mô phỏng; desktop: preset desktop).
-- **Bằng chứng Lighthouse:** `docs/evidence/lighthouse-summary.json` (lần đo cuối `executedAt 2026-12-19T11:40:52.144Z`, 117,4 giây, 10/10 lượt thành công) và 10 báo cáo đầy đủ trong `docs/evidence/lighthouse/*.json`.
+- **Cách đo local:** `node scripts/lighthouse.mjs` — server tĩnh localhost `http://127.0.0.1:4320` phục vụ `dist/` (không nén gzip/brotli, không CDN, không cache, header `Cache-Control: no-store`), Chrome headless. Lighthouse dùng cấu hình mặc định (mobile: Moto G Power, CPU 4×, mạng chậm mô phỏng; desktop: preset desktop).
+- **Cách đo production:** Lighthouse 13.9.1 + Chrome headless gọi trực tiếp `https://kimquan2005-a11y.github.io/…` (GitHub Pages: gzip, HTTP/2, CDN, HTTPS, `Cache-Control: max-age=600`), cùng preset mobile/desktop mặc định.
+- **Bằng chứng Lighthouse local:** `docs/evidence/lighthouse-summary.json` (`executedAt 2026-12-19T11:40:52.144Z`, 117,4 giây, 10/10 lượt) và 10 báo cáo trong `docs/evidence/lighthouse/*.json`.
+- **Bằng chứng Lighthouse production:** `docs/evidence/lighthouse-production-summary.json` (`executedAt 2026-12-20T11:27:58.179Z`, 126,6 giây, 10/10 lượt) và 10 báo cáo trong `docs/evidence/lighthouse-production/*.json`; kiểm tra chức năng production: `docs/evidence/production-check.json` (`2026-12-20T11:25:05.325Z`, 45/45 đạt).
 - **Bằng chứng khác:** `docs/evidence/a11y-results.json`, `docs/evidence/test-results.json`, `docs/evidence/e2e-results.json`, `docs/evidence/npm-audit-summary.json`, `docs/evidence/image-optimization.json`.
-- **Lưu ý:** đây là số liệu local, chỉ để đối chiếu tương đối; **chưa đo trên hosting/CDN thật vì chưa deploy** (chủ trương deploy miễn phí đã được duyệt, đang chờ xác thực GitHub/hosting).
 
 ## 1. Kết quả Lighthouse (10/10 lượt đo thành công — 5 trang × mobile/desktop)
 
@@ -53,10 +54,29 @@
 - **Nguyên nhân:** chi phí **style/layout lần đầu** của giao diện studio nhiều control (form thuộc tính, danh sách slide, lưới thẻ) + **nạp module ES + font + canvas lần đầu** trên CPU bị throttle 4×; không phải lỗi logic nghiệp vụ. Ứng dụng vẫn hoạt động đúng trên mobile 375/390 px (E2E #12, kiểm tra tràn ngang, vùng chạm ≥ 44 px) và không có lỗi console.
 - **Đã cân nhắc và không làm:** tách nhỏ/trì hoãn thêm module, vẽ thumbnail sau, bỏ font chờ ban đầu… được đánh giá là rủi ro cao cho lợi ích thấp trên localhost (điểm mobile studio phụ thuộc mạnh vào thời gian layout lần đầu và dao động giữa các lần đo). Hướng đúng là **đo lại trên hosting thật có nén + HTTP/2 + CDN** và nếu cần thì tối ưu theo dữ liệu production (xem mục 6).
 
-### 1.3. Các trang còn lại
+### 1.3. Các trang còn lại (local)
 
 - **`index.html` mobile 98** (TBT 109 ms), **`mau.html` 100** (TBT 80 ms), **`quy-trinh.html` 92** (TBT 343 ms), **`brief.html` 94** (TBT 275 ms): cả 4 trang đều ≥ 90; `brief.html` đã tăng từ 88 (lần trước) lên 94 nhờ chuyển font sang WOFF2 và dao động thuận lợi của máy local. Không có long task nào vượt ngưỡng đáng kể ở 3 trang đầu.
 - Desktop cả 5 trang đạt Perf 100, LCP 314–464 ms, TBT 0–60 ms, CLS 0,008–0,016.
+
+### 1.4. Lighthouse production trên GitHub Pages (`https://kimquan2005-a11y.github.io`)
+
+| Preset | Trang | Performance | Accessibility | Best Practices | SEO | LCP (ms) | TBT (ms) | CLS | TTFB (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Mobile | `index` | 90 | 100 | 100 | 100 | 987 | 418 | 0 | 50 |
+| Mobile | `mau` | 88 | 100 | 100 | 100 | 991 | 466 | 0 | 56 |
+| Mobile | `quy-trinh` | 96 | 100 | 100 | 100 | 1612 | 192 | 0 | 297 |
+| Mobile | `brief` | 98 | 100 | 100 | 100 | 1291 | 152 | 0 | 317 |
+| Mobile | `studio` | **73** | 100 | 100 | 100 | 1373 | **1620** | 0 | 299 |
+| Desktop | `index` | 99 | 100 | 100 | 100 | 611 | 0 | 0,008 | 288 |
+| Desktop | `mau` | 100 | 100 | 100 | 100 | 441 | 11 | 0,016 | 317 |
+| Desktop | `quy-trinh` | 100 | 100 | 100 | 100 | 411 | 0 | 0,015 | 300 |
+| Desktop | `brief` | 100 | 100 | 100 | 100 | 348 | 8 | 0,013 | 288 |
+| Desktop | `studio` | 100 | 100 | 100 | 100 | 364 | 76 | 0,009 | 287 |
+
+- **Trung bình production:** mobile Performance **89**, desktop **100**; Accessibility / Best Practices / SEO **100 cả 10 lượt**.
+- **So với local:** TTFB production 50–317 ms (mạng thật) so với 1–7 ms local khiến TBT các trang tĩnh mobile tăng (ví dụ `mau` 80 → 466 ms), trong khi `index` mobile LCP lại nhanh hơn nhờ nén + CDN (1642 → 987 ms). `studio.html` mobile giảm 78 → 73 (TBT 937 → 1620 ms) dù mạng nhanh hơn — củng cố kết luận ở mục 1.2: nút cổ chai là chi phí layout lần đầu + boot module/canvas/font trên CPU bị throttle 4×, không phải băng thông. Đây là số thật của một lần đo duy nhất trên production; Lighthouse mobile dao động giữa các lần, không đo lại nhiều lần.
+- **Việc cần làm nếu muốn cải thiện `studio.html` mobile:** xem mục 6 (ưu tiên 2), chưa thực hiện trong đợt này.
 
 ## 2. Việc đã tối ưu trong sản phẩm
 
@@ -92,19 +112,19 @@
 |---|---|
 | Title + meta description duy nhất | Có cho 6 trang (5 trang nội dung + 404) (kiểm tra A1) |
 | `lang="vi"`, đúng 1 `h1`/trang, cấp heading không nhảy bậc | Đạt (A1, A6) |
-| Open Graph + Twitter card + ảnh OG 1200×630 + alt | Có; `og:image` tương đối khi chưa có `SITE_URL`, tự đổi thành URL tuyệt đối khi build có `SITE_URL` |
+| Open Graph + Twitter card + ảnh OG 1200×630 + alt | Có; bản deploy (build với `SITE_URL`) dùng URL tuyệt đối cho `og:image` (`https://kimquan2005-a11y.github.io/assets/img/og-cover.jpg`, đã kiểm HTTP 200 trên production) |
 | JSON-LD | 5 khối trên 5 trang nội dung (Organization/WebSite, FAQPage, CreativeWork/CollectionPage...) parse hợp lệ (A7) |
-| Canonical + `sitemap.xml` | Chỉ sinh khi có `SITE_URL` (G1, G3): 5 URL nội dung gồm `studio.html`, không gồm 404; bản bàn giao không có domain nên không sinh, không bịa domain |
-| `robots.txt` | Cho phép thu thập; thêm dòng `Sitemap:` khi có `SITE_URL` (A14, G1) |
-| 404 | HTTP 404 thật, `meta robots noindex`, 3 lối thoát (A13, E2E #13) |
-| Liên kết nội bộ | 17 URL kể cả fragment đều tồn tại (A8); không anchor chết (A9) |
-| Lighthouse SEO | 100 cả 10/10 lượt đo |
+| Canonical + `sitemap.xml` | Sinh khi có `SITE_URL` (G1, G3): 5 URL nội dung gồm `studio.html`, không gồm 404. Bản deploy đã build với `SITE_URL=https://kimquan2005-a11y.github.io`: từng trang có `canonical` + `og:url` đúng URL tuyệt đối, `sitemap.xml` có 5 `<loc>` (kiểm bằng `production-check.json`); bản build local không đặt `SITE_URL` thì không sinh (không bịa domain) |
+| `robots.txt` | Bản deploy: `User-agent: *`, `Allow: /`, `Sitemap: https://kimquan2005-a11y.github.io/sitemap.xml` (đã kiểm HTTP 200); bản local không có dòng Sitemap |
+| 404 | HTTP 404 thật trên production, `meta robots noindex`, 3 lối thoát (A13, E2E #13) |
+| Liên kết nội bộ | 17 URL kể cả fragment đều tồn tại (A8); không anchor chết (A9); trên production 5 trang + asset chính + điều hướng đều 200, 0 request lỗi |
+| Lighthouse SEO | 100 cả 20/20 lượt đo (10 local + 10 production) |
 
-**Việc cần làm khi có domain thật:** build lại với `SITE_URL`, kiểm tra canonical/sitemap/OG URL tuyệt đối, submit sitemap lên Google Search Console/Bing nếu muốn (chưa làm, không có tài khoản).
+**Việc còn lại (không bắt buộc):** submit sitemap `https://kimquan2005-a11y.github.io/sitemap.xml` lên Google Search Console/Bing nếu muốn (chưa làm — cần tài khoản/chủ động của người dùng).
 
 ## 5. Bảo mật & dependency
 
-- `npm audit --json` lúc `2026-12-19T11:28:07.031Z`: **0 lỗ hổng** (info/low/moderate/high/critical = 0) trên **152 dependency**, toàn bộ là `devDependencies`; website build ra tệp tĩnh không phụ thuộc runtime. Bằng chứng: `docs/evidence/npm-audit-summary.json`.
+- `npm audit --json` lúc `2026-12-20T10:47:52.364Z` (npm 11.21.3): **0 lỗ hổng** (info/low/moderate/high/critical = 0) trên **152 dependency**, toàn bộ là `devDependencies`; website build ra tệp tĩnh không phụ thuộc runtime. Bằng chứng: `docs/evidence/npm-audit-summary.json` (lần đầu `2026-12-19T11:28:07.031Z`, cùng 0 lỗ hổng).
 - Đã xử lý 2 cảnh báo `high` (dev-only, `pptxgenjs → image-size@1.2.1`) bằng `overrides` ghim `image-size` lên `^2.4.0`; sau đó audit về 0.
 - Không tìm thấy mẫu secret/private key/API key trong `src/`, `scripts/`, `tests/`, `docs/` (quét mẫu `BEGIN PRIVATE KEY`, `api_key`, `secret`, `password` — 0 kết quả).
 - Không dùng `innerHTML`/`eval` với dữ liệu người dùng ở cả Brief Builder và Xưởng thiết kế (`views.js` dựng DOM bằng `createElement`/`textContent`); đã kiểm thử XSS (F13, F14). Chi tiết trong `docs/security-review.md`.
@@ -113,8 +133,8 @@
 
 | Ưu tiên | Việc | Lợi ích dự kiến | Điều kiện / rủi ro |
 |---:|---|---|---|
-| 1 | Đo lại Lighthouse trên hosting thật có Brotli/gzip + HTTP/2 + cache asset | Điểm phản ánh đúng người dùng thật; WOFF2/HTML/CSS/JS nén qua Brotli giảm thêm đáng kể | Cần hoàn tất deploy và có URL thật |
-| 2 | Tối ưu TBT mobile của `studio.html` (hiện 937 ms, Perf 78) theo dữ liệu production | Cải thiện điểm mobile nếu vẫn dưới ngưỡng sau khi có CDN/nén | Rủi ro cao nếu làm mù trên localhost (layout lần đầu + boot module/font trên CPU 4×); hướng khả thi: trì hoãn dựng thumbnail không nằm trong viewport, giảm số control hiển thị ban đầu, hoặc dựng sẵn ảnh thu nhỏ cho dự án mẫu — cần đo lại và test kỹ, không đánh đổi chức năng |
+| 1 | ~~Đo lại Lighthouse trên hosting thật~~ **đã làm** (`lighthouse-production-summary.json`: desktop TB 100, mobile TB 89) | Có số production thật thay vì suy đoán | Đã hoàn tất 2026-12-20 |
+| 2 | Tối ưu TBT mobile của `studio.html` (local 78 / production 73, TBT 1620 ms trên production) theo trace production | Cải thiện điểm mobile nếu vẫn dưới ngưỡng | Rủi ro cao nếu làm mù; hướng khả thi: trì hoãn dựng thumbnail không nằm trong viewport, giảm số control hiển thị ban đầu, hoặc dựng sẵn ảnh thu nhỏ cho dự án mẫu — cần đo trace production, test kỹ, không đánh đổi chức năng |
 | 3 | Giảm số font tải trên trang `brief.html` hoặc `font-display: optional` cho weight phụ | Giảm tải mạng và nguy cơ reflow trên mobile yếu | Cân nhắc mất chữ hiển thị đúng font ngay lần đầu ở weight phụ; cần test lại thiết kế |
 | 4 | Tách CSS theo trang hoặc critical CSS cho `brief.html` / `studio.html` | Giảm CSS không dùng (Lighthouse vẫn báo CSS dư trên các trang ít thành phần) | Tăng độ phức tạp build; `studio.css` đã tách riêng; `styles.css` ~75 KB chưa phải nút cổ chai chính |
 | 5 | Thêm `Cache-Control: immutable` cho asset có hash hoặc đặt CDN cache | Tăng tốc lần truy cập lại | Cần cấu hình hosting/CDN, không thuộc phạm vi local |
@@ -124,4 +144,4 @@
 
 ## 7. Kết luận
 
-Chất lượng local ở mức tốt: **91/91 kiểm tra chức năng/SEO/a11y/studio**, **14/14 Playwright Test E2E**, **38/38 lượt axe 0 vi phạm (1.632 pass)**, Lighthouse **desktop 100 cả 5 trang**, **mobile trung bình 92** với 4/5 trang đạt 92–100 và Accessibility/Best Practices/SEO 100 toàn bộ; `npm audit` 0 lỗ hổng trên 152 dependency dev. Điểm chưa đạt ngưỡng duy nhất là **`studio.html` mobile Perf 78 (TBT 937 ms)** — đã điều tra nguyên nhân (chi phí layout lần đầu + boot module/font trên CPU throttle 4×, logic ứng dụng chỉ ~40 ms khi máy ấm) và ghi nhận trung thực, không chỉnh sửa số liệu hay che giấu. Chưa có số liệu đo trên môi trường production vì website **chưa deploy** (đang chờ xác thực GitHub/hosting).
+Chất lượng đo được: **91/91 kiểm tra chức năng/SEO/a11y/studio**, **14/14 Playwright Test E2E**, **38/38 lượt axe 0 vi phạm (1.632 pass)**, Lighthouse local **desktop 100 cả 5 trang**, **mobile trung bình 92**; `npm audit` 0 lỗ hổng trên 152 dependency dev; **kiểm tra production 45/45 đạt** trên https://kimquan2005-a11y.github.io/ và **Lighthouse production 10/10 lượt** — desktop trung bình **100** (`index` 99), mobile trung bình **89**, Accessibility/Best Practices/SEO **100 cả 20/20 lượt** (local + production). Điểm chưa đạt ngưỡng duy nhất là **`studio.html` mobile** (local **78**, production **73** với TBT 1620 ms) — đã điều tra nguyên nhân (chi phí layout lần đầu + boot module/font trên CPU throttle 4×; logic ứng dụng chỉ ~40 ms khi máy ấm; TTFB mạng thật không phải nút cổ chai), ghi nhận trung thực và đề xuất hướng tối ưu ở mục 6, không chỉnh sửa số liệu hay che giấu.

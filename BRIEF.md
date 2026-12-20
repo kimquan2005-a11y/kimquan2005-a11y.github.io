@@ -4,7 +4,7 @@
 |---|---|
 | Slug dự án | `ai-graphic-studio` |
 | Tên website / thương hiệu | AI Graphic Studio — Xưởng thiết kế & trình bày |
-| Ngày tạo / cập nhật | 2026-12-19 (tạo) · 2026-12-20 (cập nhật bằng chứng kiểm thử cuối) |
+| Ngày tạo / cập nhật | 2026-12-19 (tạo) · 2026-12-20 (cập nhật bằng chứng kiểm thử + deploy production cuối) |
 | Người yêu cầu | Chủ dự án `D:\khởi nghiệp` (yêu cầu qua OpenCode) |
 | Trạng thái brief | `APPROVED` (người dùng yêu cầu rõ: “làm xong thì xây web luôn nhé, không cần tôi duyệt”) |
 
@@ -38,7 +38,7 @@
 | 6 | `404.html` | ☑ | Trang lỗi tĩnh 3 lối thoát; server trả HTTP 404 |
 | 7 | Menu mobile, skip link, focus states, `prefers-reduced-motion` | ☑ | Kiểm thử bàn phím + axe |
 | 8 | Backend / database / auth | ☐ | Không cần cho phạm vi tĩnh; Brief Builder và Xưởng thiết kế chạy hoàn toàn client-side |
-| 9 | GitHub repo + deploy công khai (miễn phí, tên miền mặc định) | ☑ đã duyệt — ⛔ `BLOCKED` | Người dùng đã đồng ý tạo repo, push và deploy miễn phí; repo git cục bộ đã có nhánh `main`, nhưng chưa đăng nhập được GitHub/hosting nên **chưa push, chưa deploy, chưa có URL công khai** |
+| 9 | GitHub repo + deploy công khai (miễn phí, tên miền mặc định) | ☑ đã duyệt — ✅ hoàn tất | Người dùng đã đồng ý tạo repo, push và deploy miễn phí; đã xác thực GitHub (`kimquan2005-a11y`), tạo repo công khai **https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io**, push `main`, deploy nhánh `gh-pages` qua GitHub Pages — website công khai **https://kimquan2005-a11y.github.io/** (HTTPS bắt buộc) |
 
 - **Trạng thái bắt buộc:** loading video (poster + preload metadata), empty (bộ lọc không có kết quả — có thông báo; preview brief chưa điền), error (validation form + thông báo lỗi cụ thể), 404, trạng thái sao chép thành công/thất bại.
 - **Backend/database/auth:** không cần thiết.
@@ -57,7 +57,7 @@
 - **Dev tooling:** Node 26.15.1; `@playwright/test` + `@axe-core/playwright` (kiểm thử E2E/a11y trên Chrome hệ thống), `lighthouse` (đo thật), `sharp` (tối ưu ảnh), `pptxgenjs` + `jspdf` (nguồn sinh bundle vendor). Tất cả devDependency, không gửi lên production.
 - **Thư viện xuất tệp:** PptxGenJS 4.0.1 (`pptxgen.bundle.js`, 450,1 KB) + jsPDF 4.2.1 (`jspdf.umd.min.js`, 410,3 KB) vendored trong `src/assets/vendor/`, nạp lazy khi bấm xuất, không gọi mạng.
 - **Dữ liệu:** nội dung tĩnh trong HTML; Brief Builder lưu nháp `localStorage` khóa `ags.brief.v1`; Xưởng thiết kế lưu dự án `localStorage` khóa `ags.studio.v1` trên máy người dùng.
-- **Hosting dự kiến:** Vercel / Cloudflare Pages / GitHub Pages (static, output `dist/`); chủ trương deploy miễn phí đã được duyệt, **chưa deploy** do chưa xác thực GitHub/hosting.
+- **Hosting đã dùng:** GitHub Pages (static, nhánh `gh-pages`, HTTPS bắt buộc, gzip + CDN) tại **https://kimquan2005-a11y.github.io/**; chi phí 0 ₫, tên miền mặc định. Build bản deploy với `SITE_URL=https://kimquan2005-a11y.github.io` sinh canonical/`og:url`/`og:image` tuyệt đối/`sitemap.xml`/`robots.txt`.
 - **Biến môi trường (chỉ tên biến):** `SITE_URL` (tùy chọn khi build để sinh canonical/sitemap; để trống nếu chưa có tên miền).
 - **Cấu trúc:** `src/{*.html,assets/{css,js,img,fonts,video}}` → `dist/`; `scripts/`; `tests/`; `docs/`.
 
@@ -76,8 +76,9 @@
 | Chưa có thông tin liên hệ/domain thật | Không thể gắn CTA gửi mail/canonical tuyệt đối | Không bịa; brief builder tự sao chép/tải tệp; canonical/sitemap sinh khi có `SITE_URL`; ghi rõ trong README/HANDOFF |
 | Nội dung mẫu dễ bị hiểu là khách hàng thật | Sai lệch niềm tin | Nhãn “Dự án mẫu · Thương hiệu hư cấu · Ảnh CC0” ở đầu gallery, từng modal và footer |
 | Font đã nén WOFF2 (21 tệp, 376.456 byte) | — (đã xử lý) | Preload 4 tệp chính, `font-display: swap`, subset theo `unicode-range`; kiểm tra render tiếng Việt qua ảnh chụp + test |
-| Lighthouse trên local server không nén | Điểm thấp hơn thực tế khi deploy; dao động giữa các lần đo | Ghi rõ điều kiện đo + số thật của lần chạy cuối; đo lại trên hosting thật sau khi deploy |
-| Chưa xác thực được GitHub/hosting | Chưa có URL công khai dù chủ trương deploy đã duyệt | Repo cục bộ sẵn sàng trên `main`; chờ người dùng đăng nhập GitHub; không tuyên bố đã deploy khi chưa có URL thật |
+| Lighthouse trên local server không nén | Điểm thấp hơn thực tế khi deploy; dao động giữa các lần đo | Đã đo lại trên hosting thật: Lighthouse production 10/10 lượt — desktop TB 100 (`index` 99), mobile TB 89 (`index` 90, `mau` 88, `quy-trinh` 96, `brief` 98, `studio` 73), A11y/BP/SEO 100 cả 10 lượt (`docs/evidence/lighthouse-production-summary.json`); ghi rõ số thật, không suy diễn |
+| Mobile Performance `studio.html` thấp (local 78 / production 73) | Trải nghiệm mobile yếu hơn nếu máy chậm | Ghi rõ số thật + điều tra trace (layout lần đầu + boot module/font/canvas trên CPU throttle 4×); chức năng vẫn hoạt động; hướng tối ưu sâu ghi ở `docs/optimization-report.md` mục 6, chưa làm để không đánh đổi chức năng |
+| Xác thực GitHub cần tài khoản người dùng | Không thể tự đăng nhập thay | Người dùng đã xác thực thiết bị qua `gh auth login --web`; token lưu OS keyring, không có secret trong repo |
 
 ## 8. Kế hoạch kiểm thử & tiêu chí nghiệm thu
 
@@ -94,9 +95,10 @@
 | R9 | Lighthouse mobile đạt ngưỡng mục tiêu (hoặc ghi rõ điểm thật + lý do) | `lighthouse` CLI trên server local | ⚠️ Đạt có điều kiện — Desktop **100 cả 5/5 trang** (A11y/BP/SEO 100, CLS 0,008–0,016). Mobile trung bình **92** (A11y/BP/SEO 100 cả 10 lượt); 4/5 trang Performance 92–100 (`index` 98, `mau` 100, `quy-trinh` 92, `brief` 94), riêng **`studio.html` 78** (< 90) do TBT 937 ms — chi phí layout lần đầu + nạp module/font/canvas trên CPU throttle 4× (khi máy ấm logic ứng dụng chỉ ~40,5 ms). Đã điều tra bằng trace, ghi rõ số thật + nguyên nhân trong `docs/optimization-report.md` |
 | R10 | Không có nút/chức năng giả; dữ liệu mẫu được dán nhãn | Rà soát + test nội dung | ✅ Đạt — A9 (không anchor chết/button thiếu type), A10 (nhãn trung thực dự án mẫu/hư cấu/CC0, không mailto/tel/placeholder), E13 (12/12 mẫu mở dialog có credit), E14 (5 nguồn CC0, link ngoài `noopener`), E15 (12/12 template có nhãn “Dự án mẫu”), F11 (ví dụ mẫu có nhãn hư cấu), J1 (3 dự án mẫu gắn nhãn “Dự án mẫu · Hư cấu” + ghi chú hư cấu/CC0) |
 | R11 | Build `dist/` chạy được, kiểm tra asset nội bộ | `npm run build` + preview + test trên `dist/` | ✅ Đạt — G1–G3: 74 tệp (9.864.816 byte), 0 lỗi liên kết, không canonical/sitemap khi thiếu `SITE_URL`, từ chối URL sai; toàn bộ test chạy trên `dist/` |
-| R12 | Ứng dụng Xưởng thiết kế: dự án, trình biên tập, xuất tệp thật, lưu trữ, lỗi | Playwright + đọc lại tệp xuất (PNG/PDF/PPTX) | ✅ Đạt — J1–J15 (15/15): tạo/đổi tên/nhân bản/xóa/lọc/lưu sau reload, 40 dự án tối đa, 4 theme, 5 bố cục slide, xuất PNG/PDF/PPTX thật đúng kích thước + PPTX native shapes/text/ghi chú không nhúng ảnh, localStorage hỏng/đầy/bị chặn, thư viện xuất lỗi tải có phục hồi, responsive; E2E #10–#14 |
+| R12 | Ứng dụng Xưởng thiết kế: dự án, trình biên tập, xuất tệp thật, lưu trữ, lỗi | Playwright + đọc lại tệp xuất (PNG/PDF/PPTX) | ✅ Đạt — J1–J15 (15/15): tạo/đổi tên/nhân bản/xóa/lọc/lưu sau reload, 40 dự án tối đa, 4 theme, 5 bố cục slide, xuất PNG/PDF/PPTX thật đúng kích thước + PPTX native shapes/text/ghi chú không nhúng ảnh, localStorage hỏng/đầy/bị chặn, thư viện xuất lỗi tải có phục hồi, responsive; E2E #10–#14; production: sửa poster + xuất PNG/PDF, slide PNG/PPTX đọc lại từ tệp tải về thật (`production-check.json`) |
+| R13 | GitHub repo công khai + deploy miễn phí tên miền mặc định | Kiểm tra URL công khai + Pages API | ✅ Đạt — repo https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io; site https://kimquan2005-a11y.github.io/ (GitHub Pages nhánh `gh-pages`, HTTPS bắt buộc, build `built` lúc `2026-12-20T11:23:13Z`); production check **45/45 đạt** (`production-check.json`, `executedAt 2026-12-20T11:25:05.325Z`); Lighthouse production 10/10 (`lighthouse-production-summary.json`, `executedAt 2026-12-20T11:27:58.179Z`) |
 
-> Ghi chú cập nhật 2026-12-19 (lần cuối): các trạng thái lấy từ bằng chứng thật trong `docs/evidence/` (`test-results.json` **91/91**, `e2e-results.json` **14/14**, `a11y-results.json` **38 lượt 0 vi phạm / 1.632 pass**, `lighthouse-summary.json` **10/10 lượt** — mobile Perf TB 92, desktop 100, `npm-audit-summary.json` **0 lỗ hổng** / 152 dependency dev) — số liệu chi tiết và timestamp trong `README.md`, `docs/test-report.md`, `HANDOFF.md`. **Chưa deploy, chưa có remote GitHub/URL công khai**: chủ trương deploy miễn phí đã được người dùng duyệt, repo git cục bộ sẵn sàng trên `main`, đang `BLOCKED` ở bước đăng nhập GitHub.
+> Ghi chú cập nhật 2026-12-20 (lần cuối): các trạng thái lấy từ bằng chứng thật trong `docs/evidence/` (`test-results.json` **91/91**, `e2e-results.json` **14/14**, `a11y-results.json` **38 lượt 0 vi phạm / 1.632 pass**, `lighthouse-summary.json` 10/10 local — mobile Perf TB 92, desktop 100, `npm-audit-summary.json` **0 lỗ hổng** / 152 dependency dev, `production-check.json` **45/45**, `lighthouse-production-summary.json` 10/10 — mobile TB 89, desktop TB 100, A11y/BP/SEO 100) — số liệu chi tiết và timestamp trong `README.md`, `docs/test-report.md`, `docs/optimization-report.md`, `HANDOFF.md`. **Đã deploy công khai** tại https://kimquan2005-a11y.github.io/ (repo https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io); mobile Performance `studio.html` còn thấp (local 78 / production 73) đã ghi rõ nguyên nhân và hướng xử lý.
 
 ## 9. Phương án thiết kế đã trình (Bước 4)
 
@@ -112,4 +114,4 @@
 | Quyết định | `APPROVED` — người dùng yêu cầu “làm xong thì xây web luôn nhé ko cần tôi duyệt” |
 | Phạm vi được duyệt (tóm tắt) | Website tĩnh giới thiệu AI Graphic Studio 5 trang nội dung + 404, dùng dữ liệu/ảnh mẫu thật có dán nhãn, Brief Builder client-side; **bổ sung sau (người dùng yêu cầu trực tiếp)**: ứng dụng Xưởng thiết kế client-side (poster, infographic, bài trình bày, xuất PNG/PDF/PPTX thật) |
 | Điều kiện kèm theo | Không bịa liên hệ/khách hàng/số liệu; không sửa dự án cũ; chỉ báo cáo kết quả đã chạy thật |
-| Bổ sung phê duyệt deploy | Người dùng đã đồng ý tạo repo GitHub, commit/push và deploy miễn phí lên nền tảng hosting với tên miền mặc định (chi phí 0 ₫). Trạng thái: repo cục bộ sẵn sàng, **đang chờ đăng nhập GitHub/hosting** (`BLOCKED`) |
+| Bổ sung phê duyệt deploy | Người dùng đã đồng ý tạo repo GitHub, commit/push và deploy miễn phí lên nền tảng hosting với tên miền mặc định (chi phí 0 ₫). Trạng thái: **đã hoàn tất** — repo công khai `kimquan2005-a11y/kimquan2005-a11y.github.io`, website https://kimquan2005-a11y.github.io/ (GitHub Pages `gh-pages`, HTTPS bắt buộc), đã kiểm tra production 45/45 và Lighthouse production 10/10 |

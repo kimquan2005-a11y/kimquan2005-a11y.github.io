@@ -1,0 +1,266 @@
+{
+  "suite": "Lighthouse production (GitHub Pages)",
+  "executedAt": "2026-12-20T11:27:58.179Z",
+  "baseUrl": "https://kimquan2005-a11y.github.io",
+  "note": "Đo thật trên URL công khai GitHub Pages (gzip, CDN Fastly, HTTPS); Chrome headless. Dùng để đối chiếu với số liệu localhost.",
+  "durationMs": 126649,
+  "totalRuns": 10,
+  "okRuns": 10,
+  "failedRuns": 0,
+  "averages": {
+    "mobile": {
+      "performance": 89,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  },
+  "runs": [
+    {
+      "page": "index",
+      "preset": "mobile",
+      "url": "https://kimquan2005-a11y.github.io/",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 987,
+        "lcpMs": 987,
+        "tbtMs": 418,
+        "cls": 0,
+        "speedIndexMs": 1677,
+        "ttfbMs": 50
+      },
+      "outputPath": "docs/evidence/lighthouse-production/index-mobile.json",
+      "durationMs": 14447
+    },
+    {
+      "page": "mau",
+      "preset": "mobile",
+      "url": "https://kimquan2005-a11y.github.io/mau.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/mau.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 88,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 991,
+        "lcpMs": 991,
+        "tbtMs": 466,
+        "cls": 0,
+        "speedIndexMs": 1614,
+        "ttfbMs": 56
+      },
+      "outputPath": "docs/evidence/lighthouse-production/mau-mobile.json",
+      "durationMs": 12256
+    },
+    {
+      "page": "quy-trinh",
+      "preset": "mobile",
+      "url": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1612,
+        "lcpMs": 1612,
+        "tbtMs": 192,
+        "cls": 0,
+        "speedIndexMs": 2431,
+        "ttfbMs": 297
+      },
+      "outputPath": "docs/evidence/lighthouse-production/quy-trinh-mobile.json",
+      "durationMs": 14057
+    },
+    {
+      "page": "brief",
+      "preset": "mobile",
+      "url": "https://kimquan2005-a11y.github.io/brief.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/brief.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1291,
+        "lcpMs": 1291,
+        "tbtMs": 152,
+        "cls": 0,
+        "speedIndexMs": 1978,
+        "ttfbMs": 317
+      },
+      "outputPath": "docs/evidence/lighthouse-production/brief-mobile.json",
+      "durationMs": 11127
+    },
+    {
+      "page": "studio",
+      "preset": "mobile",
+      "url": "https://kimquan2005-a11y.github.io/studio.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/studio.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 73,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1373,
+        "lcpMs": 1373,
+        "tbtMs": 1620,
+        "cls": 0,
+        "speedIndexMs": 2621,
+        "ttfbMs": 299
+      },
+      "outputPath": "docs/evidence/lighthouse-production/studio-mobile.json",
+      "durationMs": 13838
+    },
+    {
+      "page": "index",
+      "preset": "desktop",
+      "url": "https://kimquan2005-a11y.github.io/",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 611,
+        "lcpMs": 611,
+        "tbtMs": 0,
+        "cls": 0.008,
+        "speedIndexMs": 1039,
+        "ttfbMs": 288
+      },
+      "outputPath": "docs/evidence/lighthouse-production/index-desktop.json",
+      "durationMs": 13347
+    },
+    {
+      "page": "mau",
+      "preset": "desktop",
+      "url": "https://kimquan2005-a11y.github.io/mau.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/mau.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 441,
+        "lcpMs": 441,
+        "tbtMs": 11,
+        "cls": 0.016,
+        "speedIndexMs": 828,
+        "ttfbMs": 317
+      },
+      "outputPath": "docs/evidence/lighthouse-production/mau-desktop.json",
+      "durationMs": 11877
+    },
+    {
+      "page": "quy-trinh",
+      "preset": "desktop",
+      "url": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 411,
+        "lcpMs": 411,
+        "tbtMs": 0,
+        "cls": 0.015,
+        "speedIndexMs": 828,
+        "ttfbMs": 300
+      },
+      "outputPath": "docs/evidence/lighthouse-production/quy-trinh-desktop.json",
+      "durationMs": 12096
+    },
+    {
+      "page": "brief",
+      "preset": "desktop",
+      "url": "https://kimquan2005-a11y.github.io/brief.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/brief.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 348,
+        "lcpMs": 348,
+        "tbtMs": 8,
+        "cls": 0.013,
+        "speedIndexMs": 717,
+        "ttfbMs": 288
+      },
+      "outputPath": "docs/evidence/lighthouse-production/brief-desktop.json",
+      "durationMs": 11217
+    },
+    {
+      "page": "studio",
+      "preset": "desktop",
+      "url": "https://kimquan2005-a11y.github.io/studio.html",
+      "fetchedUrl": "https://kimquan2005-a11y.github.io/studio.html",
+      "lighthouseVersion": "13.9.1",
+      "runtimeError": null,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 364,
+        "lcpMs": 364,
+        "tbtMs": 76,
+        "cls": 0.009,
+        "speedIndexMs": 913,
+        "ttfbMs": 287
+      },
+      "outputPath": "docs/evidence/lighthouse-production/studio-desktop.json",
+      "durationMs": 12380
+    }
+  ]
+}

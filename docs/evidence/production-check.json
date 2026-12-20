@@ -1,0 +1,352 @@
+{
+  "base": "https://kimquan2005-a11y.github.io",
+  "executedAt": "2026-12-20T11:25:05.325Z",
+  "checks": {
+    "page:index:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:index:meta": {
+      "ok": true,
+      "detail": {
+        "title": "AI Graphic Studio — Thiết kế & trình bày, xuất tệp thật",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/",
+        "ogUrl": "https://kimquan2005-a11y.github.io/",
+        "fonts": "loaded",
+        "desc": 178
+      }
+    },
+    "page:index:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/",
+        "ogUrl": "https://kimquan2005-a11y.github.io/",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/"
+      }
+    },
+    "page:index:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:index:console": {
+      "ok": true,
+      "detail": []
+    },
+    "page:mau:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:mau:meta": {
+      "ok": true,
+      "detail": {
+        "title": "Hồ sơ mẫu Trà Mây — 12 mẫu thật có kiểm chứng | AI Graphic Studio",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/mau.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/mau.html",
+        "fonts": "loaded",
+        "desc": 194
+      }
+    },
+    "page:mau:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/mau.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/mau.html",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/mau.html"
+      }
+    },
+    "page:mau:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:mau:console": {
+      "ok": true,
+      "detail": []
+    },
+    "page:quy-trinh:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:quy-trinh:meta": {
+      "ok": true,
+      "detail": {
+        "title": "Quy trình & kiểm chứng — 6 chặng, 48 kiểm tra thật | AI Graphic Studio",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+        "fonts": "loaded",
+        "desc": 189
+      }
+    },
+    "page:quy-trinh:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/quy-trinh.html"
+      }
+    },
+    "page:quy-trinh:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:quy-trinh:console": {
+      "ok": true,
+      "detail": []
+    },
+    "page:brief:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:brief:meta": {
+      "ok": true,
+      "detail": {
+        "title": "Lập brief dự án — công cụ 5 mục, chạy trong trình duyệt | AI Graphic Studio",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/brief.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/brief.html",
+        "fonts": "loaded",
+        "desc": 175
+      }
+    },
+    "page:brief:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/brief.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/brief.html",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/brief.html"
+      }
+    },
+    "page:brief:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:brief:console": {
+      "ok": true,
+      "detail": []
+    },
+    "page:studio:status": {
+      "ok": true,
+      "detail": 200
+    },
+    "page:studio:meta": {
+      "ok": true,
+      "detail": {
+        "title": "Xưởng thiết kế trong trình duyệt — AI Graphic Studio",
+        "h1": 1,
+        "overflow": 0,
+        "canon": "https://kimquan2005-a11y.github.io/studio.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/studio.html",
+        "fonts": "loaded",
+        "desc": 219
+      }
+    },
+    "page:studio:canonical": {
+      "ok": true,
+      "detail": {
+        "canon": "https://kimquan2005-a11y.github.io/studio.html",
+        "ogUrl": "https://kimquan2005-a11y.github.io/studio.html",
+        "expectedCanon": "https://kimquan2005-a11y.github.io/studio.html"
+      }
+    },
+    "page:studio:overflow": {
+      "ok": true,
+      "detail": 0
+    },
+    "page:studio:console": {
+      "ok": true,
+      "detail": []
+    },
+    "404:status": {
+      "ok": true,
+      "detail": 404
+    },
+    "404:escapes": {
+      "ok": true,
+      "detail": 3
+    },
+    "sitemap": {
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "locs": [
+          "https://kimquan2005-a11y.github.io/",
+          "https://kimquan2005-a11y.github.io/studio.html",
+          "https://kimquan2005-a11y.github.io/mau.html",
+          "https://kimquan2005-a11y.github.io/quy-trinh.html",
+          "https://kimquan2005-a11y.github.io/brief.html"
+        ]
+      }
+    },
+    "robots": {
+      "ok": true,
+      "detail": "User-agent: *\nAllow: /\nSitemap: https://kimquan2005-a11y.github.io/sitemap.xml"
+    },
+    "og-cover": {
+      "ok": true,
+      "detail": 200
+    },
+    "video-range": {
+      "ok": true,
+      "detail": 206
+    },
+    "studio:cards": {
+      "ok": true,
+      "detail": 3
+    },
+    "studio:poster-png": {
+      "ok": true,
+      "detail": {
+        "name": "tra-may-poster-ra-mat-poster.png",
+        "bytes": 209311,
+        "dims": [
+          1080,
+          1350
+        ]
+      }
+    },
+    "studio:poster-pdf": {
+      "ok": true,
+      "detail": {
+        "name": "tra-may-poster-ra-mat.pdf",
+        "bytes": 157394
+      }
+    },
+    "studio:slides-no-null": {
+      "ok": true,
+      "detail": "Slide (5/8)Chọn slide để sửa nội dung; dùng nút mũi tên để đổi thứ tự.Slide 01BìaSương núi,Slide 02Nội dung chínhBa điều"
+    },
+    "studio:slides-count": {
+      "ok": true,
+      "detail": 5
+    },
+    "studio:slide-png": {
+      "ok": true,
+      "detail": {
+        "name": "tra-may-bai-trinh-bay-5-slide-slide-01.png",
+        "bytes": 200711
+      }
+    },
+    "studio:slides-pptx": {
+      "ok": true,
+      "detail": {
+        "name": "tra-may-bai-trinh-bay-5-slide.pptx",
+        "bytes": 117462,
+        "entries": 55,
+        "mediaFiles": []
+      }
+    },
+    "studio:console": {
+      "ok": true,
+      "detail": []
+    },
+    "brief:example-preview": {
+      "ok": true,
+      "detail": "Brief dự án · AI Graphic StudioTrà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)Thông tin dự ánThương hiệu: Trà Mây (thương hiệu hư cấu) Loại dự "
+    },
+    "brief:txt": {
+      "ok": true,
+      "detail": {
+        "name": "brief-tra-may-ra-mat-bo-suu-tap-2026-vi-du-mau-20261220.txt",
+        "bytes": 1608
+      }
+    },
+    "brief:console": {
+      "ok": true,
+      "detail": []
+    },
+    "mobile390:index:overflow": {
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    "mobile390:studio:overflow": {
+      "ok": true,
+      "detail": {
+        "overflow": 0,
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    "mobile390:console": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "errors": [],
+  "pages": {
+    "index": {
+      "status": 200,
+      "title": "AI Graphic Studio — Thiết kế & trình bày, xuất tệp thật",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/",
+      "ogUrl": "https://kimquan2005-a11y.github.io/",
+      "fonts": "loaded",
+      "desc": 178,
+      "errors": []
+    },
+    "mau": {
+      "status": 200,
+      "title": "Hồ sơ mẫu Trà Mây — 12 mẫu thật có kiểm chứng | AI Graphic Studio",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/mau.html",
+      "ogUrl": "https://kimquan2005-a11y.github.io/mau.html",
+      "fonts": "loaded",
+      "desc": 194,
+      "errors": []
+    },
+    "quy-trinh": {
+      "status": 200,
+      "title": "Quy trình & kiểm chứng — 6 chặng, 48 kiểm tra thật | AI Graphic Studio",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "ogUrl": "https://kimquan2005-a11y.github.io/quy-trinh.html",
+      "fonts": "loaded",
+      "desc": 189,
+      "errors": []
+    },
+    "brief": {
+      "status": 200,
+      "title": "Lập brief dự án — công cụ 5 mục, chạy trong trình duyệt | AI Graphic Studio",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/brief.html",
+      "ogUrl": "https://kimquan2005-a11y.github.io/brief.html",
+      "fonts": "loaded",
+      "desc": 175,
+      "errors": []
+    },
+    "studio": {
+      "status": 200,
+      "title": "Xưởng thiết kế trong trình duyệt — AI Graphic Studio",
+      "h1": 1,
+      "overflow": 0,
+      "canon": "https://kimquan2005-a11y.github.io/studio.html",
+      "ogUrl": "https://kimquan2005-a11y.github.io/studio.html",
+      "fonts": "loaded",
+      "desc": 219,
+      "errors": []
+    }
+  },
+  "errors404": 2,
+  "headers": {
+    "encoding": "gzip",
+    "cache": "max-age=600",
+    "server": "GitHub.com"
+  },
+  "studioErrors": [],
+  "passed": 45,
+  "total": 45,
+  "failed": 0
+}

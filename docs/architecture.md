@@ -146,14 +146,17 @@ projects/ai-graphic-studio/
 ## 6. Triển khai & rollback
 
 - **Build:** `npm ci && npm run build` → thư mục `dist/` (74 tệp, 9.864.816 byte khi không đặt `SITE_URL`).
-- **Trạng thái hiện tại:** repo git đã khởi tạo cục bộ trên nhánh `main`; **chưa có remote/commit push, chưa deploy** vì chưa hoàn tất đăng nhập GitHub/hosting. Người dùng đã duyệt chủ trương deploy miễn phí với tên miền mặc định — xem `HANDOFF.md`.
-- **Vercel/Cloudflare Pages:** build command `npm run build`, output `dist`; đặt `SITE_URL` để sinh canonical/sitemap.
-- **GitHub Pages:** project page dưới thư mục con sẽ cần xử lý base path (đặc biệt `dist/404.html` đang dùng đường dẫn gốc `/...`); ưu tiên nền tảng phục vụ ở gốc tên miền hoặc cấu hình base cẩn thận.
-- **Rollback:** hosting tĩnh giữ lịch sử deployment; promote bản trước hoặc trỏ lại commit ổn định.
+- **Trạng thái hiện tại (2026-12-20):** repo công khai `https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io` — nhánh `main` chứa source + tài liệu + bằng chứng; nhánh `gh-pages` chứa bản build tĩnh của `dist/` (build với `SITE_URL=https://kimquan2005-a11y.github.io`, kèm `.nojekyll`) và đang được **GitHub Pages** phục vụ tại **https://kimquan2005-a11y.github.io/** (HTTPS bắt buộc, gzip + CDN, `Cache-Control: max-age=600`). Không có `dist/`/`node_modules/` trên `main`. Chi tiết lệnh deploy/rollback: `HANDOFF.md` mục 8.
+- **Build bản deploy:** `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` → `dist/` có `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` 5 URL, `robots.txt` dòng `Sitemap:` (77 tệp trong worktree `gh-pages` gồm `sitemap.xml`, `.nojekyll`).
+- **GitHub Pages:** dùng repo `<tài-khoản>.github.io` phục vụ ở gốc tên miền nên đường dẫn gốc `/...` trong `dist/404.html` hoạt động không cần base path; nếu chuyển sang project page dưới thư mục con phải xử lý base path trước.
+- **Cloudflare Pages / Vercel (phương án thay thế):** build command `npm run build`, output `dist`; đặt `SITE_URL` để sinh canonical/sitemap; cho phép CSP/cache header tùy chỉnh.
+- **Rollback:** nhánh `gh-pages` giữ lịch sử commit — push lại commit tốt trước đó (hoặc `revert`) để GitHub Pages build lại; lịch sử `main` giữ nguyên.
+- **Kiểm chứng sau deploy:** `docs/evidence/production-check.json` (45/45 đạt) và `docs/evidence/lighthouse-production-summary.json` (10/10 lượt: desktop TB 100, mobile TB 89, A11y/BP/SEO 100).
 
 ## 7. Rủi ro còn lại
 
-- Chưa có URL công khai/domain thật → canonical/OG URL tuyệt đối/sitemap chưa sinh trong bản bàn giao; Lighthouse mới đo localhost.
+- **Đã giải quyết bằng deploy:** URL công khai/domain thật (GitHub Pages `https://kimquan2005-a11y.github.io`) — bản deploy đã build với `SITE_URL` nên có canonical/OG URL tuyệt đối/sitemap; Lighthouse đã đo cả local lẫn production.
+- Chưa có CSP tùy chỉnh/cache dài hạn trên GitHub Pages (giới hạn nền tảng; cần Cloudflare Pages/Vercel nếu muốn).
 - Chưa có thông tin liên hệ thật → không có form gửi đi; CTA dừng ở bước tạo brief để người dùng tự gửi.
 - Xưởng thiết kế: PDF là raster JPEG; PPTX chưa mở thử trong phần mềm văn phòng; dữ liệu không đồng bộ thiết bị; giới hạn 40 dự án; TBT mobile còn cao (xem optimization-report).
 - Chỉ kiểm chứng trên Chrome 159 / Windows 11; chưa test Firefox/Safari/Edge thật.
