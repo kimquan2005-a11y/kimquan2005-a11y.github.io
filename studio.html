@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Xưởng thiết kế trong trình duyệt — AI Graphic Studio</title>
-  <meta name="description" content="Xưởng thiết kế AI Graphic Studio chạy ngay trong trình duyệt: dựng poster, infographic và bài trình bày, xem trước theo thời gian thực và xuất PNG, PDF, PPTX thật. Dự án lưu trong máy bạn, không tài khoản, không upload.">
+  <meta name="description" content="Xưởng thiết kế AI Graphic Studio chạy ngay trong trình duyệt: dựng poster, infographic và bài trình bày, xem trước theo thời gian thực và xuất PNG, PDF, PPTX thật. Dự án lưu trong máy bạn, không cần tài khoản; chỉ đưa tệp lên Kho công khai khi bạn chủ động kết nối GitHub.">
   <meta name="theme-color" content="#F3EEE4">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="vi_VN">
@@ -56,7 +56,7 @@
             "name": "Dự án trong xưởng thiết kế được lưu ở đâu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Dự án được lưu trong localStorage ngay trên trình duyệt của bạn (khóa ags.studio.v1). Không có tài khoản, không backend, không upload. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, dự án sẽ không còn — hãy xuất PNG, PDF hoặc PPTX để giữ bản."
+              "text": "Dự án được lưu trong localStorage ngay trên trình duyệt của bạn (khóa ags.studio.v1). Không có tài khoản, không backend, không tự động tải lên. Tệp chỉ rời máy khi bạn chủ động bấm “Đưa lên kho (công khai)” sau khi tự kết nối GitHub bằng token riêng — mọi tệp trong kho là công khai. Nếu xóa dữ liệu trình duyệt hoặc đổi thiết bị, dự án trong xưởng sẽ không còn — hãy xuất PNG, PDF hoặc PPTX để giữ bản."
             }
           },
           {
@@ -107,6 +107,7 @@
         <ul class="nav-list">
           <li><a class="nav-link" href="index.html">Trang chủ</a></li>
           <li><a class="nav-link" href="studio.html" aria-current="page">Xưởng thiết kế</a></li>
+          <li><a class="nav-link" href="kho.html">Kho sản phẩm</a></li>
           <li><a class="nav-link" href="mau.html">Hồ sơ mẫu</a></li>
           <li><a class="nav-link" href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
           <li><a class="nav-link" href="brief.html">Lập brief</a></li>
@@ -125,7 +126,7 @@
         <div class="studio-hero-copy">
           <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Xưởng thiết kế trong trình duyệt</p>
           <h1 class="studio-title" id="studio-title">Thiết kế ngay.<br><em>Xuất tệp thật.</em></h1>
-          <p class="lead studio-lead">Chọn một dự án mẫu hoặc bắt đầu từ trang trắng: dựng poster, infographic và bài trình bày, xem trước theo từng nét chữ rồi tải về PNG, PDF hoặc PPTX. Mọi thứ chạy trong trình duyệt của bạn — không tài khoản, không upload.</p>
+          <p class="lead studio-lead">Chọn một dự án mẫu hoặc bắt đầu từ trang trắng: dựng poster, infographic và bài trình bày, xem trước theo từng nét chữ rồi tải về PNG, PDF hoặc PPTX. Mọi thứ chạy trong trình duyệt của bạn — không cần tài khoản; tệp chỉ lên <a href="kho.html">Kho sản phẩm</a> công khai khi bạn chủ động bấm “Đưa lên kho”.</p>
         </div>
         <ul class="studio-facts" aria-label="Điều cần biết trước khi dùng xưởng">
           <li>
@@ -229,6 +230,21 @@
             </div>
             <p class="export-status" id="export-status" role="status" aria-live="polite"></p>
 
+            <section class="kho-panel" id="kho-panel" aria-labelledby="kho-panel-title">
+              <div class="kho-panel-head">
+                <div class="kho-panel-copy">
+                  <h2 class="label kho-panel-title" id="kho-panel-title">Kho sản phẩm</h2>
+                  <p class="kho-panel-state" id="kho-panel-state">Chưa kết nối GitHub — xuất tệp về máy vẫn dùng bình thường.</p>
+                </div>
+                <div class="kho-panel-actions">
+                  <button class="btn btn-outline btn-sm" id="kho-connect-btn" type="button">Kết nối kho…</button>
+                  <button class="btn btn-primary btn-sm" id="kho-upload-btn" type="button" disabled>Đưa lên kho (công khai)</button>
+                </div>
+              </div>
+              <p class="kho-panel-hint" id="kho-upload-hint">Xuất một tệp trước, rồi bấm “Đưa lên kho (công khai)” để lưu chính tệp đó cùng ảnh xem trước lên GitHub Pages — tải được từ điện thoại hay máy tính. Không tự động tải lên; mọi tệp trong kho là công khai.</p>
+              <p class="export-status kho-upload-status" id="kho-upload-status" role="status" aria-live="polite"></p>
+            </section>
+
             <div class="editor-grid">
               <div class="editor-panel" id="editor-panel"></div>
               <div class="editor-preview">
@@ -270,6 +286,7 @@
             <ul>
               <li><a href="index.html">Trang chủ</a></li>
               <li><a href="studio.html">Xưởng thiết kế</a></li>
+              <li><a href="kho.html">Kho sản phẩm</a></li>
               <li><a href="mau.html">Hồ sơ mẫu</a></li>
               <li><a href="quy-trinh.html">Quy trình &amp; kiểm chứng</a></li>
               <li><a href="brief.html">Lập brief dự án</a></li>
@@ -296,6 +313,40 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="kho-dialog" id="kho-dialog" aria-labelledby="kho-dialog-title" aria-describedby="kho-dialog-lead">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="kho-dialog-close" type="button" aria-label="Đóng hộp thoại kết nối kho">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="kho-dialog-body">
+        <p class="label">Kho sản phẩm · GitHub Pages</p>
+        <h2 class="kho-dialog-title" id="kho-dialog-title">Kết nối GitHub để đưa tệp lên kho</h2>
+        <p class="kho-dialog-lead" id="kho-dialog-lead">Kho là thư mục công khai trong repo <code>kimquan2005-a11y/kimquan2005-a11y.github.io</code>. Bạn cấp một personal access token fine-grained vừa đủ quyền ghi nội dung repo này; token chỉ nằm trong trình duyệt của bạn, không đi vào mã nguồn hay repo.</p>
+        <ol class="kho-dialog-steps">
+          <li>Mở <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer">GitHub → Settings → Developer settings → Fine-grained tokens<span class="sr-only"> (mở tab mới)</span> ↗</a> rồi bấm <strong>Generate new token</strong>.</li>
+          <li><strong>Repository access:</strong> chọn <em>Only select repositories</em> → <code>kimquan2005-a11y/kimquan2005-a11y.github.io</code>.</li>
+          <li><strong>Permissions → Repository permissions → Contents: Read and write</strong>. Không cần thêm quyền nào khác.</li>
+          <li>Tạo token, sao chép chuỗi bắt đầu bằng <code>github_pat_</code> rồi dán vào ô dưới đây.</li>
+        </ol>
+        <form class="kho-token-form" id="kho-token-form" novalidate>
+          <label class="kho-field-label" for="kho-token-input">Personal access token (fine-grained)</label>
+          <div class="kho-token-row">
+            <input class="kho-token-input" id="kho-token-input" name="kho-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="kho-token-help kho-token-status" placeholder="github_pat_…">
+            <button class="btn btn-outline btn-sm" id="kho-token-reveal" type="button" aria-pressed="false" aria-label="Hiện token">Hiện</button>
+          </div>
+          <p class="kho-token-help" id="kho-token-help">Token chỉ được lưu trong <code>localStorage</code> của trình duyệt này (khóa <code>ags.kho.token.v1</code>) sau khi GitHub xác nhận quyền ghi. Không dùng chung máy với người lạ; thu hồi token bất cứ lúc nào trong GitHub → Settings → Developer settings.</p>
+          <p class="export-status kho-token-status" id="kho-token-status" role="status" aria-live="polite"></p>
+          <div class="kho-dialog-actions">
+            <button class="btn btn-primary btn-sm" id="kho-token-save" type="submit">Kiểm tra &amp; lưu token</button>
+            <button class="btn btn-outline btn-sm" id="kho-token-clear" type="button" hidden>Ngắt kết nối</button>
+            <button class="btn btn-quiet btn-sm" id="kho-token-cancel" type="button">Đóng</button>
+          </div>
+        </form>
+        <p class="kho-dialog-note">Không muốn cấp token? Bạn vẫn xuất tệp về máy bình thường. Muốn đưa tệp lên kho mà không kết nối, nhờ người quản trị repo thêm tệp vào <code>kho/files/</code> và cập nhật <code>kho/manifest.json</code> — xem <a href="kho.html">Kho sản phẩm</a>.</p>
+      </div>
+    </div>
+  </dialog>
 
   <script type="module" src="assets/js/studio/app.js"></script>
 </body>

@@ -59,7 +59,7 @@ export function buildProjectCard(project) {
 
   const thumb = h(
     'div',
-    { class: 'project-thumb' },
+    { class: 'project-thumb', dataset: { type: project.type } },
     h('canvas', { class: 'project-thumb-canvas', attrs: { 'aria-hidden': 'true' } }),
     h('span', { class: 'project-format label', text: `${meta.label} · ${meta.ratio}` })
   );
