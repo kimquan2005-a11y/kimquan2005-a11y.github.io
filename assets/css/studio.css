@@ -114,6 +114,14 @@ body.studio-page {
   padding-block: clamp(1.6rem, 3.2vw, 2.75rem) clamp(3.5rem, 6vw, 6rem);
 }
 
+/* Khi JS chưa dựng xong bàn làm việc, ẩn khung (vẫn giữ chỗ bằng min-height để thanh cuộn và
+   footer không nhảy). Lưu ý: nếu chỉ ẩn bằng display:none, footer/hero đổi vị trí khi mount
+   và thanh cuộn xuất hiện, CLS còn tệ hơn (đã thử). Không có lớp .js (JS tắt) thì khung vẫn
+   hiện để thông báo <noscript> đọc được. */
+html.js:not([data-studio-mounted]) .studio-shell {
+  visibility: hidden;
+}
+
 .studio-app {
   display: block;
 }
@@ -316,7 +324,7 @@ body.studio-page {
   border: 1px solid var(--studio-line-strong);
   border-radius: 2px;
   font-size: 0.86rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.2;
   color: var(--ink-2);
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease),
@@ -1091,7 +1099,7 @@ select.studio-input {
 .studio-list-title {
   margin: 0;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   color: var(--ink);
 }

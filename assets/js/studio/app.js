@@ -1392,10 +1392,13 @@ async function boot() {
     document.documentElement.dataset.studioReady = '1';
   };
   renderDashboard({ onThumbsReady: markReady });
+  // Bàn làm việc đã dựng xong nội dung: hiện .studio-shell (xem ghi chú CLS trong studio.css).
+  document.documentElement.dataset.studioMounted = '1';
 }
 
 boot().catch((error) => {
   console.error('[studio] Không khởi động được xưởng thiết kế:', error);
+  document.documentElement.dataset.studioMounted = '1';
   const fallback = document.getElementById('app-fallback');
   if (fallback) {
     fallback.hidden = false;
