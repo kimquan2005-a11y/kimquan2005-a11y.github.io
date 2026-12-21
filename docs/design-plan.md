@@ -41,11 +41,11 @@ Màu ngữ nghĩa trạng thái: thành công `#1F6B4A` (trên `#FBF8F1`), cản
 | H2 | Playfair Display | `clamp(2rem, 4.2vw, 3.5rem)` / 1.08 |
 | H3 | Be Vietnam Pro SemiBold | `clamp(1.15rem, 1.6vw, 1.35rem)` / 1.3 |
 | Body | Be Vietnam Pro Regular | 1rem–1.125rem / 1.65–1.75; measure 58–68ch |
-| Lead | Be Vietnam Pro Light/Regular | `clamp(1.05rem, 1.5vw, 1.25rem)` / 1.6 |
+| Lead | Be Vietnam Pro Regular | `clamp(1.05rem, 1.5vw, 1.25rem)` / 1.6 |
 | Label kỹ thuật | `ui-monospace, "Cascadia Mono", Consolas, monospace` | 0.6875–0.75rem, uppercase, letter-spacing 0.12em |
 | Nút | Be Vietnam Pro SemiBold | 0.9375rem / 1.2 |
 
-- Font self-host: Be Vietnam Pro (400/500/600/700/italic), Playfair Display variable + italic (OFL 1.1). `font-display: swap`. Bản web dùng **21 tệp WOFF2** (subset latin / latin-ext / vietnamese, tổng 376.456 byte) + 2 giấy phép OFL trong `src/assets/fonts/`.
+- Font self-host: Be Vietnam Pro **400/600 normal**, Playfair Display variable normal + italic (OFL 1.1). `font-display: swap`. Bản web dùng **12 tệp WOFF2** (subset latin / latin-ext / vietnamese, tổng **233.980 byte**) + 2 giấy phép OFL trong `src/assets/fonts/`; đã bỏ 9 tệp không dùng (500/700/italic của Be Vietnam Pro; trước tối ưu 21 tệp / 376.456 byte; −142.476 byte).
 - Preload: 4 tệp chính (Be Vietnam Pro 400 vietnamese + latin, Playfair Display variable vietnamese + latin) — các subset khác tải theo `unicode-range` khi cần.
 - Không dùng ALL CAPS cho câu dài; label ngắn ≤ 60 ký tự.
 

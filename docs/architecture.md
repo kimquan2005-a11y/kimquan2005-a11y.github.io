@@ -26,14 +26,18 @@ projects/ai-graphic-studio/
 │  ├─ optimization-report.md      # Lighthouse/a11y/SEO/security thật
 │  ├─ design-review.md            # rà soát thiết kế, tương phản, responsive
 │  ├─ security-review.md          # mô hình mối đe dọa, XSS, quyền riêng tư, dependency
-│  └─ evidence/                   # test/e2e/a11y/lighthouse/npm-audit JSON + ảnh chụp
+│  ├─ pptx-tools.md               # validator cấu trúc PPTX + hậu xử lý animation OOXML (zero-dependency)
+│  └─ evidence/                   # test/e2e/a11y/lighthouse/npm-audit/pptx JSON + log + ảnh chụp
 ├─ scripts/
 │  ├─ build.mjs                   # src → dist, kiểm tra asset/link nội bộ, canonical/sitemap khi có SITE_URL
 │  ├─ serve.mjs                   # static server zero-dependency (dev/preview)
-│  ├─ lighthouse.mjs              # đo 5 trang × mobile/desktop, ghi evidence
+│  ├─ lighthouse.mjs              # đo 6 trang × mobile/desktop, ghi evidence
 │  ├─ capture-evidence.mjs        # chụp 26 ảnh nền bằng chứng bằng Playwright (gồm trang kho)
 │  ├─ optimize-images.mjs         # tạo WebP từ đầu ra thật của AI-GRAPHIC-STUDIO
-│  └─ make-og.mjs, og-template.html # render og-cover.jpg 1200×630
+│  ├─ make-og.mjs, og-template.html # render og-cover.jpg 1200×630
+│  ├─ validate-pptx.mjs           # CLI kiểm tra ZIP/OPC/XML/animation của tệp .pptx
+│  ├─ pptx-animation-postprocess.mjs # CLI extract / patch / inspect animation OOXML
+│  └─ lib/{ooxml,pptx-animations,pptx-validate}.mjs # ZIP+XML parser, catalog effect, validator (Node built-in)
 ├─ src/
 │  ├─ index.html                  # Trang chủ
 │  ├─ mau.html                    # Hồ sơ mẫu + bộ lọc + dialog + video lazy
@@ -57,16 +61,17 @@ projects/ai-graphic-studio/
 │     ├─ js/kho.js                # đọc kho/manifest.json, vẽ thẻ bằng DOM API, lọc, lỗi + thử lại
 │     ├─ js/studio/               # app.js, store.js, schema.js, scenes.js, render.js, views.js, exporters.js, kho.js
 │     ├─ vendor/                  # pptxgen.bundle.js (4.0.1), jspdf.umd.min.js (4.2.1) — nạp lazy
-│     ├─ fonts/                   # 21 WOFF2 OFL (376.456 byte) + 2 giấy phép
+│     ├─ fonts/                   # 12 WOFF2 OFL (233.980 byte) + 2 giấy phép (bỏ 9 tệp / 142.476 byte không dùng)
 │     ├─ img/                     # 23 WebP + og-cover.jpg + favicon/icon
 │     ├─ video/motion-tra-may-1080p.mp4
 │     └─ site.webmanifest
 ├─ tests/
 │  ├─ run-tests.mjs               # 104 kiểm tra (G, A–I, J1–J15 studio, K1–K13 kho/upload)
+│  ├─ pptx-tools.test.mjs         # 14 test công cụ PPTX (validator, round-trip animation OOXML, âm tính, CLI)
 │  ├─ a11y-check.mjs              # 40 lượt quét axe-core
 │  ├─ helpers.mjs                 # startServer, scrollThrough, assert...
 │  └─ e2e/studio.spec.mjs         # 14 Playwright Test
-├─ dist/                          # kết quả build tĩnh (90 tệp, 11.795.641 byte với SITE_URL; không commit)
+├─ dist/                          # kết quả build tĩnh (80 tệp / 11.648.444 B không SITE_URL; 81 tệp / 11.650.815 B có SITE_URL; không commit)
 └─ node_modules/                  # dependency dev (không đưa lên hosting)
 ```
 
@@ -117,7 +122,7 @@ projects/ai-graphic-studio/
 - **PNG:** canvas đúng kích thước gốc (poster 1080×1350, infographic 1080×1620, mỗi slide 1920×1080), tải về qua `Blob` + `URL.createObjectURL`.
 - **PDF:** jsPDF 4.2.1 nạp động khi bấm xuất; mỗi trang là ảnh JPEG chất lượng 0.92 (raster, không vector/CMYK); poster 1 trang 540×675 pt, infographic 1 trang 540×810 pt, bài trình bày 1 trang/slide 960×540 pt.
 - **PPTX:** chỉ hiện nút với bài trình bày; PptxGenJS 4.0.1 nạp động; mỗi slide gồm shape/text gốc biên tập được (không nhúng ảnh), kèm `addNotes`; font thay thế Georgia/Arial/Consolas. Thư viện luôn ghi một entry thư mục rỗng `ppt/media/` trong zip — đã kiểm chứng không có tệp media nào bên trong.
-- **Chưa kiểm chứng:** chưa mở PPTX bằng Microsoft PowerPoint / LibreOffice / WPS (máy không cài); mới kiểm cấu trúc zip/OOXML, số slide, shape/text, ghi chú, không media nhúng. Chưa thử in PDF thực tế.
+- **Kiểm chứng PPTX:** đã kiểm cấu trúc ZIP/CRC/OPC/XML, số slide, shape/text, ghi chú, không media nhúng bằng `scripts/validate-pptx.mjs` và bộ 14 test công cụ (zero-dependency, Node built-in `node:zlib` + parser XML riêng). **Chưa mở/phát thử trong Microsoft PowerPoint / LibreOffice / WPS** (máy không cài); validator chỉ xác minh cấu trúc, không xác minh hiển thị/font/animation thực tế. Chưa thử in PDF thực tế.
 
 **Hiệu năng boot:** `app.js` chờ `ensureFonts()` rồi mới dựng scene/thumbnail (tránh đo chữ bằng font dự phòng); sau khi vẽ xong toàn bộ thumbnail bàn làm việc mới đặt `document.documentElement.dataset.studioReady = '1'` (test và ảnh chụp chờ cờ này). Trên mobile CPU 4×, chi phí style/layout lần đầu và boot là phần lớn TBT — xem `docs/optimization-report.md`.
 
@@ -166,13 +171,20 @@ projects/ai-graphic-studio/
 
 `scripts/serve.mjs`: HTTP server tĩnh zero-dependency, MIME type đúng, hỗ trợ Range request (video), `/` → `index.html`, đường dẫn không đuôi → `.html`, 404 → `404.html`, header bảo mật cơ bản (`X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Cross-Origin-Opener-Policy: same-origin`, `Permissions-Policy`), `Cache-Control: no-store` cho dev. Không dùng cho production.
 
+### 3.8. Công cụ PPTX zero-dependency (`scripts/lib/`, `docs/pptx-tools.md`)
+
+- **Phân định trách nhiệm:** Canva MCP (hoặc PptxGenJS trong Xưởng thiết kế) tạo nội dung/bố cục và export `.pptx`; các script này chỉ xử lý lớp animation OOXML + kiểm tra cấu trúc, không gọi mạng, không cần token, không sửa nội dung/bố cục, không đụng `AI-GRAPHIC-STUDIO`.
+- **Validator (`validate-pptx.mjs`):** kiểm toàn vẹn ZIP (CRC32, entry trùng/traversal/encrypted/ZIP64), part OPC bắt buộc, XML well-formed (từ chối DOCTYPE/ENTITY), content types/relationships, `p:sldSz`/`p:sldIdLst`, shape id duy nhất, thứ tự schema `p:sld`/`p:timing`, `cTn`/`spTgt`/`bldLst`, hỗ trợ `--require-animation`, `--strict`, `--json`. Cảnh báo mặc định (không fail): Override mồ côi `slideMaster2..5` do PptxGenJS 4.0.1, effect thiếu entry `bldLst` (tuỳ chọn OOXML), slide mồ côi.
+- **Hậu xử lý animation (`pptx-animation-postprocess.mjs`):** `extract` plan từ deck nguồn (`ai-graphic-studio.canva-ooxml-plan/1`, fingerprint shape theo tên/chữ/bbox), `patch` chèn lại `p:transition` + `p:timing` vào deck đích (khớp shape theo tên → `text_exact` → `text_fuzzy` → `bbox_iou`, báo `unmatched_effects`/`skipped_plan_slides`), `inspect` xem nhanh. Báo cáo tách `ok` (cấu trúc hợp lệ) khỏi `complete` (phủ đủ animation). Chỉ entry slide thay đổi bị nén lại, entry khác raw-copy.
+- **Bằng chứng:** `npm.cmd run test:pptx` 14/14 pass (`docs/evidence/pptx-tools-test.log`); `validate:pptx` trên PPTX mẫu Kho `ok: true`, 17 check (16 pass, 1 cảnh báo Override mồ côi, 0 lỗi) (`docs/evidence/pptx-validation-kho.json`, `generated_at 2026-12-21T09:52:02.293Z`). **Chưa có vòng export trực tiếp qua Canva MCP** (không có công cụ Canva trong môi trường) và **chưa phát thử animation trong PowerPoint desktop/LibreOffice** — chỉ xác minh OOXML/ZIP/XML.
+
 ## 4. Nội dung & nguồn dữ liệu
 
 | Dữ liệu | Nguồn | Ghi chú |
 |---|---|---|
 | Ảnh mẫu (WebP) | `AI-GRAPHIC-STUDIO/projects/tra-may-campaign/exports/*`, `.../tra-may-motion/work/previews/*` | Tối ưu bằng `sharp`, không sửa nguồn; `docs/evidence/image-optimization.json` |
 | Video motion 1080p | `AI-GRAPHIC-STUDIO/exports/tra-may-motion/tra-may-motion-1080p.mp4` | Bản sao y nguyên 5 610 798 B |
-| Font | `AI-GRAPHIC-STUDIO/typography/fonts` (Be Vietnam Pro, Playfair Display) | SIL OFL 1.1; bản web dùng WOFF2 (21 tệp, 376.456 byte) + 2 giấy phép |
+| Font | `AI-GRAPHIC-STUDIO/typography/fonts` (Be Vietnam Pro, Playfair Display) | SIL OFL 1.1; bản web dùng WOFF2 (**12 tệp, 233.980 byte**) + 2 giấy phép (chỉ giữ Be Vietnam Pro 400/600 normal + Playfair Display variable normal/italic; bỏ 9 tệp / 142.476 byte không dùng) |
 | Số liệu QA | `qa-report.json` của 2 dự án mẫu | Trích đúng ngày/giờ/số liệu; ghi “lần kiểm chứng gần nhất” |
 | Credit ảnh CC0 | `projects/tra-may-campaign/assets/credits.json` | Ghi trong modal + mục ghi công ở `mau.html` |
 | Brief Builder | Người dùng nhập | Chỉ lưu `localStorage` (`ags.brief.v1`), không gửi mạng |
@@ -193,20 +205,20 @@ projects/ai-graphic-studio/
 
 ## 6. Triển khai & rollback
 
-- **Build:** `npm ci && npm run build` → thư mục `dist/` (90 tệp, 11.795.641 byte ở bản deploy có `SITE_URL`, gồm `sitemap.xml`, `kho/`; 89 tệp khi không đặt `SITE_URL` vì không sinh `sitemap.xml`).
-- **Trạng thái hiện tại (2026-12-20):** repo công khai `https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io` — nhánh `main` chứa source + tài liệu + bằng chứng (commit `c753070`); nhánh `gh-pages` chứa bản build tĩnh của `dist/` (build với `SITE_URL=https://kimquan2005-a11y.github.io`, kèm `.nojekyll`; commit `9942351`, 91 tệp) và đang được **GitHub Pages** phục vụ tại **https://kimquan2005-a11y.github.io/** (HTTPS bắt buộc, gzip + CDN, `Cache-Control: max-age=600`). Không có `dist/`/`node_modules/` trên `main`. Chi tiết lệnh deploy/rollback: `HANDOFF.md` mục 8.
-- **Build bản deploy:** `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` → `dist/` có `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` 6 URL, `robots.txt` dòng `Sitemap:` (90 tệp trong `dist/` + `.nojekyll` = 91 tệp trong worktree `gh-pages`).
+- **Build:** `npm ci && npm run build` → thư mục `dist/` (**80 tệp, 11.648.444 byte** khi không đặt `SITE_URL`, không sinh `sitemap.xml`; **81 tệp, 11.650.815 byte** ở bản deploy có `SITE_URL`, gồm `sitemap.xml` 947 byte, `kho/`).
+- **Trạng thái hiện tại (2026-12-21):** repo công khai `https://github.com/kimquan2005-a11y/kimquan2005-a11y.github.io` — nhánh `main` chứa source + tests + bộ công cụ PPTX + tài liệu + bằng chứng (commit chốt 2026-12-21, tiếp sau `f6de764`); nhánh `gh-pages` chứa bản build tĩnh của `dist/` (build với `SITE_URL=https://kimquan2005-a11y.github.io`, kèm `.nojekyll`; commit `11dc106`, **82 tệp theo dõi**) và đang được **GitHub Pages** phục vụ tại **https://kimquan2005-a11y.github.io/** (HTTPS bắt buộc, gzip + CDN, `Cache-Control: max-age=600`). Không có `dist/`/`node_modules/` trên `main`. Chi tiết lệnh deploy/rollback: `HANDOFF.md` mục 8.
+- **Build bản deploy:** `$env:SITE_URL = "https://kimquan2005-a11y.github.io"; npm.cmd run build` → `dist/` có `canonical`, `og:url`, `og:image` tuyệt đối, `sitemap.xml` 6 URL, `robots.txt` dòng `Sitemap:` (**81 tệp** trong `dist/` + `.nojekyll` = **82 tệp** trong worktree `gh-pages`).
 - **GitHub Pages:** dùng repo `<tài-khoản>.github.io` phục vụ ở gốc tên miền nên đường dẫn gốc `/...` trong `dist/404.html` hoạt động không cần base path; nếu chuyển sang project page dưới thư mục con phải xử lý base path trước. **Lưu ý deploy lại:** nếu deploy đè toàn bộ `gh-pages` từ `dist/`, các tệp người dùng đã đưa lên kho chỉ nằm trên `gh-pages` sẽ mất cho tới khi chạy lại lệnh đồng bộ từ `main`/`src/kho/` (xem `HANDOFF.md` mục 8). Vì vậy luồng đưa tệp lên kho ghi **cả** `gh-pages/kho/…` (bản đang chạy) **và** `main/src/kho/…` (nguồn giữ lâu dài).
 - **Cloudflare Pages / Vercel (phương án thay thế):** build command `npm run build`, output `dist`; đặt `SITE_URL` để sinh canonical/sitemap; cho phép CSP/cache header tùy chỉnh.
-- **Rollback:** nhánh `gh-pages` giữ lịch sử commit — push lại commit tốt trước đó (hoặc `revert`) để GitHub Pages build lại; lịch sử `main` giữ nguyên.
-- **Kiểm chứng sau deploy:** `docs/evidence/production-check.json` (59/59 đạt) và `docs/evidence/lighthouse-production-summary.json` (12/12 lượt: 6 trang × mobile/desktop — mobile TB 88, desktop TB 97, A11y/BP/SEO 100 cả 12 lượt).
+- **Rollback:** nhánh `gh-pages` giữ lịch sử commit — `git revert 11dc106` hoặc push lại commit tốt `9942351` để GitHub Pages build lại; lịch sử `main` giữ nguyên.
+- **Kiểm chứng sau deploy:** `docs/evidence/production-check.json` (59/59 đạt, `executedAt 2026-12-21T10:07:01.562Z`), `docs/evidence/lighthouse-production-summary.json` (12/12 lượt, `executedAt 2026-12-21T10:10:02.769Z`: mobile TB 91, desktop TB 100, A11y/BP/SEO 100 cả 12 lượt) và `docs/evidence/lighthouse-production-studio-recheck.json` (3 lượt mobile `studio.html`: 90/90/90, CLS 0).
 
 ## 7. Rủi ro còn lại
 
 - **Đã giải quyết bằng deploy:** URL công khai/domain thật (GitHub Pages `https://kimquan2005-a11y.github.io`) — bản deploy đã build với `SITE_URL` nên có canonical/OG URL tuyệt đối/sitemap; Lighthouse đã đo cả local lẫn production.
 - Chưa có CSP tùy chỉnh/cache dài hạn trên GitHub Pages (giới hạn nền tảng; cần Cloudflare Pages/Vercel nếu muốn).
 - Chưa có thông tin liên hệ thật → không có form gửi đi; CTA dừng ở bước tạo brief để người dùng tự gửi.
-- Xưởng thiết kế: PDF là raster JPEG; PPTX chưa mở thử trong phần mềm văn phòng; dữ liệu không đồng bộ thiết bị; giới hạn 40 dự án; TBT mobile còn cao và dao động (xem optimization-report).
+- Xưởng thiết kế: PDF là raster JPEG; PPTX đã kiểm cấu trúc OOXML bằng validator zero-dependency + 14 test công cụ nhưng **chưa mở thử/phát animation trong PowerPoint/LibreOffice/WPS**; dữ liệu không đồng bộ thiết bị; giới hạn 40 dự án; TBT mobile còn cao ở 3 trang cá nhân (local `brief` 88, production `index` 86/`quy-trinh` 87 — trung bình mobile 97 local / 91 production, desktop 100; xem optimization-report). Canva MCP chưa có vòng export trực tiếp — post-processor animation chạy standalone trên tệp cục bộ.
 - Kho & đưa tệp lên kho: cần personal access token fine-grained do chủ repo tự tạo (không có tài khoản/token dùng chung); token nằm trong `localStorage` (rủi ro nếu nhúng script bên thứ ba — không nhúng); tệp đưa lên là công khai vĩnh viễn trong lịch sử Git; thao tác ghi thật bằng PAT chưa được chạy tự động (đã kiểm chứng đường đọc + CORS trên GitHub API thật, đường ghi qua mock 2 nhánh); manifest đọc qua Contents API giới hạn 1 MB (kho nhỏ, hiện 3.756 byte); nếu hai người ghi cùng lúc, non-fast-forward được thử lại tối đa 2 lần rồi báo lỗi rõ.
 - Chỉ kiểm chứng trên Chrome 159 / Windows 11; chưa test Firefox/Safari/Edge thật.
 - Hình ảnh/video mẫu thuộc dự án mẫu Trà Mây; khi có dự án khách hàng thật cần thay nội dung gallery + credit tương ứng.

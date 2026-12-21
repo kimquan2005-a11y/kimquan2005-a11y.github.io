@@ -1,0 +1,210 @@
+{
+  "schema": "ai-graphic-studio.pptx-validation/1",
+  "file": "src/kho/files/tra-may-bai-trinh-bay-5-slide.pptx",
+  "generated_at": "2026-12-21T09:52:02.293Z",
+  "strict": false,
+  "ok": true,
+  "summary": {
+    "parts": 55,
+    "xml_parts": 36,
+    "rel_parts": 15,
+    "media_files": 0,
+    "size_bytes": 117462,
+    "slides": 5,
+    "slide_parts_in_presentation": 5,
+    "timing_slides": 0,
+    "transition_slides": 0,
+    "effects": 0,
+    "groups": 0,
+    "clicks": 0,
+    "auto_groups": 0,
+    "builds": 0,
+    "timeline_ms": 0,
+    "by_effect": {},
+    "by_class": {},
+    "transitions": {},
+    "checks": 17,
+    "checks_passed": 16,
+    "checks_failed": 0,
+    "checks_warned": 1
+  },
+  "errors": [],
+  "warnings": [
+    "[content_types.override_missing] 4 Override trỏ tới part không tồn tại (thường do PptxGenJS; PowerPoint bỏ qua được, --strict sẽ báo lỗi): ppt/slideMasters/slideMaster2.xml, ppt/slideMasters/slideMaster3.xml, ppt/slideMasters/slideMaster4.xml, ppt/slideMasters/slideMaster5.xml"
+  ],
+  "checks": [
+    {
+      "id": "zip.integrity",
+      "status": "pass",
+      "detail": "55 entry, CRC32 + kích thước giải nén khớp toàn bộ"
+    },
+    {
+      "id": "zip.names",
+      "status": "pass",
+      "detail": "Tên entry hợp lệ, không trùng, không path traversal"
+    },
+    {
+      "id": "opc.required_parts",
+      "status": "pass",
+      "detail": "Đủ 4 part bắt buộc"
+    },
+    {
+      "id": "xml.wellformed",
+      "status": "pass",
+      "detail": "36 part XML/RELS đều well-formed"
+    },
+    {
+      "id": "content_types.root",
+      "status": "pass",
+      "detail": "Root <Types> đúng namespace Content Types"
+    },
+    {
+      "id": "content_types.entries",
+      "status": "pass",
+      "detail": "11 Default + 24 Override hợp lệ"
+    },
+    {
+      "id": "content_types.override_missing",
+      "status": "warn",
+      "detail": "4 Override trỏ tới part không tồn tại (thường do PptxGenJS; PowerPoint bỏ qua được, --strict sẽ báo lỗi): ppt/slideMasters/slideMaster2.xml, ppt/slideMasters/slideMaster3.xml, ppt/slideMasters/slideMaster4.xml, ppt/slideMasters/slideMaster5.xml"
+    },
+    {
+      "id": "content_types.coverage",
+      "status": "pass",
+      "detail": "Mọi part (trừ [Content_Types].xml) đều có content type"
+    },
+    {
+      "id": "content_types.rels",
+      "status": "pass",
+      "detail": "15 part .rels có content type relationships"
+    },
+    {
+      "id": "content_types.presentation",
+      "status": "pass",
+      "detail": "presentation.xml content type: application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"
+    },
+    {
+      "id": "rels.integrity",
+      "status": "pass",
+      "detail": "15 part .rels: Id duy nhất, target nội bộ tồn tại, không thoát gói"
+    },
+    {
+      "id": "rels.office_document",
+      "status": "pass",
+      "detail": "officeDocument → ppt/presentation.xml (1 rel)"
+    },
+    {
+      "id": "presentation.root",
+      "status": "pass",
+      "detail": "Root <p:presentation> đúng namespace PresentationML"
+    },
+    {
+      "id": "presentation.slide_size",
+      "status": "pass",
+      "detail": "p:sldSz 12192000×6858000 EMU"
+    },
+    {
+      "id": "presentation.slide_list",
+      "status": "pass",
+      "detail": "5 p:sldId → slide part hợp lệ, id/r:id duy nhất"
+    },
+    {
+      "id": "slides.present",
+      "status": "pass",
+      "detail": "5 slide theo p:sldIdLst"
+    },
+    {
+      "id": "slides.structure_animation",
+      "status": "pass",
+      "detail": "5 slide: 0 có timing (0 effect/0 build), 0 có transition; cấu trúc hợp lệ"
+    }
+  ],
+  "animation": {
+    "ok": true,
+    "totals": {
+      "slides": 5,
+      "slides_with_timing": 0,
+      "slides_with_transition": 0,
+      "effects": 0,
+      "groups": 0,
+      "clicks": 0,
+      "auto_groups": 0,
+      "timeline_ms": 0,
+      "by_effect": {},
+      "by_class": {},
+      "by_node": {},
+      "transitions": {},
+      "builds": 0
+    },
+    "issues": [],
+    "warnings": [],
+    "slides": [
+      {
+        "slide": 1,
+        "part": "ppt/slides/slide1.xml",
+        "transition": null,
+        "timing": null,
+        "shapes": 22,
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "slide": 2,
+        "part": "ppt/slides/slide2.xml",
+        "transition": null,
+        "timing": null,
+        "shapes": 19,
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "slide": 3,
+        "part": "ppt/slides/slide3.xml",
+        "transition": null,
+        "timing": null,
+        "shapes": 19,
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "slide": 4,
+        "part": "ppt/slides/slide4.xml",
+        "transition": null,
+        "timing": null,
+        "shapes": 19,
+        "issues": [],
+        "warnings": []
+      },
+      {
+        "slide": 5,
+        "part": "ppt/slides/slide5.xml",
+        "transition": null,
+        "timing": null,
+        "shapes": 19,
+        "issues": [],
+        "warnings": []
+      }
+    ]
+  },
+  "zip": {
+    "entries": 55,
+    "comment": false
+  },
+  "verified_automatically": [
+    "Toàn vẹn ZIP: đọc được central directory, giải nén từng entry, kích thước và CRC32 khớp, không entry trùng tên / path traversal / entry mã hoá",
+    "Đủ part OPC bắt buộc: [Content_Types].xml, _rels/.rels, ppt/presentation.xml, ppt/_rels/presentation.xml.rels",
+    "Toàn bộ part .xml/.rels là UTF-8 hợp lệ và XML well-formed (từ chối DOCTYPE/entity ngoài, thẻ lệch, nhiều root)",
+    "Content types: Default/Override không trùng, part trong Override tồn tại, presentation + slide + rels có content type đúng",
+    "Relationships: Id không trùng, Target nội bộ tồn tại trong gói, không thoát khỏi gốc gói, officeDocument → presentation",
+    "PresentationML: p:sldSz hợp lệ, p:sldIdLst số/ID hợp lệ và ánh xạ tới slide part đúng thứ tự",
+    "Mỗi slide: thứ tự con p:sld (cSld → clrMapOvr → transition → timing → extLst), shape cNvPr id duy nhất, thứ tự con p:timing đúng",
+    "Animation: cTn id duy nhất, presetClass/nodeType/presetID thuộc danh mục hỗ trợ, delay/duration là số nguyên không âm, behavior bắt buộc theo từng hiệu ứng, spTgt trỏ tới shape có thật, bldLst khớp spid/loại shape/grpId"
+  ],
+  "requires_manual_desktop_check": [
+    "Phát lại animation thực tế trong PowerPoint desktop (bấm chuột, tự động chạy, thứ tự with/after, thời lượng cảm nhận)",
+    "Phát lại trong LibreOffice Impress (một số hiệu ứng có thể bị bỏ qua hoặc diễn giải khác PowerPoint)",
+    "Hiển thị trực quan: font thay thế, vị trí/bbox shape, crop ảnh, chart/table, màu sắc và chống tràn chữ",
+    "Transition và âm thanh/video nhúng (nếu có) phát đúng trên máy đích",
+    "Hành vi tương tác nâng cao: hyperlink, trigger, animation nâng cao ngoài danh mục, macro/ActiveX (không được xác minh bởi bộ kiểm tra này)"
+  ]
+}

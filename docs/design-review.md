@@ -1,6 +1,6 @@
 # Rà soát thiết kế — Website AI Graphic Studio
 
-- **Ngày:** 2026-12-19 (rà soát đầu) · **cập nhật 2026-12-20** sau khi thêm trang **Kho sản phẩm** (`kho.html`), panel/hộp thoại **đưa tệp lên kho** trong Xưởng thiết kế và chạy lại toàn bộ kiểm thử/Lighthouse.
+- **Ngày:** 2026-12-19 (rà soát đầu) · **cập nhật 2026-12-21** sau khi tối ưu font còn 12 WOFF2, sửa CLS `studio.html`, thêm bộ công cụ PPTX zero-dependency và chạy lại toàn bộ kiểm thử/Lighthouse local + production (deploy `11dc106`).
 - **Người thực hiện:** Autonomous Web Development Studio (`web-director` + vai trò UI/UX, QA).
 - **Tài liệu nền:** `docs/design-plan.md`, `BRIEF.md` mục 4.
 - **Bằng chứng thị giác:** **29 ảnh** trong `docs/evidence/screens/` — **26 ảnh local** (chụp lại bằng `node scripts/capture-evidence.mjs`: trang tĩnh 1440/390 gồm `kho-1440.png`, `kho-390.png`; trạng thái tương tác; 6 ảnh Xưởng thiết kế desktop 1440; 3 ảnh Xưởng thiết kế mobile 390) + **3 ảnh production** (`production-home-1440.png`, `production-kho-1440.png`, `production-studio-slides-1440.png`). Số liệu tương phản tính bằng công thức WCAG; hành vi kiểm bằng Playwright/axe-core.
@@ -34,7 +34,7 @@
 | `--success #1F6B4A` / `--paper-3` | 6,07:1 | ≥ 4,5:1 | Đạt AA |
 | `--paper-3` / `--ink #14211B` | 15,67:1 | ≥ 4,5:1 | Đạt AAA |
 
-- axe-core **40 lượt quét: 0 vi phạm** (critical 0, serious 0, moderate 0, minor 0; **1.722 lượt pass**, 0 lỗi chạy, 252,6 giây, `executedAt 2026-12-20T12:53:12.322Z`). **401 node** bị axe để “cần xem tay” (incomplete, không phải vi phạm): `color-contrast` **386 node** (gồm 13 node `kho.html` desktop + 8 node `kho.html` mobile) — chủ yếu ký tự mũi tên `→`/`↓`/`↑` trong `<span aria-hidden="true">`, một số node trên nền ảnh/trạng thái hover, **ảnh xem trước trong thẻ Kho** và **canvas preview của Xưởng thiết kế** (axe không phân tích pixel ảnh/canvas); `link-in-text-block` **14 node** (liên kết trong đoạn văn chỉ khác màu — đã kiểm bằng mắt); `video-caption` **1 node** (video không âm thanh, đã có mô tả văn bản).
+- axe-core **40 lượt quét: 0 vi phạm** (critical 0, serious 0, moderate 0, minor 0; **1.722 lượt pass**, 0 lỗi chạy, 165,0 giây, `executedAt 2026-12-21T09:51:49.817Z`). **401 node** bị axe để “cần xem tay” (incomplete, không phải vi phạm): `color-contrast` **386 node** (gồm 13 node `kho.html` desktop + 8 node `kho.html` mobile) — chủ yếu ký tự mũi tên `→`/`↓`/`↑` trong `<span aria-hidden="true">`, một số node trên nền ảnh/trạng thái hover, **ảnh xem trước trong thẻ Kho** và **canvas preview của Xưởng thiết kế** (axe không phân tích pixel ảnh/canvas); `link-in-text-block` **14 node** (liên kết trong đoạn văn chỉ khác màu — đã kiểm bằng mắt); `video-caption` **1 node** (video không âm thanh, đã có mô tả văn bản).
 - Màu không phải tín hiệu duy nhất: lỗi có chữ + dấu `!`; trạng thái lọc dùng `aria-pressed`; thanh tiến độ có `aria-valuetext`; nút lên/xuống slide dùng glyph CSS `↑`/`↓` kèm `aria-label` đầy đủ (đã sửa `label-content-name-mismatch` ×10); nút tải của Kho có `aria-label` bắt đầu bằng nhãn nhìn thấy (đã sửa ×7).
 - Bảng màu canvas của Xưởng thiết kế (4 theme paper/pine/clay/ink) chọn cặp chữ/nền đạt tương phản và được kiểm bằng mắt qua ảnh chụp editor + ảnh PNG xuất thật.
 
@@ -43,7 +43,7 @@
 - 2 họ font: **Playfair Display** (display/serif tương phản cao, có italic) + **Be Vietnam Pro** (nội dung/UI), nhãn monospace hệ thống (`Cascadia Mono`, `Consolas`). Đúng giới hạn “tối đa 2 họ font tải về”.
 - Cỡ chữ fluid bằng `clamp()`, measure thân bài giới hạn ~45–75 ký tự; heading dùng `text-wrap: balance`; không viết hoa toàn bộ câu dài.
 - Hỗ trợ tiếng Việt đủ dấu: kiểm tra thị giác trên ảnh chụp 1440/390 (gồm `kho-1440.png`, `kho-390.png`) và kiểm thử nội dung; font self-host OFL.
-- **Đã tối ưu:** chuyển toàn bộ sang **21 tệp WOFF2** (subset latin / latin-ext / vietnamese, tổng 376.456 byte) + 2 giấy phép OFL, thay cho 7 tệp TTF ~1,2 MB trước đây; `font-display: swap`; preload 4 tệp chính. Render tiếng Việt vẫn đúng qua ảnh chụp và bộ test.
+- **Đã tối ưu:** còn **12 tệp WOFF2** (subset latin / latin-ext / vietnamese, tổng **233.980 byte**; trước đó 21 tệp / 376.456 byte; −9 tệp, −142.476 byte) + 2 giấy phép OFL — chỉ giữ Be Vietnam Pro 400/600 normal + Playfair Display variable normal/italic, bỏ 500/700/italic không dùng; `font-display: swap`; preload 4 tệp chính (Be Vietnam Pro 400 vietnamese/latin + Playfair Display variable vietnamese/latin; không preload Playfair italic). Render tiếng Việt vẫn đúng qua ảnh chụp và bộ test.
 
 ## 4. Bố cục & trải nghiệm từng trang
 
@@ -67,7 +67,7 @@
 
 ## 6. Điểm cần cải thiện (trung thực)
 
-1. **Hiệu năng mobile còn dưới ngưỡng 90 và dao động:** Lighthouse local 12/12 lượt — desktop TB **98**, mobile TB **86** (`brief.html` 74 do TBT 1476 ms, `kho` 89, `studio` 92); production 12/12 lượt — desktop TB **97** (`studio` 87, TBT 291 ms), mobile TB **88** (`kho` 93, `mau`/`brief` 90, `index`/`quy-trinh`/`studio` 85); A11y/BP/SEO 100 cả 24 lượt. Cùng mã nguồn `studio.html` mobile từng đo 73–78 ở các lần trước và 92 local / 85 production lần này, còn `brief.html` từng 94–98 nay 74 — nguyên nhân là TBT trên CPU throttle 4× (layout lần đầu + nạp module/font/canvas) cộng dao động giữa các lần đo. Đã ghi rõ trong `docs/optimization-report.md`, không tuyên bố đã sửa xong.
+1. **Hiệu năng mobile còn 3 trang cá nhân dưới 90 và dao động:** Lighthouse local 12/12 lượt (`2026-12-21T10:04:26.149Z`) — desktop TB **100** (`studio` 99, CLS 0,062), mobile TB **97** còn `brief.html` **88** (TBT 464 ms); production 12/12 lượt (`2026-12-21T10:10:02.769Z`) — desktop TB **100** (`studio` 99), mobile TB **91** còn `index` **86** (TBT 549 ms) và `quy-trinh` **87** (TBT 520 ms); `mau` 92, `brief` 91, `kho` 97, `studio` 90; A11y/BP/SEO 100 cả 24 lượt. Chạy lại 3 lượt mobile production cho `studio.html`: **90/90/90**, CLS 0/0/0. Các số 73–78 và 85 của `studio.html` mobile là lần đo cũ trước đợt tối ưu font + sửa CLS. Nguyên nhân còn lại là TBT trên CPU throttle 4× (layout lần đầu + nạp module/font/canvas) cộng dao động giữa các lần đo. Đã ghi rõ trong `docs/optimization-report.md`, không tuyên bố đã sửa xong.
 2. **Hộp thoại kết nối GitHub & trạng thái Kho trong bộ ảnh:** đã có ảnh `kho-1440.png`, `kho-390.png`, `production-kho-1440.png`; hộp thoại kết nối và trạng thái lỗi Kho mới được kiểm bằng test tự động (K5, K12) và axe (trạng thái tĩnh), **chưa có ảnh chụp riêng** trong `docs/evidence/screens/` — nên bổ sung nếu cần hồ sơ thiết kế đầy đủ hơn.
 3. **Chưa có bản chụp ở 768/1024 trong bộ evidence ảnh:** các breakpoint này đã được kiểm tự động (không tràn ngang, vùng chạm) nhưng ảnh chụp bằng chứng chỉ có 1440/390 px (và Xưởng thiết kế desktop/mobile, production 1440).
 4. **Video không có caption:** video không âm thanh, đã có mô tả văn bản trong dialog; nếu sau này thêm lời thoại/âm thanh phải bổ sung caption/transcript.
@@ -79,4 +79,4 @@
 
 ## 7. Kết luận thiết kế
 
-Thiết kế đạt mục tiêu “có bản sắc, không giống template”, hệ màu và typography được kiểm chứng tương phản, trải nghiệm responsive và bàn phím đầy đủ cho cả **6 trang nội dung**, trang Kho sản phẩm, ứng dụng Xưởng thiết kế và hộp thoại kết nối GitHub; nội dung trung thực và nhất quán với bằng chứng kỹ thuật (40 lượt axe 0 vi phạm, 1.722 pass). Điểm trừ chính là hiệu năng mobile còn dưới ngưỡng 90 và dao động (local TB 86, production TB 88), bộ ảnh bằng chứng chưa phủ breakpoint tablet và chưa có ảnh riêng cho hộp thoại GitHub — tất cả đã ghi rõ trong báo cáo tối ưu và HANDOFF.
+Thiết kế đạt mục tiêu “có bản sắc, không giống template”, hệ màu và typography được kiểm chứng tương phản, trải nghiệm responsive và bàn phím đầy đủ cho cả **6 trang nội dung**, trang Kho sản phẩm, ứng dụng Xưởng thiết kế và hộp thoại kết nối GitHub; nội dung trung thực và nhất quán với bằng chứng kỹ thuật (40 lượt axe 0 vi phạm, 1.722 pass; 104/104 test chức năng; 14/14 E2E; 14/14 test công cụ PPTX). Điểm trừ chính là hiệu năng mobile còn 3 trang cá nhân dưới 90 dù trung bình đã đạt (local TB 97, production TB 91), bộ ảnh bằng chứng chưa phủ breakpoint tablet và chưa có ảnh riêng cho hộp thoại GitHub — tất cả đã ghi rõ trong báo cáo tối ưu và HANDOFF.

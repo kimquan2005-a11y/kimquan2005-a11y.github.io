@@ -4,6 +4,7 @@ dist/
 .env
 .env.*
 *.log
+!docs/evidence/pptx-tools-test.log
 
 # Playwright runtime artifacts
 docs/evidence/e2e-artifacts/

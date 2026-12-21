@@ -1,0 +1,19 @@
+> ai-graphic-studio-web@1.0.0 test:pptx
+> node tests/pptx-tools.test.mjs
+
+PASS  validator chấp nhận PPTX Kho thật (PptxGenJS) + cảnh báo Override mồ côi + --require-animation — 5 slide, 0 timing, 1 cảnh báo Override, strict/require-animation báo đúng
+PASS  validator từ chối ZIP hỏng: cắt cụt, CRC sai, trùng tên, path traversal — CRC, cắt cụt, trùng tên, traversal đều bị chặn
+PASS  validator từ chối thiếu part bắt buộc, XML vỡ, DOCTYPE và relationship gãy — missing part, XML vỡ, DOCTYPE, rel gãy đều bị bắt
+PASS  patch tạo animation hợp lệ trên PPTX Kho: 9 hiệu ứng, đúng thứ tự transition → timing, validate PASS — 9 effect/3 group/1 transition, 0 lỗi animation
+PASS  validator bắt lỗi cấu trúc animation: sai thứ tự, spTgt lạ, trùng cTn id — thứ tự, spTgt lạ, cTn trùng, thiếu animation đều bị bắt
+PASS  extract → strip → patch round-trip: giữ đủ 9 hiệu ứng, trigger, hướng và thời lượng — spid đổi +7000 vẫn khớp theo tên; timeline 2051 ms giữ nguyên
+PASS  patch khớp shape khi Canva đổi tên shape: text_exact + bbox_iou, không unmatched — {"name":0,"text_exact":7,"text_fuzzy":0,"bbox_iou":2,"fallback_fade":0,"unmatched":0}
+PASS  patch xử lý unmatched, auto-fallback và slide vượt quá deck đích trung thực — unmatched=2, fallback_fade=7, skipped=[99]
+PASS  plan lỗi/không hợp lệ bị từ chối rõ ràng; shape không khớp được báo unmatched — null plan/effect lạ/speed lạ throw; shape lạ → unmatched trung thực
+PASS  CLI: validate-pptx, extract, patch, inspect — mã thoát và file bằng chứng đúng — validate/extract/patch/inspect + các mã thoát 0/1/2 đúng
+PASS  REF thật tra-may-motion-2026.pptx: validator PASS strict, 70 effect/10 slide; strip → patch giữ nguyên totals — 70 effect khớp 100% theo tên; 16406 ms; strict PASS
+PASS  REF thật bị đổi tên toàn bộ shape: vẫn khớp 70/70 nhờ text/bbox, totals không đổi — {"name":0,"text_exact":35,"text_fuzzy":0,"bbox_iou":35,"fallback_fade":0,"unmatched":0}
+PASS  REF effect-matrix.pptx: round-trip đủ 9 loại hiệu ứng (27 effect) + tất cả transition — 9 loại hiệu ứng, 7 loại transition giữ nguyên
+PASS  Bằng chứng Canva export thật: validator PASS nhưng 0 timing/0 transition (đúng hạn chế đã ghi) — 2 slide Canva gốc: 0 timing/0 transition → cần post-processor
+
+Tổng: 14 pass, 0 fail, 0 skip

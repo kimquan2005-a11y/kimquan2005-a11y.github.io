@@ -14,6 +14,9 @@
     "test:a11y": "node tests/a11y-check.mjs",
     "pretest:e2e": "node scripts/build.mjs",
     "test:e2e": "playwright test",
+    "test:pptx": "node tests/pptx-tools.test.mjs",
+    "validate:pptx": "node scripts/validate-pptx.mjs",
+    "pptx:postprocess": "node scripts/pptx-animation-postprocess.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "optimize:images": "node scripts/optimize-images.mjs"
   },

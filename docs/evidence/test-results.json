@@ -1,11 +1,11 @@
 {
   "suite": "run-tests.mjs",
-  "executedAt": "2026-12-20T13:02:39.048Z",
+  "executedAt": "2026-12-21T09:47:42.928Z",
   "targetDir": "dist",
   "baseUrl": "http://127.0.0.1:4317",
   "node": "v26.15.1",
   "browser": "Google Chrome 159.0.8154.108",
-  "durationMs": 398467,
+  "durationMs": 294852,
   "total": 104,
   "passed": 104,
   "failed": 0,
@@ -29,7 +29,7 @@
       "group": "1. Build & SITE_URL",
       "name": "Build không SITE_URL: không canonical, không sitemap, đủ 7 trang HTML + robots + manifest kho",
       "ok": true,
-      "detail": "dist sạch: 89 tệp, 7 HTML, kho manifest + tệp mẫu, không canonical/sitemap"
+      "detail": "dist sạch: 80 tệp, 7 HTML, kho manifest + tệp mẫu, không canonical/sitemap"
     },
     {
       "id": "A1",
@@ -358,7 +358,7 @@
       "group": "6. Hồ sơ mẫu: bộ lọc, dialog, video lazy, focus, ghi công",
       "name": "Video lazy: chưa mở thì không có <video>; mở mẫu motion mới tải, đúng 1920×1080/33,3s, đóng thì xóa",
       "ok": true,
-      "detail": "1920×1080 · 33.27s · phát được (t=0.12s) · đóng → 0 video"
+      "detail": "1920×1080 · 33.27s · phát được (t=0.18s) · đóng → 0 video"
     },
     {
       "id": "E13",
@@ -428,14 +428,14 @@
       "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
       "name": "Tải tệp .txt: tên brief-du-an-kiem-thu-YYYYMMDD.txt, nội dung đủ mục",
       "ok": true,
-      "detail": "brief-du-an-kiem-thu-20261220.txt · 599 byte · đủ mục"
+      "detail": "brief-du-an-kiem-thu-20261221.txt · 599 byte · đủ mục"
     },
     {
       "id": "F8",
       "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
       "name": "Lưu nháp localStorage (ags.brief.v1) và khôi phục sau khi tải lại",
       "ok": true,
-      "detail": "đã lưu JSON v1 → reload khôi phục đủ trường; “Đã khôi phục bản nháp lưu trên máy bạn lúc 19:59”"
+      "detail": "đã lưu JSON v1 → reload khôi phục đủ trường; “Đã khôi phục bản nháp lưu trên máy bạn lúc 16:45”"
     },
     {
       "id": "F9",
@@ -456,7 +456,7 @@
       "group": "7. Brief Builder: validation, preview, lưu nháp, copy, tải tệp, reset, XSS, lỗi lưu trữ",
       "name": "Ví dụ mẫu: điền đủ Trà Mây (hư cấu), 5 đầu ra, meter 5/5, có nhãn ví dụ, lưu nháp ngay",
       "ok": true,
-      "detail": "“Trà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)” · 5 đầu ra · 5/5 · “Đã lưu nháp trên máy bạn lúc 19:59”"
+      "detail": "“Trà Mây — ra mắt bộ sưu tập 2026 (ví dụ mẫu)” · 5 đầu ra · 5/5 · “Đã lưu nháp trên máy bạn lúc 16:45”"
     },
     {
       "id": "F12",
@@ -540,7 +540,7 @@
       "group": "9. Điều hướng chuỗi giữa các trang & anchor sâu",
       "name": "Anchor sâu từ footer: index → quy-trinh.html#kiem-chung cuộn tới đúng mục",
       "ok": true,
-      "detail": "URL có #kiem-chung · mục nằm trong khung nhìn (scrollY=2732, top=811)"
+      "detail": "URL có #kiem-chung · mục nằm trong khung nhìn (scrollY=2731, top=812)"
     },
     {
       "id": "J1",
@@ -589,14 +589,14 @@
       "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
       "name": "Xuất Bài trình bày thật: PNG slide 1 1920×1080, PDF 5 trang 960×540pt, PPTX 5 slide native + ghi chú, không có ảnh nhúng",
       "ok": true,
-      "detail": "PNG 200711 B · PDF 592579 B (5 trang, 5 DCTDecode, MediaBox 960×540) · PPTX 117462 B: 5 sldId, 5 slide + 5 notes XML, 0 ảnh nhúng/media, có chữ tiếng Việt + ghi chú; trạng thái “Sẵn sàng xuất”"
+      "detail": "PNG 200711 B · PDF 592294 B (5 trang, 5 DCTDecode, MediaBox 960×540) · PPTX 117462 B: 5 sldId, 5 slide + 5 notes XML, 0 ảnh nhúng/media, có chữ tiếng Việt + ghi chú; trạng thái “Sẵn sàng xuất”"
     },
     {
       "id": "J8",
       "group": "10. Xưởng thiết kế: dự án, trình biên tập, xuất tệp, lưu trữ, responsive",
       "name": "Xuất Infographic thật: PNG 1080×1620 và PDF 1 trang raster 540×810pt; không có nút PPTX",
       "ok": true,
-      "detail": "PNG 255882 B (1080×1620) · PDF 195011 B (1 trang, MediaBox 540×810pt, jsPDF 4.2.1)"
+      "detail": "PNG 255252 B (1080×1620) · PDF 194611 B (1 trang, MediaBox 540×810pt, jsPDF 4.2.1)"
     },
     {
       "id": "J9",

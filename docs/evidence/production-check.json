@@ -1,6 +1,6 @@
 {
   "base": "https://kimquan2005-a11y.github.io",
-  "executedAt": "2026-12-20T13:42:50.910Z",
+  "executedAt": "2026-12-21T10:07:01.562Z",
   "checks": {
     "page:index:status": {
       "ok": true,
@@ -356,7 +356,7 @@
     "brief:txt": {
       "ok": true,
       "detail": {
-        "name": "brief-tra-may-ra-mat-bo-suu-tap-2026-vi-du-mau-20261220.txt",
+        "name": "brief-tra-may-ra-mat-bo-suu-tap-2026-vi-du-mau-20261221.txt",
         "bytes": 1608
       }
     },

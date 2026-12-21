@@ -1,0 +1,80 @@
+{
+  "suite": "Lighthouse production — studio.html mobile recheck (3 lượt)",
+  "url": "https://kimquan2005-a11y.github.io/studio.html",
+  "capturedAt": "2026-12-21T10:10:54.615Z",
+  "note": "Chạy lại 3 lượt mobile riêng cho studio.html trên production (cùng URL, Lighthouse 13.9.1, Chrome headless 159) sau 12 lượt chính, để kiểm tra độ ổn định; báo cáo đầy đủ lưu tạm ngoài repo, đây là trích yếu.",
+  "runs": [
+    {
+      "run": 1,
+      "fetchTime": "2026-12-21T10:10:23.162Z",
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 910,
+        "lcpMs": 910,
+        "tbtMs": 412,
+        "cls": 0,
+        "speedIndexMs": 1575,
+        "ttiMs": 1904
+      },
+      "requests": {
+        "count": 24,
+        "transferBytes": 273463,
+        "fontCount": 10,
+        "fontTransferBytes": 191667
+      }
+    },
+    {
+      "run": 2,
+      "fetchTime": "2026-12-21T10:10:34.293Z",
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 1188,
+        "lcpMs": 1188,
+        "tbtMs": 390,
+        "cls": 0,
+        "speedIndexMs": 2457,
+        "ttiMs": 1807
+      },
+      "requests": {
+        "count": 24,
+        "transferBytes": 273723,
+        "fontCount": 10,
+        "fontTransferBytes": 191652
+      }
+    },
+    {
+      "run": 3,
+      "fetchTime": "2026-12-21T10:10:46.771Z",
+      "scores": {
+        "performance": 90,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcpMs": 907,
+        "lcpMs": 907,
+        "tbtMs": 418,
+        "cls": 0,
+        "speedIndexMs": 1607,
+        "ttiMs": 1921
+      },
+      "requests": {
+        "count": 24,
+        "transferBytes": 273456,
+        "fontCount": 10,
+        "fontTransferBytes": 191519
+      }
+    }
+  ]
+}

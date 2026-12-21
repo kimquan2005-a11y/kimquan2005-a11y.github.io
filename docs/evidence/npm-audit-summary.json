@@ -1,5 +1,5 @@
 {
-  "executedAt": "2026-12-20T10:47:52.364Z",
+  "executedAt": "2026-12-21T10:15:13.069Z",
   "tool": "npm audit --json",
   "npmVersion": "11.21.3",
   "vulnerabilities": {
@@ -11,5 +11,5 @@
     "total": 0
   },
   "totalDependencies": 152,
-  "note": "Toàn bộ dependency là devDependencies; website build ra dist/ tĩnh không phụ thuộc runtime. Đã ghi đè image-size lên 2.4.0 bằng npm overrides (pptxgenjs không tham chiếu image-size trong bundle trình duyệt)."
+  "note": "Toàn bộ dependency là devDependencies; website build ra dist/ tĩnh không phụ thuộc runtime. Đã ghi đè image-size lên 2.4.0 bằng npm overrides (pptxgenjs không tham chiếu image-size trong bundle trình duyệt). Bộ công cụ PPTX dùng Node built-in (node:zlib), không thêm dependency."
 }

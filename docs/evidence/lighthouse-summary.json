@@ -1,24 +1,24 @@
 {
   "suite": "scripts/lighthouse.mjs",
-  "executedAt": "2026-12-20T13:08:40.194Z",
+  "executedAt": "2026-12-21T10:04:26.149Z",
   "lighthouseVersion": "13.9.1",
   "chromePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   "targetDir": "dist",
   "baseUrl": "http://127.0.0.1:4320",
   "note": "Đo trên server tĩnh localhost (không nén, không CDN, không cache); Chrome headless. Số liệu local chỉ để đối chiếu tương đối.",
-  "durationMs": 244380,
+  "durationMs": 127751,
   "totalRuns": 12,
   "okRuns": 12,
   "failedRuns": 0,
   "averages": {
     "mobile": {
-      "performance": 86,
+      "performance": 97,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100
     },
     "desktop": {
-      "performance": 98,
+      "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100
@@ -34,21 +34,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 86,
+        "performance": 99,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1795,
-        "lcpMs": 1795,
-        "tbtMs": 515,
-        "cls": 0,
-        "speedIndexMs": 2041,
-        "ttfbMs": 5
+        "fcpMs": 1230,
+        "lcpMs": 1230,
+        "tbtMs": 133,
+        "cls": 0.008,
+        "speedIndexMs": 1230,
+        "ttfbMs": 3
       },
       "outputPath": "docs/evidence/lighthouse/index-mobile.json",
-      "durationMs": 19298
+      "durationMs": 10941
     },
     {
       "page": "mau.html",
@@ -59,21 +59,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 88,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1852,
-        "lcpMs": 1852,
-        "tbtMs": 405,
-        "cls": 0,
-        "speedIndexMs": 1917,
-        "ttfbMs": 4
+        "fcpMs": 1355,
+        "lcpMs": 1355,
+        "tbtMs": 51,
+        "cls": 0.017,
+        "speedIndexMs": 1355,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/mau-mobile.json",
-      "durationMs": 19707
+      "durationMs": 10028
     },
     {
       "page": "quy-trinh.html",
@@ -84,21 +84,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 84,
+        "performance": 98,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1965,
-        "lcpMs": 1965,
-        "tbtMs": 532,
-        "cls": 0,
-        "speedIndexMs": 2212,
-        "ttfbMs": 3
+        "fcpMs": 1262,
+        "lcpMs": 1262,
+        "tbtMs": 151,
+        "cls": 0.023,
+        "speedIndexMs": 1262,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/quy-trinh-mobile.json",
-      "durationMs": 20225
+      "durationMs": 10946
     },
     {
       "page": "brief.html",
@@ -109,21 +109,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 74,
+        "performance": 88,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1210,
-        "lcpMs": 1210,
-        "tbtMs": 1476,
-        "cls": 0,
-        "speedIndexMs": 2256,
-        "ttfbMs": 5
+        "fcpMs": 1205,
+        "lcpMs": 1205,
+        "tbtMs": 464,
+        "cls": 0.017,
+        "speedIndexMs": 1253,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/brief-mobile.json",
-      "durationMs": 19889
+      "durationMs": 10428
     },
     {
       "page": "kho.html",
@@ -134,21 +134,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 89,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1532,
-        "lcpMs": 1532,
-        "tbtMs": 430,
-        "cls": 0,
-        "speedIndexMs": 1672,
-        "ttfbMs": 4
+        "fcpMs": 1506,
+        "lcpMs": 1506,
+        "tbtMs": 11,
+        "cls": 0.023,
+        "speedIndexMs": 1506,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/kho-mobile.json",
-      "durationMs": 17440
+      "durationMs": 10532
     },
     {
       "page": "studio.html",
@@ -159,21 +159,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 92,
+        "performance": 98,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 1513,
-        "lcpMs": 1513,
-        "tbtMs": 320,
-        "cls": 0,
-        "speedIndexMs": 1570,
-        "ttfbMs": 3
+        "fcpMs": 1657,
+        "lcpMs": 1657,
+        "tbtMs": 100,
+        "cls": 0.006,
+        "speedIndexMs": 1657,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/studio-mobile.json",
-      "durationMs": 19144
+      "durationMs": 10208
     },
     {
       "page": "index.html",
@@ -190,15 +190,15 @@
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 508,
-        "lcpMs": 508,
-        "tbtMs": 3,
-        "cls": 0.014,
-        "speedIndexMs": 883,
-        "ttfbMs": 3
+        "fcpMs": 334,
+        "lcpMs": 334,
+        "tbtMs": 0,
+        "cls": 0.007,
+        "speedIndexMs": 422,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/index-desktop.json",
-      "durationMs": 21499
+      "durationMs": 11348
     },
     {
       "page": "mau.html",
@@ -215,15 +215,15 @@
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 491,
-        "lcpMs": 491,
-        "tbtMs": 8,
-        "cls": 0.014,
-        "speedIndexMs": 761,
-        "ttfbMs": 6
+        "fcpMs": 339,
+        "lcpMs": 339,
+        "tbtMs": 0,
+        "cls": 0.011,
+        "speedIndexMs": 367,
+        "ttfbMs": 1
       },
       "outputPath": "docs/evidence/lighthouse/mau-desktop.json",
-      "durationMs": 20013
+      "durationMs": 10750
     },
     {
       "page": "quy-trinh.html",
@@ -240,15 +240,15 @@
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 530,
-        "lcpMs": 530,
-        "tbtMs": 13,
-        "cls": 0.014,
-        "speedIndexMs": 868,
-        "ttfbMs": 3
+        "fcpMs": 302,
+        "lcpMs": 302,
+        "tbtMs": 0,
+        "cls": 0.013,
+        "speedIndexMs": 394,
+        "ttfbMs": 2
       },
       "outputPath": "docs/evidence/lighthouse/quy-trinh-desktop.json",
-      "durationMs": 25400
+      "durationMs": 11130
     },
     {
       "page": "brief.html",
@@ -259,21 +259,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 99,
+        "performance": 100,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 672,
-        "lcpMs": 672,
-        "tbtMs": 39,
-        "cls": 0.019,
-        "speedIndexMs": 925,
-        "ttfbMs": 4
+        "fcpMs": 533,
+        "lcpMs": 533,
+        "tbtMs": 43,
+        "cls": 0.007,
+        "speedIndexMs": 614,
+        "ttfbMs": 2
       },
       "outputPath": "docs/evidence/lighthouse/brief-desktop.json",
-      "durationMs": 21130
+      "durationMs": 10901
     },
     {
       "page": "kho.html",
@@ -290,15 +290,15 @@
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 454,
-        "lcpMs": 454,
+        "fcpMs": 326,
+        "lcpMs": 326,
         "tbtMs": 0,
         "cls": 0.013,
-        "speedIndexMs": 765,
-        "ttfbMs": 3
+        "speedIndexMs": 404,
+        "ttfbMs": 2
       },
       "outputPath": "docs/evidence/lighthouse/kho-desktop.json",
-      "durationMs": 20076
+      "durationMs": 10339
     },
     {
       "page": "studio.html",
@@ -309,21 +309,21 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "runtimeError": null,
       "scores": {
-        "performance": 90,
+        "performance": 99,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100
       },
       "metrics": {
-        "fcpMs": 400,
-        "lcpMs": 400,
-        "tbtMs": 264,
-        "cls": 0.024,
-        "speedIndexMs": 659,
-        "ttfbMs": 3
+        "fcpMs": 326,
+        "lcpMs": 326,
+        "tbtMs": 8,
+        "cls": 0.062,
+        "speedIndexMs": 379,
+        "ttfbMs": 2
       },
       "outputPath": "docs/evidence/lighthouse/studio-desktop.json",
-      "durationMs": 20061
+      "durationMs": 9946
     }
   ]
 }

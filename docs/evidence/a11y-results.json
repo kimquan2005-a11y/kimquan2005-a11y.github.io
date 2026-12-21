@@ -2,7 +2,7 @@
   "suite": "tests/a11y-check.mjs",
   "tool": "@axe-core/playwright",
   "axeVersion": "4.14.1",
-  "executedAt": "2026-12-20T12:53:12.322Z",
+  "executedAt": "2026-12-21T09:51:49.817Z",
   "tags": [
     "wcag2a",
     "wcag2aa",
@@ -14,7 +14,7 @@
   "targetDir": "dist",
   "baseUrl": "http://127.0.0.1:4318",
   "browser": "Google Chrome 159.0.8154.108",
-  "durationMs": 252569,
+  "durationMs": 165043,
   "totalScans": 40,
   "scansWithViolations": 0,
   "totalViolations": 0,
